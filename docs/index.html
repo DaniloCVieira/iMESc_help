@@ -3605,35 +3605,101 @@ known in March.</li>
 number="7.2.10.3">
 <h4><span class="header-section-number">7.2.10.3</span> A typical
 recipe</h4>
-<p>Example: forecast next month’s chlorophyll at several stations from
-its own history and from environmental drivers.</p>
+<p>Example: forecast next month’s chlorophyll at several locations from
+its own history and from environmental drivers. The steps were run with
+the FZA example data (<code>drivers_fza</code> and <code>chl_fza</code>,
+40 satellite pixels × 60 months, 2021–2025; see <a
+href="#use-example-data">Use Example Data</a>), and the numbers below
+come from that run.</p>
 <ol style="list-style-type: decimal">
-<li>Make the series regular, one value per station and month (<a
-href="#aggregate">Aggregate</a>), so that one step is one month.</li>
+<li>Make the series regular, one value per location and time step (<a
+href="#aggregate">Aggregate</a>), so that one step is one month. The FZA
+data are already monthly.</li>
+<li>Put the response and the drivers in one Datalist (<a
+href="#merge-datalists">Merge Datalists</a>, by columns), so that the
+lags of the response can be predictors.</li>
 <li>In Temporal Features, keep <strong>Group by coordinates</strong> and
-<strong>Past values only</strong> checked.</li>
-<li>Add <strong>Lags</strong> (e.g. 1, 2, 3) of chlorophyll and of the
-drivers, a <strong>Lagged Exponential Decay</strong> of drivers with
-delayed effects (e.g. river discharge) and <strong>Seasonality</strong>
-(Month sin/cos).</li>
-<li>Choose how to forecast:
+<strong>Past values only</strong> checked and add the steps:
 <ul>
-<li><strong>Direct forecast</strong>: add a <strong>Lead</strong> (1) of
-chlorophyll and use it as the response (Y); the predictors of month
-<span class="math inline">\(t\)</span> predict chlorophyll at <span
-class="math inline">\(t+1\)</span>. In the <a
-href="#temporal-block-cv">temporal validation</a>, set <strong>Gap
-blocks</strong> to cover the lead.</li>
-<li><strong>Model of the current value</strong>: use chlorophyll itself
-as the response, with its lags as predictors, and validate with
-prequential <a href="#temporal-block-cv">temporal block CV</a>;
-<strong>Recursive (iterated)</strong> evaluates longer horizons from the
-model’s own forecasts (<a href="#horizon-evaluation">Horizon
-evaluation</a>).</li>
-</ul></li>
-<li>Read the <a href="#leakage-check">Leakage check</a> of the
-validation scheme before training.</li>
+<li><strong>Lags</strong> 1, 2 and 3 of chlorophyll
+(<code>CHL</code>);</li>
+<li><strong>Lead</strong> 1 of chlorophyll: <code>CHL_lead1</code>, the
+response of a direct forecast (the predictors of month <span
+class="math inline">\(t\)</span> predict chlorophyll at <span
+class="math inline">\(t+1\)</span>);</li>
+<li><strong>Lags</strong> 1 of the drivers;</li>
+<li><strong>Lagged Exponential Decay</strong> of drivers with delayed
+effects (here salinity, SST and PAR);</li>
+<li><strong>Seasonality</strong>: Month sin/cos (Day-of-year adds
+nothing to monthly data).</li>
+</ul>
+With <strong>Append</strong>, the FZA Datalist grows from 17 to 42
+columns.</li>
+<li>Remove the rows left with NA (<a href="#filter-observations">Filter
+observations</a> &gt; <strong>Remove NAs</strong>): the first months of
+each series have no lags and the last one has no lead. In FZA, 4 months
+× 40 pixels = 160 rows; 2240 remain.</li>
+<li>In <a href="#supervised-algorithms">Supervised Algorithms</a>, use
+this Datalist as X and as Y, with <code>CHL_lead1</code> as the
+response, and remove <code>CHL_lead1</code> from X with <strong>+ select
+columns</strong> (a warning stays while it is there). <code>CHL</code>
+itself stays in X: its value at month <span
+class="math inline">\(t\)</span> is known when forecasting <span
+class="math inline">\(t+1\)</span>.</li>
+<li>Validate with prequential <a href="#temporal-block-cv">temporal
+block CV</a>, with <strong>Gap blocks</strong> covering the lead: the
+app detects that the response is a lead and says so under
+<strong>Horizon evaluation</strong>. Read the <a
+href="#leakage-check">Leakage check</a> before training.</li>
 </ol>
+<p>To model the current value instead, use chlorophyll itself as the
+response, with its lags as predictors; <strong>Recursive
+(iterated)</strong> then evaluates longer horizons from the model’s own
+forecasts (<a href="#horizon-evaluation">Horizon evaluation</a>).</p>
+<table>
+<caption>Random and temporal validation of the same model</caption>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Validation of the FZA forecast (random forest,
+<strong>tuneLength</strong> 5)</th>
+<th>Splits</th>
+<th>RMSE</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Repeated Cross-Validation</strong>, 5 random folds</td>
+<td>5</td>
+<td>1.04 (SD 0.05 between folds)</td>
+<td>0.95</td>
+</tr>
+<tr class="even">
+<td>Prequential <strong>Temporal block CV</strong>: 10 blocks,
+<strong>Initial train blocks</strong> 4, <strong>Gap blocks</strong> 1,
+<strong>Horizon blocks</strong> 1</td>
+<td>5 test periods, Aug 2023 to Nov 2025</td>
+<td>1.05 (SD 0.29; 0.78 to 1.42 between periods)</td>
+<td>0.94</td>
+</tr>
+</tbody>
+</table>
+<p>Here the two schemes give almost the same mean error: with the lags
+of chlorophyll among the predictors, the random folds gain little from
+seeing the neighbouring months. The temporal scheme shows what the
+random one cannot: the error of a real forecast changes with the period.
+RMSE was 1.30 and 1.42 in the test periods of February–June 2024 and
+January–May 2025, and below 0.9 in the other three
+(<strong>Performance</strong> &gt; <strong>By Fold</strong>). The
+difference between random and temporal validation is not fixed; it
+depends on the data and the predictors, which is why the validation
+should follow how the model will be used.</p>
 </div>
 <div id="setup-1" class="section level4" number="7.2.10.4">
 <h4><span class="header-section-number">7.2.10.4</span> Setup</h4>
@@ -3977,6 +4043,19 @@ neighbourhood, the deviation from the neighbourhood, the values of the
 neighbours at earlier times, and distances. They help when a response
 depends on its surroundings (e.g. the salinity of neighbouring stations,
 or the chlorophyll of the area in the previous month).</p>
+<div style="text-align: center">
+<div class="float" id="fig_spatiotemporal">
+<img src="images/spatiotemporal-neighbours.png" width="820"
+alt="Fig. S7.2.3 - Neighbours chosen by Spatio-temporal Features (k = 4) for one observation, computed with the tool’s neighbour search on synthetic sites sampled at two dates. (a) Without Same time, the neighbours can come from any date, past or future. (b) With Same time, only from the same date. (c) The Space-time lag uses the previous time level, including the site’s own earlier record." />
+<div class="figcaption">Fig. S7.2.3 - Neighbours chosen by
+Spatio-temporal Features (k = 4) for one observation, computed with the
+tool’s neighbour search on synthetic sites sampled at two dates. (a)
+Without <strong>Same time</strong>, the neighbours can come from any
+date, past or future. (b) With <strong>Same time</strong>, only from the
+same date. (c) The Space-time lag uses the previous time level,
+including the site’s own earlier record.</div>
+</div>
+</div>
 <p>The tool requires a Coords-Attribute (a message in
 <strong>Setup</strong> says whether it was detected). The first two
 coordinate columns are used and distances are Euclidean, <strong>in the
@@ -4297,10 +4376,13 @@ class="math inline">\((n-1)/2\)</span>.</td>
 <td><span class="math inline">\(\lvert x_t-\mathrm{med}_t\rvert &gt;
 k\cdot\mathrm{MAD}_t\)</span></td>
 <td>k = 3; <strong>Half window</strong> = 5</td>
-<td>Median and MAD of the w neighbouring time steps on each side,
+<td>Median and MAD of the w neighbouring observations on each side,
 ordered by <strong>Time</strong> (or by row order when there is no Time
-column). Finds spikes unusual for their period. With several sites, use
-<strong>Group by</strong> = site.</td>
+column): with irregular sampling the window covers a variable time span,
+and at the ends of a series it is one-sided. Finds spikes unusual for
+their period; stretches where the window’s MAD is small can flag
+ordinary values. With several sites, use <strong>Group by</strong> =
+site.</td>
 </tr>
 <tr class="odd">
 <td><strong>Mahalanobis distance</strong></td>
@@ -4308,8 +4390,8 @@ column). Finds spikes unusual for their period. With several sites, use
 \chi^2_{p,\,1-\alpha}\)</span></td>
 <td><strong>Alpha</strong> = 0.025</td>
 <td>Unusual combinations of values, given the correlations among the p
-variables. Needs 2 or more variables, complete observations and more
-observations than variables.</td>
+variables. Needs 2 or more variables and at least p + 2 complete
+observations.</td>
 </tr>
 <tr class="even">
 <td><strong>Robust Mahalanobis (trimmed)</strong></td>
@@ -4326,6 +4408,24 @@ class="math inline">\(D_i^2=(\mathbf{x}_i-\boldsymbol{\mu})^{\top}\boldsymbol{\S
 <strong>Below and above the limits</strong> (default), <strong>Below the
 lower limit only</strong> or <strong>Above the upper limit
 only</strong>. The default k changes with the method.</p>
+<div style="text-align: center">
+<div class="float" id="fig_outliers">
+<img src="images/outlier-concepts.png" width="820"
+alt="Fig. S7.2.4 - Outlier detection and treatment with the default settings, computed with the app’s functions on synthetic data. (a) Univariate limits on the same 40 values: a gross error inflates the SD, so the Z-score (k = 3) misses two moderate outliers (masking), while the IQR (k = 1.5) and the Robust z (k = 3.5) flag them. (b) Hampel filter (k = 3, Half window = 5): the rolling median ± k·MAD follows the seasonal cycle and flags a value that is ordinary for the whole series but not for its period. (c) Mahalanobis distance (Alpha = 0.025): an observation whose values are each ordinary but whose combination breaks the correlation. (d) The same flags under each Action; only Remove the observations deletes the valid values of the flagged rows." />
+<div class="figcaption">Fig. S7.2.4 - Outlier detection and treatment
+with the default settings, computed with the app’s functions on
+synthetic data. (a) Univariate limits on the same 40 values: a gross
+error inflates the SD, so the Z-score (k = 3) misses two moderate
+outliers (masking), while the IQR (k = 1.5) and the Robust z (k = 3.5)
+flag them. (b) Hampel filter (k = 3, Half window = 5): the rolling
+median ± k·MAD follows the seasonal cycle and flags a value that is
+ordinary for the whole series but not for its period. (c) Mahalanobis
+distance (Alpha = 0.025): an observation whose values are each ordinary
+but whose combination breaks the correlation. (d) The same flags under
+each Action; only Remove the observations deletes the valid values of
+the flagged rows.</div>
+</div>
+</div>
 </div>
 <div id="results" class="section level4" number="7.2.12.3">
 <h4><span class="header-section-number">7.2.12.3</span> Results</h4>
@@ -4357,9 +4457,10 @@ save the current view.</p>
 </div>
 <div id="treatment" class="section level4" number="7.2.12.4">
 <h4><span class="header-section-number">7.2.12.4</span> Treatment</h4>
-<p><strong>Flags to treat</strong> lists the flagged values grouped by
-variable, all selected: deselect those that are valid observations. Then
-choose the <strong>Action</strong>:</p>
+<p>The actions are compared in Fig. S7.2.4d. <strong>Flags to
+treat</strong> lists the flagged values grouped by variable, all
+selected: deselect those that are valid observations. Then choose the
+<strong>Action</strong>:</p>
 <table>
 <colgroup>
 <col width="50%" />
@@ -4397,9 +4498,9 @@ Datalist.</td>
 observation values by NA</strong> (all the checked variables of the
 flagged observation) and <strong>Remove the observations</strong>.
 <strong>Preview</strong> shows boxplots of the original and treated
-values and a table of N, mean and SD before and after. <strong>Create
-Datalist</strong> opens the <a href="#save-changes-dialog">Save
-Changes</a> dialog with a proposed name
+values and a table of N, mean and SD before and after, and the minimum
+and maximum after. <strong>Create Datalist</strong> opens the <a
+href="#save-changes-dialog">Save Changes</a> dialog with a proposed name
 (<code>&lt;Datalist&gt;_outliers_NA</code>, <code>_capped</code>,
 <code>_outliers_median</code> or <code>_no_outliers</code>).</p>
 </div>
@@ -4491,6 +4592,20 @@ class="math inline">\(\mathbf{x}_{nn}\)</span> chosen at random among
 its k nearest neighbours of the same group:</p>
 <p><span class="math display">\[\mathbf{x}_{new} = \mathbf{x}_i +
 u\,(\mathbf{x}_{nn}-\mathbf{x}_i), \qquad u \sim U(0,1)\]</span></p>
+<div style="text-align: center">
+<div class="float" id="fig_smote">
+<img src="images/smote-concept.png" width="820"
+alt="Fig. S7.2.5 - SMOTE with the default settings (Classic SMOTE, k = 5, Balance to largest group), on synthetic data. (a) Imbalanced training data. (b) A synthetic row is placed at a random fraction u of the segment between an observation of class B and one of its k nearest neighbours of the same class. (c) Class B grows to the size of class A; class A is not reduced. (d) Synthetic rows are created from the training observations only; the test observations keep the original class proportions." />
+<div class="figcaption">Fig. S7.2.5 - SMOTE with the default settings
+(Classic SMOTE, k = 5, Balance to largest group), on synthetic data. (a)
+Imbalanced training data. (b) A synthetic row is placed at a random
+fraction <span class="math inline">\(u\)</span> of the segment between
+an observation of class B and one of its k nearest neighbours of the
+same class. (c) Class B grows to the size of class A; class A is not
+reduced. (d) Synthetic rows are created from the training observations
+only; the test observations keep the original class proportions.</div>
+</div>
+</div>
 <table>
 <colgroup>
 <col width="50%" />
@@ -4667,43 +4782,79 @@ Datalists.</p>
 <div id="classic-statistics" class="section level3" number="7.2.15">
 <h3><span class="header-section-number">7.2.15</span> Classic
 Statistics</h3>
-<!-- FIGURE: Classic Statistics, ANOVA tab with the Design rows and the Results box (ANOVA table and interpretation) -->
-<p>Classic statistical tests on the variables of a Datalist: checking
-assumptions, comparing groups, relating variables, linear and
-generalized linear models, and permutation tests on distance matrices
-(PERMANOVA, ANOSIM, Mantel). It is a quick way to test hypotheses of a
-sampling design (e.g. differences among zones and seasons) next to the
-machine learning tools, without leaving iMESc. Results are not saved in
-the Datalist: download the tables and plots you need.</p>
+<p>Classic Statistics runs standard hypothesis tests on the variables of
+a Datalist. The tests answer questions such as: do the groups of a
+sampling design differ (e.g. zones and seasons)? Are two variables
+related? How does a response depend on a set of predictors? Use them to
+test hypotheses planned with the sampling design, or to check patterns
+found with the descriptive and machine-learning tools. Results are not
+saved in the Datalist, so download the tables and plots you need.</p>
+<p>A p-value is the probability of a result at least as extreme as the
+one observed if the null hypothesis (no difference, no association) were
+true. It is not the probability that the hypothesis is true, and it does
+not measure the size of an effect: with large samples, trivial
+differences become significant. Read the p-value together with the
+effect size and the confidence interval that each test reports.</p>
+<div class="callout-important">
+<p>Three points apply to every tab:</p>
+<ul>
+<li><strong>Independence.</strong> All tests assume independent
+observations, except where the design accounts for the dependence
+(pairs, blocks, random or nested factors). Repeated samples from the
+same station, or samples close in space or time, are not independent
+replicates. Analysing them as if they were makes the p-values too small.
+Declare the structure in the design whenever the tab allows it.</li>
+<li><strong>Multiple tests.</strong> The tabs that accept several
+variables run one test per variable, with no correction across
+variables. With 20 variables tested at alpha = 0.05, about one is
+expected to be significant by chance. Corrections are applied only
+within a test: to the pairs of variables in the two correlation tabs,
+and to the pairwise comparisons after Welch’s ANOVA, Kruskal-Wallis,
+Friedman and ANOSIM.</li>
+<li><strong>Missing values.</strong> Each test uses only the
+observations without missing values in the variables and factors
+involved, so N can differ between tests.</li>
+</ul>
+</div>
 <div id="setup-and-results" class="section level4" number="7.2.15.1">
 <h4><span class="header-section-number">7.2.15.1</span> Setup and
 results</h4>
 <p><strong>Setup</strong> selects the <strong>Datalist</strong> (only
-Datalists with numeric variables) and the <strong>Significance
-level</strong> (alpha, 0.05) used to interpret the p-values, and shows
-the number of observations, numeric variables and factors. The tests are
-organized in three groups of tabs: <strong>Parametric</strong>,
-<strong>Non-parametric</strong> and <strong>Multivariate</strong>. Each
-tab has:</p>
+Datalists with numeric variables are listed) and the
+<strong>Significance level</strong> (alpha, default 0.05) used to
+interpret the p-values. It also shows the number of observations,
+numeric variables and factors. The tests are in three groups of tabs:
+<strong>Parametric</strong>, <strong>Non-parametric</strong> and
+<strong>Multivariate</strong>. Within each group, the tabs follow the
+usual order of an analysis: check assumptions, compare groups, relate
+variables, then fit models. Each tab has:</p>
 <ul>
 <li>a <strong>Parameters</strong> box with the options and the
 <strong>Run</strong> button;</li>
 <li>a <strong>Results</strong> box with <strong>Tables</strong> /
 <strong>Plots</strong>, a <strong>Table</strong> or
-<strong>Plot</strong> selector, <strong>Variables</strong> (or
+<strong>Plot</strong> selector, the <strong>Variables</strong> (or
 <strong>Terms</strong>) to show, <strong>Base size</strong>, and the
 <strong>Download table</strong> / <strong>Download plot</strong> links.
-A green box above the results gives a short interpretation, and notes on
-what could not be computed.</li>
+A green box above the results gives a short interpretation, with notes
+on anything that could not be computed.</li>
 </ul>
-<p>Each test uses the observations without missing values in the
-variables and factors involved. Results are cleared when another
-Datalist is selected. The <strong>?</strong> next to the title opens a
-help window with a summary of every tab and the references.</p>
+<p>Results are cleared when another Datalist is selected. The
+<strong>?</strong> next to the title opens a summary of every tab, with
+references.</p>
 </div>
 <div id="parametric-tests" class="section level4" number="7.2.15.2">
 <h4><span class="header-section-number">7.2.15.2</span> Parametric
 tests</h4>
+<p>Parametric tests assume a distribution for the data, usually normal
+residuals with equal variances among groups, and test means or model
+coefficients. When these assumptions hold, they are more powerful than
+rank-based tests. With moderate, balanced samples, t tests and ANOVA
+tolerate moderate non-normality. Unequal variances are a more serious
+problem, especially when the group sizes also differ. Start with
+<strong>1. Assumptions</strong>. If the assumptions fail, try a
+transformation, Welch’s versions of the tests, or the non-parametric
+tests.</p>
 <table>
 <colgroup>
 <col width="33%" />
@@ -4755,6 +4906,11 @@ tests</h4>
 number="7.2.15.3">
 <h4><span class="header-section-number">7.2.15.3</span> Parametric: 1.
 Assumptions</h4>
+<p>Checks normality within groups and equality of variances among groups
+before a t test or ANOVA, and shows whether a transformation helps. For
+ANOVA and regression, the assumptions apply to the residuals, not to the
+raw values. <strong>3. ANOVA</strong> and <strong>5. Regression</strong>
+check their own residuals, so use those checks for the final model.</p>
 <table>
 <colgroup>
 <col width="50%" />
@@ -4784,18 +4940,35 @@ assumptions on transformed values.</td>
 </tr>
 </tbody>
 </table>
-<p>Tables: <strong>Normality (Shapiro-Wilk)</strong> (N, mean, SD,
-skewness, W, p; tested for 3 to 5000 values) and <strong>Homogeneity of
-variances</strong>: Levene centred on the median (Brown &amp; Forsythe,
-1974), Bartlett (sensitive to non-normality) and Fligner-Killeen
-(non-parametric). Plots: <strong>Q-Q plot</strong>,
-<strong>Histogram</strong>, <strong>Boxplot</strong>. With large samples
-small departures become significant: look at the Q-Q plots too.</p>
+<p>Tables:</p>
+<ul>
+<li><strong>Normality (Shapiro-Wilk)</strong>: N, mean, SD, skewness, W
+and p for each variable and group. Tested only for 3 to 5000
+values.</li>
+<li><strong>Homogeneity of variances</strong>: three tests. Levene’s
+test centred on the median (Brown &amp; Forsythe, 1974) is robust and is
+the one used in the interpretation. Bartlett’s test is more powerful but
+also reacts to non-normality. The Fligner-Killeen test is
+rank-based.</li>
+</ul>
+<p>Plots: <strong>Q-Q plot</strong>, <strong>Histogram</strong>,
+<strong>Boxplot</strong>. Formal tests depend on sample size. With few
+observations they rarely detect real departures, and with many
+observations they flag departures too small to matter. Judge mainly from
+the Q-Q plot: points close to the line are consistent with normality,
+and curved ends indicate skewness or heavy tails.</p>
 </div>
 <div id="parametric-2.-t-tests" class="section level4"
 number="7.2.15.4">
 <h4><span class="header-section-number">7.2.15.4</span> Parametric: 2. t
 tests</h4>
+<p>Compares the mean of a variable between two groups, e.g. two zones or
+two seasons. <strong>Welch’s t test</strong> is the default because it
+remains valid when the variances differ and loses little power when they
+are equal. Use the <strong>Paired t test</strong> when the same units
+are measured in both groups, e.g. the same stations in two seasons.
+Pairing removes the variation among units, and analysing paired data as
+independent groups violates the independence assumption.</p>
 <table>
 <colgroup>
 <col width="50%" />
@@ -4839,16 +5012,29 @@ needs one observation in each group.</td>
 </tr>
 </tbody>
 </table>
-<p>Tables: <strong>Test results</strong> (means, difference and
-confidence interval, statistic, df, p, effect size: Cohen’s d with the
-pooled SD, or Cohen’s <span class="math inline">\(d_z\)</span> for
-paired data) and <strong>Descriptives</strong>. Plots:
+<p>Tables: <strong>Test results</strong> and
+<strong>Descriptives</strong>. <strong>Test results</strong> gives the
+means, the difference with its confidence interval, the statistic, df, p
+and an effect size. For independent groups, the effect size is Cohen’s
+d: the difference between the means in units of the pooled SD. For
+paired data, it is Cohen’s <span class="math inline">\(d_z\)</span>: the
+mean difference divided by the SD of the differences. By convention,
+values of about 0.2, 0.5 and 0.8 are small, medium and large. Plots:
 <strong>Boxplot</strong>, <strong>Mean and CI</strong>, <strong>Paired
 lines</strong> (paired test).</p>
 </div>
 <div id="parametric-3.-anova" class="section level4" number="7.2.15.5">
 <h4><span class="header-section-number">7.2.15.5</span> Parametric: 3.
 ANOVA</h4>
+<p>ANOVA tests whether the mean of a response differs among the levels
+of one or more factors. It splits the total variation among the terms of
+the design (factors, their interactions and nested terms) and tests each
+term against the appropriate error term. Enter the design exactly as it
+was sampled, e.g. sites nested in zones, all sampled in several seasons.
+The fixed/random and crossed/nested structure determines the denominator
+of each F. If a random or nested factor is left out, or entered as
+fixed, the terms above it are tested against the residual and look more
+significant than they are (pseudoreplication).</p>
 <table>
 <colgroup>
 <col width="50%" />
@@ -4900,11 +5086,13 @@ Uncheck for the expected mean squares of SPSS and SAS proc GLM.</td>
 <tr class="odd">
 <td><strong>Post-hoc test</strong>, <strong>Post-hoc for</strong>,
 <strong>Within levels of</strong></td>
-<td><strong>Tukey HSD</strong> (Tukey-Kramer for unequal n) or
-<strong>Student-Newman-Keuls (SNK)</strong> for a fixed factor,
-optionally within each level of another factor (when the interaction is
-significant). The standard error comes from the mean square of the
-denominator of the term.</td>
+<td><strong>Tukey HSD</strong> (Tukey-Kramer for unequal n),
+<strong>Student-Newman-Keuls (SNK)</strong> or <strong>None</strong>,
+for a fixed factor, optionally within each level of another factor (when
+the interaction is significant). The standard error comes from the mean
+square of the denominator of the term. Tukey HSD keeps the chance of any
+false positive among all the comparisons at alpha. SNK is more powerful
+but does not fully control that chance.</td>
 </tr>
 <tr class="even">
 <td><strong>Post-hoc correction</strong></td>
@@ -4920,35 +5108,65 @@ tested over their interaction, and a factor over the random factor
 nested in it. When no single mean square matches, a linear combination
 is used, with Satterthwaite degrees of freedom. With fixed factors only,
 every F is over the residual (classical ANOVA).</p>
-<p>Tables: <strong>ANOVA table</strong> (df, sums of squares, mean
-squares, F, denominator and its df, p, partial eta squared),
-<strong>Expected mean squares</strong>, <strong>Components of
-variation</strong>, <strong>Post-hoc comparisons</strong>,
-<strong>Residual checks</strong> (Shapiro-Wilk on the residuals; Levene
-and Cochran’s C among the cells of the design, or of the largest term
-with replication; Cochran’s C assumes equal sample sizes) and
-<strong>Descriptives</strong>. Plots: <strong>Boxplot</strong>,
-<strong>Mean and CI</strong> (an interaction plot with two or more
-factors), <strong>Residuals vs fitted</strong>, <strong>Residual
-Q-Q</strong>.</p>
+<p>Tables:</p>
+<ul>
+<li><strong>ANOVA table</strong>: df, sums of squares, mean squares, F,
+the denominator and its df, p, and partial eta squared (the sum of
+squares of the term divided by the sum of that term and the
+residual).</li>
+<li><strong>Expected mean squares</strong>.</li>
+<li><strong>Components of variation</strong>: how much each term
+contributes to the variability, e.g. to compare variation among sites
+with variation among zones.</li>
+<li><strong>Post-hoc comparisons</strong>.</li>
+<li><strong>Residual checks</strong>: Shapiro-Wilk on the residuals;
+Levene and Cochran’s C among the cells of the design, or among the
+levels of the largest term with replication. Cochran’s C assumes equal
+sample sizes.</li>
+<li><strong>Descriptives</strong>.</li>
+</ul>
+<p>Plots: <strong>Boxplot</strong>, <strong>Mean and CI</strong> (an
+interaction plot with two or more factors), <strong>Residuals vs
+fitted</strong>, <strong>Residual Q-Q</strong>.</p>
+<p>Read the table from the interactions down. A significant interaction
+means that the effect of one factor depends on the level of the other,
+so the main effects cannot be interpreted alone. In that case, compare
+the levels of one factor within each level of the other (<strong>Within
+levels of</strong>).</p>
 </div>
 <div id="parametric-4.-correlation" class="section level4"
 number="7.2.15.6">
 <h4><span class="header-section-number">7.2.15.6</span> Parametric: 4.
 Correlation</h4>
-<p>Pearson’s correlation test for every pair of the selected
-<strong>Variables</strong>, with a <strong>p-value correction</strong>
-for the number of pairs. Tables: <strong>Correlation tests</strong> (N,
-r, confidence interval, statistic, p, adjusted p; pairs with fewer than
-4 complete observations are not tested) and <strong>Correlation
-matrix</strong>. Plots: <strong>Heatmap</strong> (* adjusted p &lt;
-alpha) and <strong>Scatter plot</strong> with the least-squares
-line.</p>
+<p>Pearson’s r measures the strength and direction of a linear
+relationship, from −1 to 1. <span class="math inline">\(r^2\)</span> is
+the proportion of variance shared by the two variables. The test is run
+for every pair of the selected <strong>Variables</strong>, and the
+p-values are adjusted for the number of pairs (<strong>p-value
+correction</strong>). Always look at the scatter plot. One outlier can
+create or hide a correlation, and a strong curved relationship can give
+r near 0. For monotonic but non-linear relationships, or data with
+outliers, use <strong>3. Rank correlation</strong> (Non-parametric). A
+correlation does not imply cause: both variables may depend on a third
+one (e.g. depth).</p>
+<p>Tables: <strong>Correlation tests</strong> (N, r, confidence
+interval, statistic, p, adjusted p; pairs with fewer than 4 complete
+observations are not tested) and <strong>Correlation matrix</strong>.
+Plots: <strong>Heatmap</strong> (* adjusted p &lt; alpha) and
+<strong>Scatter plot</strong> with the least-squares line.</p>
 </div>
 <div id="parametric-5.-regression" class="section level4"
 number="7.2.15.7">
 <h4><span class="header-section-number">7.2.15.7</span> Parametric: 5.
 Regression</h4>
+<p>Fits a linear model of a numeric response on numeric and factor
+predictors. Each coefficient is the expected change in the response for
+one unit of its predictor, with the other predictors held constant. For
+a factor, each coefficient is the difference from the first level. R²
+measures the fit to the same data. It is not an estimate of the error on
+new observations; for prediction, use the <a
+href="#supervised-algorithms">Supervised Algorithms</a>, which estimate
+that error by resampling.</p>
 <table>
 <colgroup>
 <col width="50%" />
@@ -4988,12 +5206,31 @@ Breusch-Pagan for constant variance) and <strong>Collinearity
 <strong>Observed vs fitted</strong>, <strong>Residuals vs
 fitted</strong>, <strong>Residual Q-Q</strong>, <strong>Cook’s
 distance</strong> (reference line at 4/n).</p>
+<p>Common problems:</p>
+<ul>
+<li>Correlated predictors (high VIF) make the coefficients unstable and
+their signs unreliable.</li>
+<li><strong>ANOVA (sequential)</strong> tests each term after the terms
+listed before it (numeric predictors first, then factors, in the order
+selected). When predictors are correlated, its results depend on that
+order.</li>
+<li>Observations with a large Cook’s distance strongly influence the
+fit. Check them before trusting the coefficients.</li>
+<li>The model describes the relationship only within the range of the
+observed predictors.</li>
+</ul>
 </div>
 <div id="parametric-6.-glm" class="section level4" number="7.2.15.8">
 <h4><span class="header-section-number">7.2.15.8</span> Parametric: 6.
 GLM</h4>
-<p>For responses that are not normal: counts, presence/absence,
-proportions, positive skewed values.</p>
+<p>A generalized linear model extends the linear model to responses that
+are not normal and whose variance changes with the mean: counts,
+presence/absence, proportions and positive skewed values. The
+<strong>Family</strong> sets the distribution of the response (default
+<strong>Poisson</strong>). The <strong>Link</strong> relates the mean of
+the response to the linear combination of predictors; for example, a log
+link keeps predicted counts positive. Coefficients are on the scale of
+the link.</p>
 <table>
 <colgroup>
 <col width="33%" />
@@ -5056,22 +5293,47 @@ predictors</strong>, <strong>Factor predictors</strong>,
 entered as log(offset), to model densities from counts) and
 <strong>Standardize numeric predictors</strong>. The response is checked
 against the family (e.g. non-negative integers for counts).</p>
-<p>Tables: <strong>Coefficients</strong> (z or t tests, Wald confidence
-intervals; with log and logit links, exp(Estimate) gives rate ratios or
-odds ratios), <strong>Model fit</strong> (null and residual deviance,
-deviance explained, Pearson dispersion, AIC; theta of the negative
-binomial) and likelihood-ratio tests of each term (F tests for the
-families with an estimated dispersion). A Pearson dispersion above 1.5
-in Poisson or binomial models is reported as overdispersion. Plots:
-<strong>Fitted curve</strong> (one numeric predictor), <strong>Observed
-vs fitted</strong>, <strong>Residuals vs fitted</strong>,
-<strong>Residual Q-Q</strong>, <strong>Cook’s distance</strong>.</p>
+<p>Tables:</p>
+<ul>
+<li><strong>Coefficients</strong>: z or t tests and Wald confidence
+intervals. With log and logit links, exp(Estimate) gives rate ratios or
+odds ratios.</li>
+<li><strong>Model fit</strong>: null and residual deviance, deviance
+explained, Pearson dispersion and AIC, plus theta for the negative
+binomial.</li>
+<li>Tests of each term, made by dropping it from the full model:
+likelihood-ratio tests, or F tests for the families with an estimated
+dispersion.</li>
+</ul>
+<p>Plots: <strong>Fitted curve</strong> (one numeric predictor),
+<strong>Observed vs fitted</strong>, <strong>Residuals vs
+fitted</strong>, <strong>Residual Q-Q</strong>, <strong>Cook’s
+distance</strong>.</p>
+<p>Common problems:</p>
+<ul>
+<li><strong>Overdispersion.</strong> Abundance counts usually vary more
+than a Poisson distribution allows. The p-values are then too small. A
+Pearson dispersion above 1.5 in a Poisson or binomial model is reported
+as overdispersion; switch to quasi-Poisson or negative binomial for
+counts, or quasi-binomial for proportions.</li>
+<li><strong>Proportions.</strong> Proportions are fitted without the
+number of trials, so each observation counts as one trial and the
+binomial standard errors are not reliable. Prefer quasi-binomial, which
+estimates the dispersion from the data.</li>
+<li><strong>Unequal effort.</strong> When sampling effort differs among
+observations, use <strong>Offset</strong> instead of dividing the counts
+by the effort.</li>
+</ul>
 </div>
 <div id="non-parametric-tests" class="section level4" number="7.2.15.9">
 <h4><span class="header-section-number">7.2.15.9</span> Non-parametric
 tests</h4>
-<p>Rank-based tests, for skewed data, small samples or ordinal values;
-no normality assumption.</p>
+<p>Rank-based tests replace the values by their ranks. They do not
+assume normality, are robust to outliers, and also work for ordinal
+values. The group tests check whether values in one group tend to be
+larger than in another. They compare medians only when the distributions
+have the same shape. They still assume independent observations, and
+with very small samples they have little power.</p>
 <table>
 <colgroup>
 <col width="33%" />
@@ -5134,28 +5396,46 @@ fewer observations than expected).</td>
 <div id="multivariate-tests" class="section level4" number="7.2.15.10">
 <h4><span class="header-section-number">7.2.15.10</span> Multivariate
 tests</h4>
-<p>Tests on a distance matrix computed from the selected
-Numeric-Attribute variables (e.g. species abundances), after an optional
+<p>These tests analyse many response variables at once, e.g. the
+abundances of all species, by comparing the distances between
+observations. The distance matrix is computed from the selected
+Numeric-Attribute variables, after an optional
 <strong>Transformation</strong> (<strong>None</strong>, <strong>Square
 root</strong>, <strong>Fourth root</strong>, <strong>log(x+1)</strong>,
 <strong>Presence/absence</strong>, <strong>Hellinger</strong>,
-<strong>Standardize (z-scores)</strong>) and with a
+<strong>Standardize (z-scores)</strong>), with a chosen
 <strong>Distance</strong> (<strong>Bray-Curtis</strong>,
 <strong>Euclidean</strong>, <strong>Jaccard (presence/absence)</strong>,
 <strong>Manhattan</strong>, <strong>Gower</strong>,
-<strong>Canberra</strong>, <strong>Kulczynski</strong>). P-values are
-obtained by permutation (<strong>Permutations</strong>, 999 by default;
-<strong>Seed</strong> for reproducibility). They assume exchangeable
-observations under the null hypothesis, not normality.</p>
+<strong>Canberra</strong>, <strong>Kulczynski</strong>).</p>
+<p>The transformation and the distance define what “different” means,
+and the results can change with them. For example:</p>
+<ul>
+<li>Bray-Curtis on raw abundances is dominated by the most abundant
+species.</li>
+<li>Square-root and fourth-root transformations give more weight to the
+less abundant species.</li>
+<li>Presence/absence and Jaccard consider only which species occur.</li>
+<li>Euclidean distance suits standardized environmental variables. It is
+a poor choice for species abundances, because two samples that share
+many absences appear similar.</li>
+</ul>
+<p>P-values are obtained by permutation (<strong>Permutations</strong>,
+999 by default; <strong>Seed</strong> for reproducibility). The tests
+assume that observations are exchangeable under the null hypothesis, not
+that they are normal.</p>
 </div>
 <div id="multivariate-1.-permanova" class="section level4"
 number="7.2.15.11">
 <h4><span class="header-section-number">7.2.15.11</span> Multivariate:
 1. PERMANOVA</h4>
 <p>Permutational multivariate analysis of variance (Anderson, 2001), as
-implemented in PERMANOVA+ (Anderson et al., 2008): the variation among
-samples in the space of the chosen distance is partitioned among the
-terms of the design.</p>
+implemented in PERMANOVA+ (Anderson et al., 2008), is the multivariate
+counterpart of <strong>3. ANOVA</strong>. It splits the variation among
+samples, measured in the chosen distance, among the terms of the design,
+and tests whether the group centroids differ. It accepts the same kinds
+of designs as ANOVA, and the same advice applies: enter the design as it
+was sampled.</p>
 <table>
 <colgroup>
 <col width="50%" />
@@ -5239,24 +5519,42 @@ location.</p>
 number="7.2.15.12">
 <h4><span class="header-section-number">7.2.15.12</span> Multivariate:
 2. ANOSIM</h4>
-<p>Analysis of similarities (Clarke, 1993) among the levels of a
-<strong>Groups</strong> factor, with pairwise ANOSIM tests and a
-<strong>Pairwise correction</strong>. R ranges from −1 to 1: near 1 the
-groups are well separated, near 0 there is no separation; the
-interpretation follows Clarke &amp; Gorley (2001). Tables:
-<strong>Global test</strong> and <strong>Pairwise tests</strong>. Plot:
-<strong>Ranked dissimilarities</strong> within and between groups.</p>
+<p>Analysis of similarities (Clarke, 1993) tests whether observations
+are more similar within the levels of a <strong>Groups</strong> factor
+than between them. It compares the ranks of the dissimilarities between
+groups with the ranks within groups. It handles one factor only; use
+PERMANOVA for designs with several factors. Pairwise ANOSIM tests
+compare every pair of groups, with a <strong>Pairwise
+correction</strong>.</p>
+<p>R ranges from −1 to 1. Near 1, the groups are well separated; near 0,
+there is no separation. Following Clarke &amp; Gorley (2001), the
+interpretation describes R &gt; 0.75 as well separated, R &gt; 0.5 as
+separated with some overlap, R &gt; 0.25 as overlapping but
+distinguishable, and lower values as barely separable. With many
+observations, a small R can be significant, so interpret R and not only
+p. Like PERMANOVA, ANOSIM also responds to differences in dispersion
+among groups.</p>
+<p>Tables: <strong>Global test</strong> and <strong>Pairwise
+tests</strong>. Plot: <strong>Ranked dissimilarities</strong> within and
+between groups.</p>
 </div>
 <div id="multivariate-3.-mantel" class="section level4"
 number="7.2.15.13">
 <h4><span class="header-section-number">7.2.15.13</span> Multivariate:
 3. Mantel</h4>
-<p>Correlation between two distance matrices (Mantel, 1967): matrix X
-from the selected variables of the Datalist, and <strong>Matrix
-Y</strong> from the <strong>Geographic distance</strong> between the
-observations (Coords-Attribute) or from <strong>Another
-Datalist</strong> (<strong>Datalist Y</strong>, all its numeric
-variables, with its own <strong>Transformation</strong> and
+<p>The Mantel test (Mantel, 1967) asks whether two distance matrices are
+correlated: are observations that are far apart in one matrix (e.g. in
+species composition) also far apart in the other (e.g. in environment or
+in space)? It suits questions that are naturally about distances, such
+as whether community dissimilarity increases with geographic distance.
+The Mantel r is a correlation between distances, not between the
+original variables, and it is usually small even for clear
+relationships.</p>
+<p>Matrix X comes from the selected variables of the Datalist.
+<strong>Matrix Y</strong> comes from the <strong>Geographic
+distance</strong> between the observations (Coords-Attribute) or from
+<strong>Another Datalist</strong> (<strong>Datalist Y</strong>, all its
+numeric variables, with its own <strong>Transformation</strong> and
 <strong>Distance</strong>; <strong>Standardize</strong> and
 <strong>Euclidean</strong> by default). <strong>Control (partial
 Mantel)</strong> adds a third matrix (geographic distance or
@@ -8684,6 +8982,19 @@ size. More cells give a smoother map and a longer run.</td>
 <p>Kriging predicts each cell from a model of how the semivariance
 between observations increases with distance (the variogram) (Pebesma,
 2004).</p>
+<div style="text-align: center">
+<div class="float" id="fig_variogram">
+<img src="images/variogram-concepts.png" width="820"
+alt="Fig. S8.4.1 - Reading a semivariogram, computed with gstat on the Meuse topsoil data (log zinc). (a) Nugget, partial sill and range of a fitted spherical model. (b) Model shapes with the same parameters: the Spherical model reaches the sill at the range, while the Exponential and Gaussian models approach it gradually, so their range parameter is not the distance where the curve flattens." />
+<div class="figcaption">Fig. S8.4.1 - Reading a semivariogram, computed
+with <code>gstat</code> on the Meuse topsoil data (log zinc). (a)
+Nugget, partial sill and range of a fitted spherical model. (b) Model
+shapes with the same parameters: the Spherical model reaches the sill at
+the range, while the Exponential and Gaussian models approach it
+gradually, so their range parameter is not the distance where the curve
+flattens.</div>
+</div>
+</div>
 <table>
 <colgroup>
 <col width="50%" />
@@ -8972,6 +9283,18 @@ autocorrelation, <span class="math inline">\(E(I)=-1/(n-1)\)</span> and
 <span class="math inline">\(E(C)=1\)</span>. Moran’s I above its
 expectation, or Geary’s C below 1, indicates positive spatial
 autocorrelation.</p>
+<div style="text-align: center">
+<div class="float" id="fig_moran">
+<img src="images/moran-concepts.png" width="820"
+alt="Fig. S8.4.2 - Moran’s I, computed with the functions of the Autocorrelation tab. (a) The same 225 values in three arrangements: I is positive when similar values are close together, close to its expectation when they are arranged at random, and negative when neighbours differ. (b) The correlogram of the clustered map: I falls to about zero at the approximate size of the patches." />
+<div class="figcaption">Fig. S8.4.2 - Moran’s I, computed with the
+functions of the Autocorrelation tab. (a) The same 225 values in three
+arrangements: I is positive when similar values are close together,
+close to its expectation when they are arranged at random, and negative
+when neighbours differ. (b) The correlogram of the clustered map: I
+falls to about zero at the approximate size of the patches.</div>
+</div>
+</div>
 <table>
 <colgroup>
 <col width="50%" />
@@ -9168,7 +9491,7 @@ value, z, p, adjusted p and significance (two-sided tests).</p>
 Semivariogram</h4>
 <p>The empirical semivariogram, computed with
 <code>gstat::variogram</code>, shows half the mean squared difference
-between observations as a function of distance:</p>
+between observations as a function of distance (Fig. S8.4.1):</p>
 <p><span class="math display">\[\gamma(h)=\frac{1}{2N(h)}\sum_{(i,j)\in
 N(h)}(z_i-z_j)^2\]</span></p>
 <p>where <span class="math inline">\(N(h)\)</span> is the set of pairs
@@ -9763,48 +10086,56 @@ Results</strong> and <strong>3. Predict</strong>.</p>
 <h4 class="unnumbered">How the map learns</h4>
 <p>Training repeats four steps (Fig. S8.5.1.1):</p>
 <ol style="list-style-type: decimal">
-<li>An observation <span class="math inline">\(x\)</span> is presented
-(in the <code>online</code> mode, one at a time and in random
-order).</li>
+<li>An observation <span class="math inline">\(x\)</span> is drawn at
+random from the data (in the <code>online</code> mode, one observation
+at a time).</li>
 <li>Its best-matching unit (BMU) <span class="math inline">\(c\)</span>
 is found: the neuron whose codebook vector is closest to <span
 class="math inline">\(x\)</span>, by the chosen distance.</li>
-<li>The BMU and its neighbours on the grid within the current
-<strong>radius</strong> are updated. With <code>neigh.fct</code> =
-<code>gaussian</code>, the influence <span
-class="math inline">\(h_{ci}\)</span> of the BMU on neuron <span
-class="math inline">\(i\)</span> decreases with their distance on the
-grid; with <code>bubble</code>, all neurons within the radius receive
-the same update.</li>
-<li>Their codebook vectors move towards the observation: <span
+<li>Each neuron <span class="math inline">\(i\)</span> gets a weight
+<span class="math inline">\(h_{ci}\)</span> from its distance <span
+class="math inline">\(d_{ci}\)</span> to the BMU on the grid and the
+current <strong>radius</strong> <span class="math inline">\(r\)</span>.
+With <code>neigh.fct</code> = <code>gaussian</code>, <span
+class="math inline">\(h_{ci} = \exp(-d_{ci}^2 / 2r^2)\)</span>: every
+neuron is updated, less the farther it is from the BMU. With
+<code>bubble</code>, <span class="math inline">\(h_{ci} = 1\)</span>
+within the radius and 0 outside.</li>
+<li>The codebook vectors move towards the observation: <span
 class="math inline">\(m_i \leftarrow m_i + \alpha\, h_{ci}\,(x -
 m_i)\)</span>, where <span class="math inline">\(\alpha\)</span> is the
 learning rate.</li>
 </ol>
-<p>The whole data set is presented <code>rlen</code> times, while <span
-class="math inline">\(\alpha\)</span> and the radius decrease linearly.
-With a large radius, whole regions of the grid move together and the map
-gets ordered; as the radius shrinks, the updates become local, and below
-1 only the BMU moves, which fine-tunes the codebook vectors. In the
-<code>batch</code> mode, each codebook vector is instead replaced, at
-each iteration, by the mean of the observations mapped to it and to its
-neighbours, weighted by the neighbourhood, without <span
-class="math inline">\(\alpha\)</span>. At the end, neurons that are
-neighbours on the grid have similar codebook vectors, so the map keeps
-the topology of the data.</p>
+<p>Each iteration draws as many observations as the data set has, and
+the training runs <code>rlen</code> iterations, while <span
+class="math inline">\(\alpha\)</span> and the radius decrease linearly
+over all the updates. With a large radius, whole regions of the grid
+move together: early in the training, the network contracts towards the
+data and unfolds, and the map gets ordered. As the radius shrinks, the
+updates become local and fine-tune the codebook vectors. When the radius
+falls below 1, <code>kohonen</code> uses 0.5: with <code>bubble</code>,
+only the BMU is updated; with <code>gaussian</code>, the direct
+neighbours of the BMU still get <span class="math inline">\(h =
+0.14\)</span>. In the <code>batch</code> mode, each codebook vector is
+instead replaced, at each iteration, by the mean of the observations
+mapped to it and to its neighbours, weighted by the neighbourhood,
+without <span class="math inline">\(\alpha\)</span>. At the end, neurons
+that are neighbours on the grid have similar codebook vectors, so the
+map keeps the topology of the data.</p>
 <div style="text-align: center">
 <div id="fig_som_training" class="frameplayer"
-data-base="images/som-training/f" data-n="30"
-data-durations="2700,1800,1800,2700,2700,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,5400">
+data-base="images/som-training/f" data-n="34"
+data-durations="2700,1800,1800,2700,2700,1800,1800,1800,1800,1800,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,5400">
 <img src="images/som-training/f01.png" alt="Training of a SOM, frame by frame">
 </div>
 <p class="caption">
 Fig. S8.5.1.1 - Training of a 7 × 5 hexagonal SOM on two variables
 (online mode, rlen = 60, gaussian neighbourhood). Step through the
 frames with the arrows (or the arrow keys) or click <b>Play</b>. Frames
-1 to 5 show one update of the starting codebook (movements enlarged);
-the next frames are the states of the training computed with
-<code>kohonen</code>.
+1 to 5 show the first update of the training (movements enlarged);
+frames 6 to 9 show the network after 5 to 140 draws of the first
+iteration, and the next frames after whole iterations. All states are
+those of <code>kohonen::som</code> with the same seed.
 </p>
 </div>
 <p>The example has two variables, so the data space can be drawn
@@ -9991,8 +10322,9 @@ algorithm.</td>
 <td><strong>Radius:</strong> (<code>r1</code>, <code>r2</code>)</td>
 <td>2/3 quantile of the distances between neurons, 0</td>
 <td>Start and end of the neighbourhood radius, which decreases linearly;
-once it is below 1 only the BMU is updated. <code>r1</code> is
-recalculated when the grid changes.</td>
+below 1, <code>kohonen</code> uses 0.5, so with <code>bubble</code> only
+the BMU is updated (<a href="#som-how-it-learns">How the map
+learns</a>). <code>r1</code> is recalculated when the grid changes.</td>
 </tr>
 <tr class="odd">
 <td><strong>mode</strong></td>
@@ -10348,6 +10680,18 @@ receives the cluster of its BMU.</p>
 <code>factoextra</code> package, which calls <code>hclust</code>
 (<code>stats</code>), or <code>agnes</code> or <code>diana</code>
 (<code>cluster</code>; Kaufman &amp; Rousseeuw, 1990).</p>
+<div style="text-align: center">
+<div class="float" id="fig_hc">
+<img src="images/hc-dendrogram-linkage.png" width="820"
+alt="Fig. S8.5.2.1 - (a) Hierarchical clustering merges the closest groups step by step; the height of each merge is the distance between the groups joined, and cutting the dendrogram gives k groups. (b) The Method (linkage) defines the distance between two groups. Computed with factoextra::hcut, as in the app." />
+<div class="figcaption">Fig. S8.5.2.1 - (a) Hierarchical clustering
+merges the closest groups step by step; the height of each merge is the
+distance between the groups joined, and cutting the dendrogram gives k
+groups. (b) The <strong>Method</strong> (linkage) defines the distance
+between two groups. Computed with <code>factoextra::hcut</code>, as in
+the app.</div>
+</div>
+</div>
 <div id="hc-model-setup" class="section level4 unnumbered">
 <h4 class="unnumbered">Model setup</h4>
 <table>
@@ -10757,6 +11101,18 @@ multidimensional scaling of the codebook distances (so the SOM distance
 is preserved), and each observation receives the cluster of its BMU;
 observations left out of the SOM training by a partition get
 <code>NA</code>.</p>
+<div style="text-align: center">
+<div class="float" id="fig_kmeans">
+<img src="images/kmeans-iterations-k.png" width="820"
+alt="Fig. S8.5.3.1 - (a) Starting from random centres, k-means alternates two steps, assignment to the nearest centre and update of the centres, until the groups stop changing. (b) The elbow of the within-cluster sum of squares and the maximum average silhouette, two ways of choosing k in 2. Optimal number of clusters." />
+<div class="figcaption">Fig. S8.5.3.1 - (a) Starting from random
+centres, k-means alternates two steps, assignment to the nearest centre
+and update of the centres, until the groups stop changing. (b) The elbow
+of the within-cluster sum of squares and the maximum average silhouette,
+two ways of choosing k in <strong>2. Optimal number of
+clusters</strong>.</div>
+</div>
+</div>
 <div id="kmeans-model-setup" class="section level4 unnumbered">
 <h4 class="unnumbered">Model setup</h4>
 <table>
@@ -11636,19 +11992,48 @@ hold models you want to keep with the same names.</p>
 </div>
 <div id="training" class="section level3" number="8.6.2">
 <h3><span class="header-section-number">8.6.2</span> Training</h3>
-<p>The <strong>1. Training</strong> tab has the boxes
-<strong>Tuning</strong>, <strong>Model parameters</strong> and
-<strong>Validation</strong> on the left, and <strong>Summary</strong>
-and <strong>Current tuning</strong> on the right. Click
-<strong>Train</strong> to fit the model. If training fails, a
-<strong>Training failed</strong> box shows the error message.</p>
+<p>Training chooses the hyperparameters of the algorithm and fits the
+final model. Each candidate combination of hyperparameter values is
+fitted several times and evaluated on observations left out of each fit,
+as set in the <strong>Validation</strong> box. The combination chosen by
+<strong>Select Final</strong> is then refitted on all training
+observations. By default this is the combination with the best mean
+performance: the highest Accuracy for classification, the lowest RMSE
+for regression. The mean performance over the held-out observations (the
+resampling performance) estimates how the model will perform on new
+data. The estimate is only reliable when the validation method matches
+how the model will be used (see the validation methods below).
+Observations kept out with a <a href="#defining-partition">partition</a>
+take no part in training or tuning, so <strong>3. Predict</strong> can
+test the model on them independently.</p>
+<p>The <strong>1. Training</strong> tab has the <strong>Tuning</strong>,
+<strong>Model parameters</strong> and <strong>Validation</strong> boxes
+on the left. On the right are <strong>Use weights</strong> (only for
+models that accept weights), <strong>Summary</strong> and
+<strong>Current tuning</strong>. Click <strong>Train</strong> to fit the
+model. If training fails, a <strong>Training failed</strong> box shows
+the error message.</p>
+<div class="callout-note">
+<p>The predictors are passed to <code>caret::train</code> as they are,
+without centring or scaling. Models based on distances or on weighted
+sums of the predictors, such as <code>knn</code> and <code>nnet</code>,
+are sensitive to the units of the variables. Standardize X first with <a
+href="#transformations">Transformations</a> when the variables are on
+different scales.</p>
+</div>
 <div id="tuning" class="section level4 unnumbered">
 <h4 class="unnumbered">Tuning</h4>
-<p>Hyperparameters are set before training and control how the model
-learns (e.g. <code>mtry</code>, the number of predictors tried at each
-split of a random forest). Each algorithm has its own tuning parameters,
-listed in <a href="#model-specific-tuning">Model-specific tuning</a>.
-<strong>Search:</strong> sets how the candidate values are chosen:</p>
+<p>Hyperparameters are settings of the algorithm that are not learned
+from the data. Examples are <code>mtry</code> (the number of predictors
+tried at each split of a random forest) and <code>k</code> (the number
+of neighbours in k-nearest neighbours). Their best values depend on the
+data, so iMESc compares candidate values by resampling. The tuning
+parameters of each algorithm are listed in <a
+href="#model-specific-tuning">Model-specific tuning</a>. A larger grid
+costs time: every extra combination adds a full round of resampling
+fits. With small data sets, choosing the best of many combinations also
+makes the resampling performance of the chosen one somewhat
+optimistic.</p>
 <table>
 <caption>Tuning search</caption>
 <colgroup>
@@ -11657,67 +12042,77 @@ listed in <a href="#model-specific-tuning">Model-specific tuning</a>.
 </colgroup>
 <thead>
 <tr class="header">
-<th>Search</th>
-<th>Description</th>
+<th><strong>Search:</strong></th>
+<th>Candidate values</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>grid</strong></td>
-<td>Regular grid of candidate values created by caret for the model.
-<strong>tuneLength:</strong> sets the number of values per
-parameter.</td>
+<td><strong>grid</strong> (default)</td>
+<td>caret’s grid for the model, with up to <strong>tuneLength:</strong>
+values per parameter (default 5).</td>
 </tr>
 <tr class="even">
 <td><strong>random</strong></td>
-<td>Random combinations of values; <strong>tuneLength:</strong> sets how
-many are tested.</td>
+<td><strong>tuneLength:</strong> combinations drawn at random. Useful
+when a model has several tuning parameters and the full grid would be
+too large.</td>
 </tr>
 <tr class="odd">
 <td><strong>custom-grid</strong></td>
-<td>You type the values to test. A box with one field per tuning
-parameter appears; type numeric values separated by commas
-(e.g. <code>2, 4, 6</code>) and pick the levels of non-numeric
-parameters. All combinations are tested (<code>expand.grid</code>). Not
-available for <code>glm</code>.</td>
+<td>Values you type: one field per tuning parameter, with numeric values
+separated by commas (e.g. <code>2, 4, 6</code>) and levels picked from a
+list for non-numeric parameters. All combinations are tested
+(<code>expand.grid</code>). Not available for <code>glm</code>.</td>
 </tr>
 </tbody>
 </table>
-<p>The <strong>Current tuning</strong> box shows the number of
-combinations to be tested (<strong>Nº Interactions:</strong>, resampling
-not included) and the grid itself. With <strong>random</strong> search,
-the combinations are drawn when the model is trained: <strong>Nº
-Interactions:</strong> equals <strong>tuneLength:</strong>, a note
-replaces the grid, and the combinations tested are shown in the training
-results. Each combination is evaluated with the validation method chosen
-below, and the best one is used to fit the final model on all training
-data.</p>
+<p><strong>Current tuning</strong> shows the number of combinations
+(<strong>Nº Interactions:</strong>, not counting resamples) and the
+grid. Training time grows roughly with this number times the number of
+resamples. With <strong>random</strong> search the combinations are only
+drawn when training starts, so the box shows a note instead of the grid.
+The tested combinations are shown in <strong>2. Results</strong>.</p>
 </div>
 <div id="model-parameters" class="section level4 unnumbered">
 <h4 class="unnumbered">Model parameters</h4>
-<p>Arguments of the model function that are not tuned, with their
-default values (e.g. <code>ntree</code> for a random forest). Hover over
-a name to read its description. The parameters of each model are listed
-in <a href="#model-specific-tuning">Model-specific tuning</a>.</p>
+<p>Arguments of the model function that are fixed during training
+instead of tuned (e.g. <code>ntree</code>, the number of trees of a
+random forest). Their default values are shown, and hovering over a name
+shows its description. Change them only when there is a reason to,
+e.g. more trees to make importance values more stable. They are listed
+for each model in <a href="#model-specific-tuning">Model-specific
+tuning</a>.</p>
 </div>
 <div id="use-weights" class="section level4 unnumbered">
 <h4 class="unnumbered">Use weights</h4>
-<p>Shown only for models that accept case weights (<code>gbm</code>,
-<code>glm</code>, <code>cforest</code>, <code>avNNet</code>,
-<code>nnet</code>, <code>pcaNNet</code>, <code>rpart</code>,
-<code>evtree</code>). Tick <strong>Use weights</strong> and choose the
-<strong>Datalist</strong> and the variable that hold the weight of each
-observation. The weights are matched to the training observations by
-observation ID, so the weights Datalist may hold more observations than
-the training data (e.g. when a partition is used). Training stops with
-an error message when a training observation has no weight, or when the
-weights are not numeric, are negative or are missing.</p>
+<p>Case weights make some observations count more than others in the
+fit, e.g. to compensate for unequal sampling effort or to give rare
+classes more influence. The box appears only for models that accept
+weights (<code>gbm</code>, <code>glm</code>, <code>cforest</code>,
+<code>avNNet</code>, <code>nnet</code>, <code>pcaNNet</code>,
+<code>rpart</code>, <code>evtree</code>). Tick <strong>Use
+weights</strong>, then choose the <strong>Datalist</strong> and the
+variable that holds the weight of each observation. Weights are matched
+to the training observations by observation ID, so the weights Datalist
+may contain more observations than the training data (e.g. with a
+partition). Training stops with a message when a training observation
+has no weight, or when the weights are not numeric, are negative or are
+missing. The weights affect only the model fit. The resampling metrics
+are not weighted.</p>
 </div>
 <div id="summary-2" class="section level4 unnumbered">
 <h4 class="unnumbered">Summary</h4>
-<p>Shows the model name and tag, the R package (with a link to its R
-documentation), the tuning parameters, whether a model-based variable
-importance is available, and the caret tags of the model.</p>
+<p>Use this box to check the current choice before training. It
+shows:</p>
+<ul>
+<li>the model name and tag;</li>
+<li>the R package, with a link to its documentation;</li>
+<li>the tuning parameters;</li>
+<li>whether the model has its own variable-importance measure (if not,
+<strong>2.4. Importance</strong> uses a model-independent one);</li>
+<li>the caret tags of the model.</li>
+</ul>
 </div>
 <div id="validation" class="section level4 unnumbered">
 <h4 class="unnumbered">Validation</h4>
@@ -11795,7 +12190,8 @@ href="#spatiotemporal-block-cv">Spatiotemporal block CV</a>.</td>
 </tbody>
 </table>
 <p>The first five methods split the observations at random (Fig.
-S8.6.1); the block methods are shown in Figs. S8.6.2 to S8.6.4.</p>
+S8.6.1); the block methods are shown in Figs. S8.6.2, S8.6.3 and
+S8.6.5.</p>
 <div style="text-align: center">
 <div class="float" id="fig_validation_resampling">
 <img src="images/validation-resampling-schemes.png" width="820"
@@ -12195,6 +12591,18 @@ spatiotemporal windows check whether the validation scheme lets
 information from the test period reach the training data. The check
 appears above the create button and is updated as the parameters change.
 Calendar variables are not checked.</p>
+<div style="text-align: center">
+<div class="float" id="fig_leakage">
+<img src="images/validation-lead-gap-leakage.png" width="820"
+alt="Fig. S8.6.4 - Why a lead response needs Gap blocks in prequential CV (lead of 3 time steps, 1 block = 1 time step, horizon 3). Without a gap, the last training rows have targets taken from the test period; a gap of lead - 1 = 2 blocks leaves them out, so every training target is known when the first test row is predicted." />
+<div class="figcaption">Fig. S8.6.4 - Why a lead response needs
+<strong>Gap blocks</strong> in prequential CV (lead of 3 time steps, 1
+block = 1 time step, horizon 3). Without a gap, the last training rows
+have targets taken from the test period; a gap of lead - 1 = 2 blocks
+leaves them out, so every training target is known when the first test
+row is predicted.</div>
+</div>
+</div>
 <table>
 <caption>Leakage check levels</caption>
 <colgroup>
@@ -12291,15 +12699,15 @@ and set <strong>Gap blocks</strong> to cover the lead.</p>
 <h4 class="unnumbered">Spatiotemporal block CV</h4>
 <p>Requires the Coords-Attribute in the Training Datalist. Folds combine
 contiguous spatial blocks with temporal blocks, so the test data are
-separated from the training data in both space and time (Fig. S8.6.4).
+separated from the training data in both space and time (Fig. S8.6.5).
 The <strong>Spatiotemporal Cross-Validation</strong> window has two
 tabs: <strong>Create Spatiotemporal Folds</strong> and <strong>Cell Size
 Evaluation</strong>.</p>
 <div style="text-align: center">
 <div class="float" id="fig_validation_st">
 <img src="images/validation-spatiotemporal-schemes.png" width="820"
-alt="Fig. S8.6.4 - Training and test data of each split in the two spatiotemporal schemes, for 3 temporal blocks and 2 spatial folds. Each cube is the study area (lat, long) over time." />
-<div class="figcaption">Fig. S8.6.4 - Training and test data of each
+alt="Fig. S8.6.5 - Training and test data of each split in the two spatiotemporal schemes, for 3 temporal blocks and 2 spatial folds. Each cube is the study area (lat, long) over time." />
+<div class="figcaption">Fig. S8.6.5 - Training and test data of each
 split in the two spatiotemporal schemes, for 3 temporal blocks and 2
 spatial folds. Each cube is the study area (lat, long) over time.</div>
 </div>
@@ -12391,11 +12799,22 @@ size</strong>.</p>
 number="8.6.3">
 <h3><span class="header-section-number">8.6.3</span> Feature selection
 with rfGA</h3>
-<p>When <strong>Model</strong> is <code>rfGA</code>, the Training panel
-is replaced by a genetic-algorithm search for the subset of predictors
-that gives the best random forest (<code>caret::gafs</code> with
-<code>rfGA</code> functions). Each candidate subset is evaluated with a
-random forest and resampling.</p>
+<p>Feature selection looks for a smaller set of predictors that predicts
+as well as, or better than, the full set. A smaller set gives a simpler
+model that is easier to interpret and to apply. It can also reduce
+overfitting when many predictors are noise. When <strong>Model</strong>
+is <code>rfGA</code>, the Training panel is replaced by a
+genetic-algorithm search (<code>caret::gafs</code> with the
+<code>rfGA</code> functions). The search starts from a population of
+random subsets of predictors and improves them over several generations
+by crossover and mutation. Each subset is scored by the out-of-bag
+performance of a random forest fitted to it.</p>
+<p>Choosing among many subsets with the same data overestimates how good
+the chosen subset is. The <strong>Resampling</strong> box corrects for
+this. The whole search is repeated within each resample, and the best
+subset of each generation is tested on the held-out observations. The
+generation with the best mean held-out performance sets which subset is
+kept from the final search on all training observations.</p>
 <table>
 <caption>rfGA parameters</caption>
 <colgroup>
@@ -12411,36 +12830,37 @@ random forest and resampling.</p>
 <tbody>
 <tr class="odd">
 <td><strong>ntree</strong></td>
-<td>Number of trees of each random forest (default 50).</td>
+<td>Number of trees in each random forest (default 50).</td>
 </tr>
 <tr class="even">
 <td><strong>iters</strong></td>
-<td>Number of generations of the search (default 1).</td>
+<td>Number of generations (default 1). With 1 generation, the search
+only compares <strong>popSize</strong> random subsets. A real search
+needs many generations, and the running time grows with
+<strong>iters</strong> × <strong>popSize</strong> × the number of
+resamples.</td>
 </tr>
 <tr class="odd">
 <td><strong>popSize</strong></td>
-<td>Number of subsets evaluated in each generation (default 50).</td>
+<td>Number of subsets in each generation (default 50).</td>
 </tr>
 <tr class="even">
-<td><strong>pcrossover</strong></td>
-<td>Crossover probability (default 0.8).</td>
+<td><strong>pcrossover</strong>, <strong>pmutation</strong></td>
+<td>Probabilities of crossover and mutation (defaults 0.8 and 0.1).</td>
 </tr>
 <tr class="odd">
-<td><strong>pmutation</strong></td>
-<td>Mutation probability (default 0.1).</td>
-</tr>
-<tr class="even">
 <td><strong>elite</strong></td>
-<td>Number of best subsets kept unchanged in the next generation
+<td>Number of best subsets copied unchanged to the next generation
 (default 0).</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Method</strong>, <strong>CV
 folds</strong>/<strong>Number</strong>, <strong>Repeat</strong></td>
-<td>Resampling used to evaluate each subset: <code>cv</code>,
-<code>repeatedcv</code> or <code>boot</code>.</td>
+<td>Resampling of the search: <code>cv</code> (default, 5 folds),
+<code>repeatedcv</code> or <code>boot</code>, as described under
+<strong>Validation</strong> above.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Seed</strong></td>
 <td>Seed set before the search, for reproducible results (empty: no
 seed).</td>

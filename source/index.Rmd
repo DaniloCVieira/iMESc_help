@@ -2999,8 +2999,12 @@ Choose the **Method**, set **K.max** (default 24) and click **RUN >>**. The clus
 
 Density-based methods find groups of observations separated by regions of low density. They do not need the number of clusters in advance, can find clusters of any shape, and leave isolated observations as **noise** instead of forcing them into a cluster. The module (menu **Density-based (DBSCAN)**) offers two methods, implemented in iMESc:
 
--   **DBSCAN** (Ester et al., 1996): an observation is a *core point* when at least **minPts** observations (itself included) lie within distance **eps**. Core points within eps of each other are joined into the same cluster; non-core points within eps of a core point are *border* points of its cluster; the remaining points are noise. One eps is used for the whole data set, so clusters of very different densities are hard to separate.
+-   **DBSCAN** (Ester et al., 1996): an observation is a *core point* when at least **minPts** observations (itself included) lie within distance **eps**. Core points within eps of each other are joined into the same cluster; non-core points within eps of a core point are *border* points of its cluster; the remaining points are noise (Fig. S8.5.4.1a). One eps is used for the whole data set, so clusters of very different densities are hard to separate (Fig. S8.5.4.1c).
 -   **HDBSCAN** (Campello et al., 2013, 2015): runs DBSCAN for all values of eps at once and keeps the most stable clusters. The *core distance* of a point is the distance to its (minPts − 1)-th nearest neighbour, and the *mutual reachability distance* between points $a$ and $b$ is $$d_{\mathrm{mreach}}(a,b)=\max\{\mathrm{core}(a),\ \mathrm{core}(b),\ d(a,b)\}.$$ The minimum spanning tree of these distances gives a hierarchy of clusters. Branches with fewer points than the **Min cluster size** are treated as points falling out of their parent cluster, which gives the *condensed tree*. Each cluster gets a *stability*, the sum over its points of $\lambda_x-\lambda_{\mathrm{birth}}$, where $\lambda = 1/\mathrm{distance}$, $\lambda_{\mathrm{birth}}$ is the level at which the cluster appears and $\lambda_x$ the level at which point $x$ leaves it.
+
+::: {style="text-align: center"}
+![Fig. S8.5.4.1 - (a) Core, border and noise points of DBSCAN. (b) k-distance plot of the data in (c): an eps that fits the dense group is too small for the sparse group. (c) DBSCAN with two eps values and HDBSCAN on groups of different densities. Clusters computed with the DBSCAN and HDBSCAN functions of iMESc.](images/dbscan-concepts.png){#fig_dbscan width="820"}
+:::
 
 The **?** icon next to the module title opens a help window with these descriptions.
 
@@ -3052,13 +3056,11 @@ With **Weight neurons by hits**, $n$ is the number of observations.
 
 | View | Description |
 |----|----|
-| **k-distance** | Distance of every observation to its (minPts − 1)-th nearest neighbour, sorted. Points inside clusters have small distances and noise has large ones. The red point marks the knee of the curve, the classic eps choice, which often joins groups without a clear density gap. For DBSCAN, a dotted line marks the current eps and, after **Suggest eps**, a green line and band mark the suggested eps and its stable range. For HDBSCAN the curve shows the core distances: long flat parts indicate dense groups. With neurons weighted by hits, the core distances count the hits. |
+| **k-distance** | Distance of every observation to its (minPts − 1)-th nearest neighbour, sorted (Fig. S8.5.4.1b). Points inside clusters have small distances and noise has large ones. The red point marks the knee of the curve, the classic eps choice, which often joins groups without a clear density gap. For DBSCAN, a dotted line marks the current eps and, after **Suggest eps**, a green line and band mark the suggested eps and its stable range. For HDBSCAN the curve shows the core distances: long flat parts indicate dense groups. With neurons weighted by hits, the core distances count the hits. |
 | **Sensitivity** | **Run sensitivity** repeats the clustering over a range of parameters and plots the number of clusters, the percentage of noise and the DBCV. DBSCAN: a grid of up to 10 eps values (quantiles of the k-distances) × up to 4 minPts values (½, 1, 1.5 and 2 × minPts). HDBSCAN: up to nine min cluster sizes with minPts fixed. With principal axes, **Vary:** **Number of axes** runs the method with 2 to 10 axes, each with its suggested minPts (and, for DBSCAN, its suggested eps). **Combination:** lists every run (preselected: the run with the highest DBCV among those with two or more clusters, or the current number of axes); **Use** copies its parameters to the setup, and **RUN >>** trains the model with them. Prefer stable regions (the same number of clusters over neighbouring values) with high DBCV. |
 | **Condensed tree** | HDBSCAN only: a preview of the condensed tree with the current minPts, min cluster size and selection, before training. Increase the min cluster size to merge small branches, or use **Leaf** selection to split a large cluster. |
 
 Click **RUN >>** to train the model; it opens **2. Results**.
-
-<!-- FIGURE: Density-based clustering, 1. Parameters with the k-distance plot after Suggest eps (green band) -->
 
 #### 2. Results {#dbscan-results .unnumbered}
 

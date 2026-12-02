@@ -10880,9 +10880,9 @@ methods, implemented in iMESc:</p>
 (itself included) lie within distance <strong>eps</strong>. Core points
 within eps of each other are joined into the same cluster; non-core
 points within eps of a core point are <em>border</em> points of its
-cluster; the remaining points are noise. One eps is used for the whole
-data set, so clusters of very different densities are hard to
-separate.</li>
+cluster; the remaining points are noise (Fig. S8.5.4.1a). One eps is
+used for the whole data set, so clusters of very different densities are
+hard to separate (Fig. S8.5.4.1c).</li>
 <li><strong>HDBSCAN</strong> (Campello et al., 2013, 2015): runs DBSCAN
 for all values of eps at once and keeps the most stable clusters. The
 <em>core distance</em> of a point is the distance to its (minPts − 1)-th
@@ -10902,6 +10902,17 @@ level at which the cluster appears and <span
 class="math inline">\(\lambda_x\)</span> the level at which point <span
 class="math inline">\(x\)</span> leaves it.</li>
 </ul>
+<div style="text-align: center">
+<div class="float" id="fig_dbscan">
+<img src="images/dbscan-concepts.png" width="820"
+alt="Fig. S8.5.4.1 - (a) Core, border and noise points of DBSCAN. (b) k-distance plot of the data in (c): an eps that fits the dense group is too small for the sparse group. (c) DBSCAN with two eps values and HDBSCAN on groups of different densities. Clusters computed with the DBSCAN and HDBSCAN functions of iMESc." />
+<div class="figcaption">Fig. S8.5.4.1 - (a) Core, border and noise
+points of DBSCAN. (b) k-distance plot of the data in (c): an eps that
+fits the dense group is too small for the sparse group. (c) DBSCAN with
+two eps values and HDBSCAN on groups of different densities. Clusters
+computed with the DBSCAN and HDBSCAN functions of iMESc.</div>
+</div>
+</div>
 <p>The <strong>?</strong> icon next to the module title opens a help
 window with these descriptions.</p>
 <div id="dbscan-model-setup" class="section level4 unnumbered">
@@ -11108,14 +11119,14 @@ principal axes.</p>
 <tr class="odd">
 <td><strong>k-distance</strong></td>
 <td>Distance of every observation to its (minPts − 1)-th nearest
-neighbour, sorted. Points inside clusters have small distances and noise
-has large ones. The red point marks the knee of the curve, the classic
-eps choice, which often joins groups without a clear density gap. For
-DBSCAN, a dotted line marks the current eps and, after <strong>Suggest
-eps</strong>, a green line and band mark the suggested eps and its
-stable range. For HDBSCAN the curve shows the core distances: long flat
-parts indicate dense groups. With neurons weighted by hits, the core
-distances count the hits.</td>
+neighbour, sorted (Fig. S8.5.4.1b). Points inside clusters have small
+distances and noise has large ones. The red point marks the knee of the
+curve, the classic eps choice, which often joins groups without a clear
+density gap. For DBSCAN, a dotted line marks the current eps and, after
+<strong>Suggest eps</strong>, a green line and band mark the suggested
+eps and its stable range. For HDBSCAN the curve shows the core
+distances: long flat parts indicate dense groups. With neurons weighted
+by hits, the core distances count the hits.</td>
 </tr>
 <tr class="even">
 <td><strong>Sensitivity</strong></td>
@@ -11144,7 +11155,6 @@ selection to split a large cluster.</td>
 </table>
 <p>Click <strong>RUN &gt;&gt;</strong> to train the model; it opens
 <strong>2. Results</strong>.</p>
-<!-- FIGURE: Density-based clustering, 1. Parameters with the k-distance plot after Suggest eps (green band) -->
 </div>
 </div>
 <div id="dbscan-results" class="section level4 unnumbered">

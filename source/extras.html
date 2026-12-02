@@ -1,0 +1,35 @@
+<!-- iMESc help extras (styles in styles.css): full-screen figures (#img-zoom), copy buttons on code blocks, toc highlight offset -->
+<div id="img-zoom" role="dialog" aria-label="Figure"><img alt=""></div>
+<script>
+(function () {
+  var box = document.getElementById('img-zoom');
+  var big = box.querySelector('img');
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest('#main .float img');
+    if (img) { big.src = img.currentSrc || img.src; big.alt = img.alt; box.classList.add('open'); }
+  });
+  box.addEventListener('click', function () { box.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('open'); });
+})();
+// copy button on each code block
+document.querySelectorAll('#main div.sourceCode').forEach(function (box) {
+  var pre = box.querySelector('pre');
+  if (!pre) return;
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'copy-btn';
+  b.textContent = 'Copy';
+  b.addEventListener('click', function () {
+    navigator.clipboard.writeText(pre.innerText.trimEnd()).then(function () {
+      b.textContent = 'Copied'; b.classList.add('done');
+      setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('done'); }, 1500);
+    });
+  });
+  box.appendChild(b);
+});
+// the fixed top bar covers ~60px: make the toc highlight the section under it
+$(function () {
+  var spy = $('body').data('bs.scrollspy');
+  if (spy) { spy.options.offset = 100; $('body').scrollspy('refresh'); spy.process(); }
+});
+</script>

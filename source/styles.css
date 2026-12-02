@@ -1,668 +1,820 @@
-/* Load IBM Plex Sans font from Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap');
+/* iMESc help - styles on top of rmdformats::readthedown
+   Colours follow the app: blue #05668D (header/sidebar) and sea green #2E8B57 (logo header). */
 
-/* Global styles */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Alata&display=swap');
+
+:root {
+  --blue: #05668D;
+  --blue-dark: #044f6d;
+  --blue-soft: #e8f2f6;
+  --green: #2E8B57;
+  --green-soft: #eaf5ef;
+  --amber: #b26a00;
+  --amber-soft: #fff6e0;
+  --text: #1f2a33;
+  --muted: #5f6b75;
+  --line: #dfe5ea;
+  --page: #ffffff;
+  --band: #f2f7f9;
+  --text-w: 900px;
+  --indent: 1.5rem;
+  --bar-h: 72px;
+  --num: #7d97a5;
+  --side-w: 320px;
+}
+
+/* ---------- base ---------- */
 body {
-  color: black;
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 12px;
+  color: var(--text);
+  font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 15px;
+  background: var(--page);
 }
 
-/* Navigation styles */
-#nav-top {
-  color: #05668D;
-  font-size: 28px;
+p,
+#content p,
+#main ul, #main ol,
+#content ul, #content ol {
+  font-size: 15px;
+  line-height: 1.55;
 }
 
-/* Main content styles */
+p, #content p, #main p {
+  margin: 0 0 0.65em 0;
+}
+
+/* links: plain blue, green underline on hover (replaces readthedown's pink sliding background) */
+a, a:visited,
+#main :not(.leaflet-control) > a {
+  color: var(--blue);
+  background-image: none;
+  font-weight: inherit;
+  padding: 0;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(5, 102, 141, 0.3);
+  transition: color .15s, border-color .15s;
+}
+
+a:hover, a:focus,
+#main :not(.leaflet-control) > a:hover {
+  color: var(--green);
+  background: none;
+  border-bottom-color: var(--green);
+}
+
+#sidebar a, #sidebar a:visited, #toc a {
+  border-bottom: none;
+}
+
+code, pre, kbd {
+  font-family: 'IBM Plex Mono', Consolas, monospace;
+}
+
+code {
+  color: #24323c;
+  background: #eaf0f3;
+  border: 1px solid #dde6eb;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 88%;
+}
+
+#content pre.sourceCode,
+#content pre {
+  margin: 0.4em 0 0.8em 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f7f9fa;
+}
+
+#content div.sourceCode {
+  background: none;
+  margin: 0;
+  overflow: visible;
+}
+
+#content div.sourceCode { position: relative; }
+
+.copy-btn {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  padding: 2px 9px;
+  font: 500 12px 'IBM Plex Sans', sans-serif;
+  color: var(--muted);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .15s, color .15s, border-color .15s;
+}
+
+#content div.sourceCode:hover .copy-btn,
+.copy-btn:focus { opacity: 1; }
+.copy-btn:hover { color: var(--blue); border-color: var(--blue); }
+.copy-btn.done { color: var(--green); border-color: var(--green); opacity: 1; }
+
+#content pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* ---------- page frame ---------- */
 #content {
-  padding: 0px;
-  max-width: 1400px;
+  background: var(--page);
+  max-width: none;
   min-height: 100%;
-  background: #fcfcfc;
 }
 
 #main {
-  padding: 0px;
-  margin: 0px;
+  max-width: none;
+  margin: 0;
 }
 
-#content > h1 {
-  font-size: 25px;
-  font-family: 'Alata', sans-serif;
-  margin: 0px;
+/* top bar: the h1.title text is replaced by the app name */
+h1.title {
+  background: var(--blue);
+  color: var(--blue);
+  font-size: 0;
+  margin: 0;
+  border: none;
 }
 
-/* Page titles */
-
-
-
-h1.title::after {
-  font-weight: normal;
-}
-
-.title {
-  width: 100%;
-  margin: 0px;
-  padding-top: 4px;
-  padding-bottom: 4px;
-  font-weight: normal;
-  position: fixed;
-  top: 0px;
-
-
-
-}
-
-/* Sidebar styles */
-#sidebar {
-  background-color: #05668D;
+.title:after {
+  content: 'iMESc: an Interactive Machine learning App for Environmental Sciences';
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 400;
   color: white;
-  margin: 0px;
-  padding: 0px;
-  width: 30%;
 }
 
-div#content {
-  margin: 0px;
-  padding: 0px;
-  margin-left: 30%;
-  padding-left: 0px;
-  max-width: 1400px;
-  min-height: 100%;
+/* ---------- sidebar ---------- */
+#sidebar {
+  background-color: var(--blue);
+  color: white;
 }
 
 #sidebar a {
   color: white;
 }
 
+#sidebar a:hover {
+  background-color: var(--blue-dark);
+}
+
 #sidebar h2 {
-  z-index: 200;
-  background-color: #05668D;
-  text-align: center;
-  padding: 0.809em;
-  display: inline-block;
-  font-size: 100%;
-  margin-top: 0px;
+  background-color: var(--blue);
+  margin: 0;
+  box-sizing: border-box;
+  height: var(--bar-h);
+  /* #sidebar is a flex column: without this the header shrinks when the TOC grows */
+  flex: 0 0 var(--bar-h);
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 #sidebar h2:before {
-  content: ' ';
-  background: url(logo.png);
-  background-size: 100% 100%;
+  content: '';
+  background: url('images/logo.png') center / contain no-repeat;
   display: inline-block;
-  height: 40px;
-  width: 40px;
-  padding-top: 10px;
-  text-align: center;
+  flex: 0 0 auto;
+  height: 46px;
+  width: 46px;
 }
 
+/* the word iMESc uses the app's font (Alata) */
 #sidebar > h2 > a {
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-  -webkit-text-size-adjust: 100%;
   font-family: 'Alata', sans-serif;
   font-weight: normal;
-  display: inline-block;
-  font-size: 36px;
-  padding-left: 10px;
+  font-size: 34px;
+  padding: 0;
 }
 
 #sidebar > h2 > a > sup {
-  font-weight: 100;
-  font-size: 55%;
-  top: -0.8em;
+  font-weight: 400;
+  font-size: 50%;
+  top: -0.9em;
+  color: #cfe8f2;
 }
 
-/* Miscellaneous styles */
-.boxtext {
-  background: WhiteSmoke;
+#sidebar h2 a:hover {
+  background: none;
 }
 
-#content > h1 > sup {
-  display: none;
+#postamble {
+  background: var(--blue-dark);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-.click-to-gif img {
+/* table of contents */
+#toc {
+  padding-top: 8px;
+}
+
+#content #toc ul, #content #toc ol, #content #toc dl {
+  margin: 0;
+  padding: 0;
+  line-height: 1.35;
+}
+
+#content #toc li {
+  margin: 0;
+}
+
+#content #toc li ul {
+  margin-left: 14px;
+}
+
+#toc a {
   display: block;
-}
-
-.click-to-gif input[type=checkbox] {
-  position: absolute;
-  left: -100vw;
-}
-
-label.click-to-gif {
-  display: block;
-  float: left;
-  background: DimGrey no-repeat center center;
-  background-image: url('images/cog_button.png');
-}
-
-.click-to-gif:hover,
-.click-to-gif:focus-within {
-  background: DarkSlateGrey no-repeat center center;
-  background-image: url('images/cog_button.png');
-}
-
-.click-to-gif input[type=checkbox] + img {
-  opacity: 0;
-}
-
-.click-to-gif input[type=checkbox]:checked + img {
-  opacity: 1;
-}
-
-.like {
-  display: block;
-  width: 110px;
-  height: 110px;
-  margin: 0 auto;
-  background: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/349115/like_animation.png) 0 0 no-repeat;
-  background-size: 3000%;
-  animation: like-gif steps(28) 1s infinite both;
-}
-
-.pause {
-  animation-play-state: paused;
-}
-
-@keyframes like-gif {
-  0% {
-    background-position: 0%;
-  }
-  100% {
-    background-position: 100%;
-  }
-}
-
-/* Heading styles */
-#main h1,#main h2,#main h3,#main h4,#main h5,#main h6,#main legend {
-  font-family: 'Alata', sans-serif;
-  font-weight: normal;
-  padding: 5px;
-}
-
-h1.title{
-   background: #05668D;
-   color: white;
-}
-h1 {
-  font-size: 25px;
-  border-top: double 2px#05668D;;
-
-  color: #05668D;
-  padding: 5px;
-  padding-left: 20px;
-  margin: -10px;
-  margin-bottom: 10px;
-
-
-}
-
-h2 {
-  font-size: 20px;
-  color: #696969;
-  border-top: 1px dashed  #696969;
-  padding: 5px;
-  margin: 0px;
-
-}
-
-h3 {
-  font-size: 18px;
-  border-top: 1px dashed gray;
-  padding: 5px;
-  margin: 0px;
-
-}
-
-h4 {
-  font-size: 16px;
-
-}
-
-h5 {
-  font-size: 15px;
-
-}
-
-/* Section styles */
-.section {
-  margin: 0px;
-  text-indent: 30px;
-  padding: 0px;
-  margin-right: 30px;
-  margin-left: -5px;
-  padding: 10px; /* Add 10px space before each section */
-
-}
-
-
-
-.section p {
-  padding: 0px;
-  padding-left: 20px;
-  margin: 0px;
-}
-
-
-
-
-
-
-
-.section .level4 {
-
-
-  margin-top: 0px;
+  padding: 4px 12px 4px 16px !important;
+  border-left: 3px solid transparent;
+  line-height: 1.35;
   font-size: 14px;
+}
 
+#toc li ul li a {
+  font-size: 13.5px;
+  color: #dcecf2;
 }
-.section .level4 h4 {
-  margin-top: 10px;
-   margin-bottom: 5px;
+
+/* active item: sea green (as the app's logo header); active sub-item: white with a green bar */
+#toc ul.nav li.active > a {
+  border: none !important;
+  border-left: 4px solid #1f6b41 !important;
+  background: var(--green) !important;
+  color: white !important;
+  font-weight: 600 !important;
 }
-/* Table styles */
+
+#toc ul.nav li.active ul li a {
+  border: none !important;
+  border-left: 4px solid transparent !important;
+  background: transparent !important;
+  color: #dcecf2 !important;
+  font-weight: 400 !important;
+}
+
+#toc ul.nav li.active ul li.active > a {
+  border: none !important;
+  border-left: 4px solid var(--green) !important;
+  background: white !important;
+  color: var(--blue-dark) !important;
+  font-weight: 600 !important;
+}
+
+/* third level (readthedown paints it gray) */
+#toc ul.nav li.active ul li.active ul li a {
+  border: none !important;
+  border-left: 4px solid transparent !important;
+  background: transparent !important;
+  color: #dcecf2 !important;
+  font-weight: 400 !important;
+}
+
+#toc ul.nav li.active ul li.active ul li.active a {
+  border-left: 4px solid #7fd4a2 !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: white !important;
+  font-weight: 600 !important;
+}
+
+#toc ul.nav li.active > a .toc-section-number {
+  color: #d7f5e3;
+}
+
+#toc ul.nav li.active ul li.active > a .toc-section-number {
+  color: var(--green);
+}
+
+#toc ul.nav li.active ul li.active ul li.active > a .toc-section-number,
+#toc ul.nav li.active ul li.active ul li a .toc-section-number {
+  color: inherit;
+  opacity: 0.75;
+}
+
+#toc .toc-section-number {
+  color: #a9d3e3;
+  margin-right: 4px;
+}
+
+
+#toc img {
+  vertical-align: middle;
+}
+
+/* ---------- headings ---------- */
+#main h1, #main h2, #main h3, #main h4, #main h5, #main h6, #main legend {
+  font-family: 'IBM Plex Sans', sans-serif;
+  scroll-margin-top: calc(var(--bar-h) + 12px);
+}
+
+#main h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--blue);
+  margin: 0 0 0.4em 0;
+  padding: 0;
+  border: none;
+}
+
+/* main sections in full-width bands, alternating white and a light blue-grey;
+   the text inside keeps a comfortable reading width */
+#main > .section.level1 {
+  margin: 0;
+  padding: 1.8em 3em 2em 3em;
+}
+
+#main > .section.level1 > * {
+  max-width: var(--text-w);
+}
+
+#main > .section.level1:nth-child(even of .section.level1) {
+  background: var(--band);
+  border-top: 1px solid #e3ebef;
+  border-bottom: 1px solid #e3ebef;
+}
+
+/* inside the tinted bands, code, tables and figures stay on white */
+#main > .section.level1:nth-child(even of .section.level1) pre,
+#main > .section.level1:nth-child(even of .section.level1) table:not(.dataTable),
+#main > .section.level1:nth-child(even of .section.level1) .float img {
+  background: white;
+}
+
+/* section number: green badge */
+#main h1 .header-section-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.45em;
+  height: 1.45em;
+  padding: 0 0.3em;
+  margin-right: 0.45em;
+  border-radius: 8px;
+  background: var(--green);
+  color: white;
+  font-size: 0.8em;
+  font-weight: 600;
+  vertical-align: 0.1em;
+}
+
+/* sub-sections: content indented; the title carries a green bar aligned with the section title */
+#main .section.level2 {
+  padding-left: var(--indent);
+  margin-top: 1.2em;
+  padding-top: 0.1em;
+  /* dashed separator above each sub-section: 6px dashes, 5px gaps */
+  background-image: linear-gradient(to right, #a9c3cf 55%, transparent 0);
+  background-size: 11px 1px;
+  background-repeat: repeat-x;
+  background-position: left top;
+}
+
+/* level 2: dark blue, aligned with the section title; the dashed rule above separates it */
+#main h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1d4e63;
+  margin: 0.85em 0 0.35em calc(-1 * var(--indent));
+  padding: 0;
+  border: none;
+  line-height: 1.3;
+}
+
+#main .section.level3 {
+  padding-left: 0;
+}
+
+/* level 3: same left edge as its text, smaller, in the app blue */
+#main h3 {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--blue);
+  margin: 1.5em 0 0.4em 0;
+  padding: 0;
+  border: none;
+}
+
+#main h2 + .section.level3 > h3,
+#main h2 + p + .section.level3 > h3 {
+  margin-top: 0.8em;
+}
+
+#main h3 .header-section-number {
+  color: var(--num);
+}
+
+#main h4 {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #2c3e4a;
+  margin: 1em 0 0.25em 0;
+  padding: 0;
+}
+
+#main h5 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0.9em 0 0.2em 0;
+  padding: 0;
+}
+
+.header-section-number {
+  color: var(--num);
+  margin-right: 8px;
+}
+
+#main h2 .header-section-number,
+#main h3 .header-section-number,
+#main h4 .header-section-number {
+  font-weight: 500;
+  margin-right: 10px;
+}
+
+/* icons used in the headings (tool and menu buttons) */
+#main h1 img, #main h2 img, #main h3 img {
+  vertical-align: middle;
+  margin: 0 6px 3px 2px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.section[id] {
+  scroll-margin-top: calc(var(--bar-h) + 12px);
+}
+
+.section,
+.section p,
+.section .level2,
+.section .level3,
+.section .level4 {
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0;
+  background: none;
+  text-indent: 0;
+}
+
+/* ---------- lists ---------- */
+#main ul, #main ol,
+#content ul, #content ol,
+article ul, article ol {
+  margin: 0.15em 0 0.55em 0;
+  padding-left: 1.6em;
+  line-height: 1.5;
+  text-indent: 0;
+}
+
+#main li, #content li {
+  margin: 0 0 0.15em 0;
+}
+
+/* code blocks inside list steps */
+#main li div.sourceCode, #main li pre {
+  margin: 0.35em 0 0.6em 0;
+}
+
+#main li p, #content li p, article li p {
+  margin: 0;
+  padding: 0;
+  text-indent: 0;
+}
+
+li::marker {
+  color: var(--num);
+  font-weight: 600;
+}
+
+/* the name iMESc in the text, in the app's font */
+.imesc { font-family: 'Alata', sans-serif; }
+.imesc-tag { font-family: 'Alata', sans-serif; color: var(--blue); }
+.imesc-tag-italic { font-family: 'Alata', sans-serif; color: var(--blue); font-style: italic; }
+
+/* ---------- emphasis and call-outs ---------- */
+/* inline warnings: highlighted text instead of red italics */
+.empha {
+  color: #6b3f00;
+  background: var(--amber-soft);
+  font-style: normal;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+.empha em, .empha strong {
+  font-style: normal;
+}
+
+/* block call-outs, in the Rmd:  ::: {.callout-important}  ...  :::  (also -note and -tip) */
+.callout-note, .callout-important, .callout-tip {
+  margin: 1em 0 1.2em 0;
+  padding: 0.7em 1em;
+  border-left: 4px solid var(--blue);
+  background: var(--blue-soft);
+  border-radius: 0 6px 6px 0;
+}
+
+.callout-note, .callout-important, .callout-tip {
+  position: relative;
+  padding-left: 3.1em;
+}
+
+.callout-note::before, .callout-important::before, .callout-tip::before {
+  position: absolute;
+  left: 0.95em;
+  top: 0.85em;
+  width: 1.45em;
+  height: 1.45em;
+  border-radius: 50%;
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.45em;
+  text-align: center;
+  background: var(--blue);
+  content: 'i';
+}
+
+.callout-important::before { background: var(--amber); content: '!'; }
+.callout-tip::before { background: var(--green); content: '✓'; }
+
+.callout-important {
+  border-left-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.callout-tip {
+  border-left-color: var(--green);
+  background: var(--green-soft);
+}
+
+#main .callout-note p:last-child, #main .callout-important p:last-child, #main .callout-tip p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- figures and videos ---------- */
+#main .float {
+  margin: 1.2em 0 1.6em 0;
+  text-align: center;
+}
+
+#main .float img, #main .float video, img.img1 {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  padding: 0;
+  margin: 0;
+}
+
+#main .float img {
+  cursor: zoom-in;
+}
+
+img.img1 {
+  width: 100%;
+}
+
+#main .figcaption,
+.figcaption {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 8px auto 0 auto;
+  max-width: 90%;
+  text-align: center;
+}
+
+/* figures floated to the right in the source keep their float, with room around */
+#main .float img[style*="float: right"],
+#main .float img[style*="float:right"] {
+  margin: 0 0 12px 20px;
+}
+
+/* full-screen view of a figure (script in index.Rmd) */
+#img-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(10, 20, 28, 0.88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+  padding: 24px;
+}
+
+#img-zoom.open {
+  display: flex;
+}
+
+#img-zoom img {
+  max-width: 100%;
+  max-height: 100%;
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- tables ---------- */
 table {
   border-collapse: collapse;
 }
 
 .table-wrapper {
-  margin-left: 60px;
-  margin-right: 60px;
-  margin-top: 10px;
-    font-size: 12px;
+  margin: 0.8em 0 1.4em 0;
+  overflow-x: auto;
 }
 
 .table-wrapper p {
-  font-size: 12px;
-  border-width: 3px;
-  padding: 0px;
-  margin: 0px;
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
 }
 
-/* Specific table column widths */
-#results > div.table-wrapper > table > colgroup > col:nth-child(1) {
-  width: 20%;
-}
-
-#results > div.table-wrapper > table > colgroup > col:nth-child(2) {
-  width: 80%;
-}
-
-#quality-measures > div > table > colgroup > col:nth-child(1) {
-  width: 20%;
-}
-
-#quality-measures > div > table > colgroup > col:nth-child(2) {
-  width: 80%;
-}
-
-#predict > div.table-wrapper > table > colgroup > col:nth-child(1) {
-  width: 30%;
-}
-
-#predict > div.table-wrapper > table > colgroup > col:nth-child(2) {
-  width: 70%;
-}
-
-#hierarchical-clustering > div.table-wrapper > table > colgroup > col:nth-child(1) {
-  width: 30%;
-}
-
-#hierarchical-clustering > div.table-wrapper > table > colgroup > col:nth-child(2) {
-  width: 70%;
-}
-
-#content p {
-  margin-bottom: 0px;
-}
-
-#main ol li p,#content ol li p,article ol li p {
-  text-indent: 0px;
-  padding-left: 5px;
-}
-
-ul,ol,dl {
-  list-style-image: none;
-  margin: 0px;
-  margin-left: 40px;
-  padding: 0px;
-}
-
-#main ol,
-#content ol,
-article ol {
-  line-height: 24px;
-  margin-bottom: 0px;
-}
-
-li::marker {
-  color: SeaGreen;
-  font-weight: bold;
-  font-size: 14px;
-
-
-}
-.section ol{
-  padding-left: 30px;
-}
-.section ul li p {
-  margin: 0px;
-  padding: 0px;
-  padding-left: 0px;
-  text-indent: 0px;
-  margin-left: 0px;
-}
-
-#toc li ul li a {
-  padding: 2px;
-  margin: 0px;
-}
-
-#toc li a {
-  padding: 3px;
-  margin: 0px;
-}
-
-#toc li ul {
-  padding: 0px;
-  margin: 0px;
-  margin-left: 20px;
-}
-
-#toc > ul > li.active > ul > li.active > ul > li:nth-child(1) {
-  padding: 0px;
-  margin: 0px;
-}
-
-#toc li ul li ul li a {
-  padding: 3px;
-  margin: 0px;
-}
-
-/* Specific toc level 1 -active */
-#toc ul.nav li.active a {
-  color: #05668D !important;
-  font-weight: bold !important;
-  background: yellow;
-  padding-left: 10px !important;
-  padding-right: 10px !important;
-}
-
-/* toc level 2 -default */
-#toc ul.nav li.active ul li a {
-  background-color: #04658bff;
-  border-right: solid 1px #c9c9c9 !important;
-  color: white !important;
-  border-left: dashed 1px white !important;
-  font-weight: normal !important;
-}
-
-/* toc level 2 -active */
-#toc ul.nav li.active ul li.active a {
-  background-color: #05668D;
-  color: yellow !important;
-  font-weight: bold !important;
-  border: solid 1px transparent !important;
-  border-left: solid 3px yellow !important;
-}
-
-/* toc level 3 -default */
-#toc ul.nav li.active ul li.active ul li a {
-  background-color: #05668D !important;
-  font-weight: normal !important;
-  display: block !important;
-  border-left: dashed 1px yellow !important;
-  color: white !important;
-}
-
-/* toc level 3 -active */
-#toc ul.nav li.active ul li.active ul li.active a {
-  color: orange !important;
-  font-weight: bold !important;
-  display: block !important;
-  border-left: solid 3px orange !important;
-}
-
-#content pre.sourceCode {
-  margin: 0px 20px 0px 40px;
-}
-
-#content pre {
-  padding: 10px;
-  text-indent: 0px;
-}
-/* teste */
-
-
- .toc-section-number::after{
-  content: '.'
-}
-
-#toc ul, #toc ol, #toc dl {
-  margin-left: 20px;
-
-}
- .header-section-number::after{
-  content: '.'
-}
-#main ul, #content .toctree-wrapper ul, article ul {
-    list-style: disc;
-    line-height: 24px;
-
-    margin-bottom: 0px;
-      text-indent: 0px;
-}
-#main ol li, #content ol li, article ol li {
-    margin-left: 0px;
-}
-#main ol p, #main ul p {
-    margin-bottom: 0px;
-}
-
-#main table:not(.dataTable) td, #main table:not(.dataTable) th {
-    font-size: 12px;
-    padding: 0px 10px 0px 10px;
-    margin: 0;
-    overflow: visible;
-    border: 1px solid #e1e4e5;
-}
-
-#exchange-factorvariables table {
+#main table:not(.dataTable) {
   width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-}
-#exchange-factorvariables th:nth-child(1), td:nth-child(1) {
-  width: 20%;
+  font-size: 13.5px;
 }
 
-#exchange-factorvariables th:nth-child(2), td:nth-child(2) {
-  width: 15%;
+#main table:not(.dataTable) td,
+#main table:not(.dataTable) th {
+  font-size: 13.5px;
+  line-height: 1.45;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  vertical-align: top;
+  white-space: normal;
 }
 
-
-
-
-
-#main img {
- box-shadow: inset 0 0 10px rgba(0,0,0,0.30);
-
-
-
-}
-img.img1 {
-    width: 100%;
-    margin: 0px;
-    padding: 20px;
-    margin-right: 50px;
-   text-indent: 0px;
-   max-width: 90%;
-   margin-top: 10px;
-}
-#content img  {
-    max-width: 90%;
+#main table:not(.dataTable) th,
+#main table:not(.dataTable) thead td {
+  background: var(--blue-soft);
+  color: var(--blue-dark);
+  font-weight: 600;
 }
 
-
-#imesc00 {
-  display: flex;
- width: 100%;
-
+#main table:not(.dataTable) tbody tr:nth-child(even) {
+  background: #f6f8f9;
 }
-#image_girl,#image_girl p {
-   align: right;
-   display: inline-block;
+
+#main table:not(.dataTable) caption,
+.table-wrapper caption {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+  padding-bottom: 6px;
 }
-#imesc0, #imesc0 p{
-  text-indent: 0px;
+
+#datalist td:first-child {
+  white-space: nowrap;
+}
+
+#biological-diversity-indexes td, #biological-diversity-indexes th {
+  font-size: 12.5px !important;
+}
+
+/* specific column widths */
+#results > div.table-wrapper > table > colgroup > col:nth-child(1),
+#quality-measures > div > table > colgroup > col:nth-child(1) { width: 20%; }
+#results > div.table-wrapper > table > colgroup > col:nth-child(2),
+#quality-measures > div > table > colgroup > col:nth-child(2) { width: 80%; }
+#predict > div.table-wrapper > table > colgroup > col:nth-child(1),
+#hierarchical-clustering > div.table-wrapper > table > colgroup > col:nth-child(1) { width: 30%; }
+#predict > div.table-wrapper > table > colgroup > col:nth-child(2),
+#hierarchical-clustering > div.table-wrapper > table > colgroup > col:nth-child(2) { width: 70%; }
+
+#exchange-factorvariables table { width: 100%; }
+#exchange-factorvariables th:nth-child(1), #exchange-factorvariables td:nth-child(1) { width: 20%; }
+#exchange-factorvariables th:nth-child(2), #exchange-factorvariables td:nth-child(2) { width: 15%; }
+
+.small_table div.MathJax_Display {
+  text-align: left !important;
+  color: gray;
+  white-space: normal;
+  font-size: 10px;
+}
+
+/* ---------- page-specific blocks ---------- */
+#introduction {
+  background: url('images/image1345.png');
+  background-size: 90% auto;
+  background-position: right bottom;
+  background-repeat: no-repeat;
+  padding-bottom: 2em;
+}
+
+#intro_content { width: 70%; }
+
+#datalist_table { max-width: 60%; }
+#fig_datalist { max-width: 100%; display: block; }
+#fig_model_building { max-width: 100%; }
+
+.boxtext { background: WhiteSmoke; }
+.divflex { width: 100%; display: flex; }
+
+#imesc00 { display: flex; width: 100%; }
+#image_girl, #image_girl p, #image_boy, #image_boy p { display: inline-block; }
+#imesc0, #imesc0 p {
+  text-indent: 0;
   font-size: 50px;
   width: 80%;
   vertical-align: middle;
   display: inline-block;
   text-align: center;
 }
-#image_boy,#image_boy p {
 
-   display: inline-block;
-}
-
-#introduction {
-
-
-  background: url('images/image1345.png');
-  background-size: 90% auto;
-  background-position: right bottom;
-  background-repeat: no-repeat;
-}
-
-#intro_content{
-  width:70% ;
-}
-
-.empha {
-  color: red;
-  font-style: italic;
-}
-
-
-#datalist_table{
-  max-width: 50%;
-}
-#fig_datalist{
-  max-width: 100%;
+/* click-to-gif buttons */
+.click-to-gif img { display: block; }
+.click-to-gif input[type=checkbox] { position: absolute; left: -100vw; }
+label.click-to-gif {
   display: block;
+  float: left;
+  background: DimGrey no-repeat center center;
+  background-image: url('images/cog_button.png');
 }
-#datalist_table .table-wrapper {
-  margin-left: 60px;
-  margin-right: 0px;
-  margin-top: 10px;
-    font-size: 12px;
+.click-to-gif:hover, .click-to-gif:focus-within {
+  background: DarkSlateGrey no-repeat center center;
+  background-image: url('images/cog_button.png');
 }
+.click-to-gif input[type=checkbox] + img { opacity: 0; }
+.click-to-gif input[type=checkbox]:checked + img { opacity: 1; }
 
-
-#fig_model_building {
-    max-width: 100%;
-}
-
-
-
-
-.divflex{
-    width: 100%;
-    display: flex;
-}
-
-
-.save_changes{
-animation: change_anim2 600ms infinite;
-}
-
+.save_changes { animation: change_anim2 600ms infinite; }
 @keyframes change_anim2 {
-50% {box-shadow: 0 0 25px #0093fcff;background:#0093fcff ; color: white}
-
+  50% { box-shadow: 0 0 25px #0093fcff; background: #0093fcff; color: white; }
 }
 
-#biological-diversity-indexes td, #biological-diversity-indexes tr{
-
-  font-size: 11px;
-}
-#main table:not(.dataTable) td, #main table:not(.dataTable) th {
-  font-size: 12px;
-}
-p{
-  font-size:14px;
-}
-
-.small_table div.MathJax_Display{text-align: left !important;color: gray;white-space:normal;font-size: 10px}
-#content ol {
-    font-size: 12px;
-}
-#content ul{
-   font-size: 14px;
-}
-
-
-body {
-  margin-top: -5px; /* Espaço para o cabeçalho fixo */
-}
-
-
-h1.title{
-  color: #05668D;
-    font-size: 14px;
-  font-style: italic;
-  font-weight: normal;
-}
-.title:after {
-  content: 'iMESc: an Interactive Machine learning App for Environmental Sciences';
-  font-size: 16px;
-      font-family: 'IBM Plex Sans', sans-serif;
-  color: white;
-
-  font-weight: normal;
+/* ---------- desktop ---------- */
+@media screen and (min-width: 768px) {
+  #sidebar, #postamble { width: var(--side-w); }
+  #content {
+    margin-left: var(--side-w);
+    padding: var(--bar-h) 0 0 0;
+  }
+  h1.title {
+    position: fixed;
+    top: 0;
+    left: var(--side-w);
+    right: 0;
+    z-index: 100;
+    box-sizing: border-box;
+    height: var(--bar-h);
+    display: flex;
+    align-items: center;
+    padding: 0 3em;
+    line-height: 1.2;
+    text-align: left;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  }
 }
 
-h1, h2,h3,h4,h5,h6{
-  margin-top:45px;
+/* ---------- phones ---------- */
+@media screen and (max-width: 767px) {
+  #content {
+    margin-left: 0;
+    padding: 1em 1.1em 2em 1.1em;
+  }
+  h1.title {
+    position: static;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 1em;
+    line-height: 1.3;
+  }
+  h1.title:after { font-size: 14px; }
+  #nav-top { color: var(--blue); margin-bottom: 0.6em; }
+  #nav-top span.glyphicon { color: var(--blue); }
+  #main h1 { font-size: 24px; }
+  #main > .section.level1 { margin: 0 -1.1em; padding: 1.4em 1.1em 1.6em 1.1em; }
+  #main .section.level2 { padding-left: 0.9rem; }
+  #main h2 { margin-left: -0.9rem; padding-left: calc(0.9rem - 4px); }
+  #main h2 { font-size: 20px; }
+  #introduction { background-size: 100% auto; }
+  #intro_content, #datalist_table { width: 100%; max-width: 100%; }
+  #main .float img[style*="float: right"],
+  #main .float img[style*="float:right"] {
+    float: none !important;
+    margin: 0;
+  }
 }
 
-.section{
-  margin-bottom: -45px;
-}
-.section .level4 {
-
-  margin-bottom: -25px;
-}
-.section .level2 {
-  margin-top: -25px;
-  background: WhiteSmoke;
-  margin: 0px;
-  margin-left: -15px;
-
-}
-.section .level3 {
-
-
-  background: WhiteSmoke;
-  margin: 0px;
- margin-top: -25px;
-
-
-
+/* h4/h5 are not in the TOC: hide their long numbers (e.g. 7.2.3.1) */
+#main h4 .header-section-number,
+#main h5 .header-section-number {
+  display: none;
 }
 
-.figcaption{
-  margin-bottom: 20px;
-}
-
-.section .level2{
-  margin-top: -40px;
-}
-.section .level3{
-  margin-top: -40px;
-}
-#pre-processing,#save-changes-and-models{
-   margin-top: -70px;
+/* pipe tables: let columns size to their content instead of equal widths */
+#main table col {
+  width: auto !important;
 }

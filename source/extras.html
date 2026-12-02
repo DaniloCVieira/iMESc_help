@@ -11,6 +11,15 @@
   box.addEventListener('click', function () { box.classList.remove('open'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('open'); });
 })();
+// contact e-mail below the authors, in the sidebar footer
+(function () {
+  var post = document.getElementById('postamble');
+  if (!post) return;
+  var p = document.createElement('p');
+  p.className = 'contact';
+  p.innerHTML = '<span class="glyphicon glyphicon-envelope"></span> <a href="mailto:imescapp@gmail.com">imescapp@gmail.com</a>';
+  post.appendChild(p);
+})();
 // copy button on each code block
 document.querySelectorAll('#main div.sourceCode').forEach(function (box) {
   var pre = box.querySelector('pre');

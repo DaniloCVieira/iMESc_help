@@ -35,6 +35,7 @@ Welcome to [iMESc^help!^]{.imesc-tag}, the user guide of [iMESc]{.imesc-tag}: [a
 
 This guide is organized into the following sections:
 
+:::: {#intro_wrap}
 ::: {#intro_content}
 1.  [**Setup**](#setup): step-by-step instructions to install and run [iMESc]{.imesc}.
 
@@ -56,6 +57,13 @@ This guide is organized into the following sections:
 
 10. [**Model-specific tuning**](#model-specific-tuning): the tuning parameters of each supervised algorithm.
 :::
+
+<img id="intro_fig" src="images/intro.jpg" alt="iMESc: clustering, spatial layers, 3D surfaces, self-organizing maps and regression around a globe">
+::::
+
+**Contact:** questions, bug reports and suggestions to [imescapp\@gmail.com](mailto:imescapp@gmail.com) (see [what to include in a bug report](#layout)). Source code: <https://github.com/DaniloCVieira/iMESc>.
+
+**How to cite:** if you use iMESc in your work, please cite Vieira, D. C., Paula, F. S., Yaginuma, L. E., & Fonseca, G. (2025). iMESc – an interactive machine learning app for environmental sciences. *Frontiers in Environmental Science*, *13*, 1533292. <https://doi.org/10.3389/fenvs.2025.1533292>
 
 # Setup
 
@@ -386,29 +394,67 @@ The supervised models are trained with the `caret` package (Kuhn, 2008), which c
 
 # Essentials of Building a Workflow in iMESc
 
-This section covers the steps that recur in any iMESc workflow: create the Datalists required by the analysis, pre-process them, save the changes and models, save the work in a savepoint and download figures and tables.
-
-## Create Datalists Based on Model Specifications
-
-Each analysis expects specific attributes in the selected Datalists (Fig. S6.1). In the figure, blue cells are the data used for training, the green column is the partition reference (test observations in grey), and the purple and teal cells are the Coords and time variable used to build the spatial and temporal validation blocks.
+Most analyses in iMESc follow the same path (Fig. S6.1). The data enter as a Datalist, are explored and prepared, and then follow one of two branches: the **unsupervised** branch finds groups of similar observations, and the **supervised** branch predicts a response from a set of predictors. Both branches end by saving the models and the workspace. The two branches can also be chained: the clusters found by an unsupervised method can be the response of a supervised model.
 
 ::: {style="text-align: center"}
-![Fig. S6.1 - Datalists and attributes required by each type of model in iMESc, by learning type, problem and validation scheme.](images/imesc-essentials.png){#fig_model_building width="500"}
+![Fig. S6.1 - Typical iMESc workflow. Solid arrows: main path; dashed arrow: clusters saved in the Factor-Attribute used as the response of a supervised model.](images/imesc-workflow.png){#fig_workflow}
 :::
 
-+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------+
-| [Use the pre-processing tools to create Datalists](#create-a-datalist) with the attributes required by the chosen analytical method.                                                                                                                                                                                      | ![](images/imesc-essentials-create-datalist.gif){style="min-width: 400px;padding: 20px" width="300"} |
-+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------+
-| **Unsupervised methods** (SOM, HC, K-Means, DBSCAN) only need a Numeric-Attribute (X): iMESc uses the Numeric-Attribute of the selected Datalist. HC, K-Means and DBSCAN can also cluster the codebook of a SOM model saved in the Datalist. A SOM can have several layers, each one the Numeric-Attribute of a Datalist. | ![](images/imesc-essentials-unsup.gif){style="min-width: 400px;padding: 20px" width="400"}           |
-+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------+
-| **Supervised classification models** need a Numeric-Attribute (X, the predictors) and a Factor-Attribute column (Y, the response). X and Y can come from the same or from different Datalists; observations are matched by their IDs.                                                                                     | ![](images/imesc-essentials-supervised_1.gif){style="min-width: 400px;padding: 20px" width="400"}    |
-+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------+
-| **Supervised regression models** need a Numeric-Attribute (X) and a Numeric-Attribute column (Y). X and Y can come from the same or from different Datalists.                                                                                                                                                             | ![](images/imesc-essentials-supervised-reg.gif){style="min-width: 400px;padding: 20px" width="400"}  |
-+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------+
+1.  **Create a Datalist** with [Create a Datalist](#create-a-datalist): upload the Numeric-Attribute and, optionally, the Factor-, Coords- and Temporal-Attributes, or start with the example data. The attributes needed by each analysis are listed in [Datalists required by each analysis](#datalists-required-by-each-analysis).
+2.  **Explore** the data in the [Data Bank](#data-bank) and with the [Descriptive tools](#descriptive-tools), [Spatial tools](#spatial-tools) and [Biodiversity tools](#biodiversity-tools): distributions, missing values, outliers, correlations and maps.
+3.  **Unsupervised branch**: [pre-process](#pre-processing) the data (filter, impute, transform), run a clustering method of the [Unsupervised Algorithms](#unsupervised-algorithms) (SOM, hierarchical clustering, K-means, DBSCAN), interpret the clusters with plots and maps, and save them as a column of the Factor-Attribute.
+4.  **Supervised branch**: create the [Data partition](#data-partition) first, then pre-process the data, train and validate the model in the [Supervised Algorithms](#supervised-algorithms) (resampling, or spatial and temporal blocks), and use the results tabs, [Compare Models](#compare-models) and the [Predict](#predict) tab.
+5.  **Save and share**: [save the changes and the models](#save-changes-and-models), download a [savepoint](#loading-and-downloading-a-savepoint) of the workspace, and download the [figures and tables](#downloading-figures-and-tables).
 
-: Table S6.1 - Datalist Creation and Selection Based on Model Specifications
+::: callout-important
+**Partition before pre-processing (supervised models).** The test observations must not inform the training data, or the validation becomes optimistic (data leakage). Create the partition first; impute by group with **Learn from one level, apply to all** and the training level ([Data imputation](#data-imputation)); and create [SMOTE](#smote) rows from the training observations only. [Transformations](#transformations) use all the observations of the Datalist: those computed within each observation (log, square root, Total, Hellinger, Presence/Absence) are safe, while those based on column statistics (Scale, Range, Max, Frequency, Chi.square, BoxCox, YeoJohnson, expoTrans) let the test observations influence the transformed training data.
+:::
 
-The validation of a supervised model can use other attributes (lower part of Fig. S6.1):
+::: callout-note
+**Clusters as the response.** Clusters saved in the Factor-Attribute can be the response (Y) of a classification model, for example to predict assemblages from environmental variables. Use predictors other than the variables used to build the clusters: predicting the clusters from those same variables only recovers the clustering rule, and the high accuracy obtained says little about the system.
+:::
+
+## Datalists required by each analysis {#datalists-required-by-each-analysis}
+
+Each analysis expects specific attributes in the selected Datalists (Fig. S6.2). In the figure, blue cells are the data used for training, the green column is the partition reference (test observations in grey), and the purple and teal cells are the Coords and time variable used to build the spatial and temporal validation blocks.
+
+::: {style="text-align: center"}
+![Fig. S6.2 - Datalists and attributes required by each type of model in iMESc, by learning type, problem and validation scheme.](images/imesc-essentials.png){#fig_model_building width="500"}
+:::
+
+:::: gifrow
+::: {}
+[Use the pre-processing tools to create Datalists](#create-a-datalist) with the attributes required by the chosen analytical method.
+:::
+
+![](images/imesc-essentials-create-datalist.gif)
+::::
+
+:::: gifrow
+::: {}
+**Unsupervised methods** (SOM, HC, K-Means, DBSCAN) only need a Numeric-Attribute (X): iMESc uses the Numeric-Attribute of the selected Datalist. HC, K-Means and DBSCAN can also cluster the codebook of a SOM model saved in the Datalist. A SOM can have several layers, each one the Numeric-Attribute of a Datalist.
+:::
+
+![](images/imesc-essentials-unsup.gif)
+::::
+
+:::: gifrow
+::: {}
+**Supervised classification models** need a Numeric-Attribute (X, the predictors) and a Factor-Attribute column (Y, the response). X and Y can come from the same or from different Datalists; observations are matched by their IDs.
+:::
+
+![](images/imesc-essentials-supervised_1.gif)
+::::
+
+:::: gifrow
+::: {}
+**Supervised regression models** need a Numeric-Attribute (X) and a Numeric-Attribute column (Y). X and Y can come from the same or from different Datalists.
+:::
+
+![](images/imesc-essentials-supervised-reg.gif)
+::::
+
+The validation of a supervised model can use other attributes (lower part of Fig. S6.2):
 
 -   **Test partition**: a column of the Factor-Attribute of the Y Datalist (created with [Data partition](#data-partition)) marks the test observations, which are left out of the training and used to evaluate the model.
 -   **Spatial block cross-validation**: the folds are built from the Coords-Attribute of the X Datalist, so that nearby observations fall in the same fold.
@@ -417,15 +463,29 @@ The validation of a supervised model can use other attributes (lower part of Fig
 
 ## Pre-processing
 
-+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
-| Handle missing values with the [Data imputation](#data-imputation) tool.                                                                                                                             | ![](images/imesc-essentials-pp-impute.gif){style="min-width: 300px;padding: 20px"}    |
-+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
-| Transform the data as needed (e.g. scaling, centring, log transformation) with the [Transformations](#transformations) tool, especially for distance-based methods (e.g. PCA, SOM).                  | ![](images/imesc-essentials-pp-transform.gif){style="min-width: 300px;padding: 20px"} |
-+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
-| For supervised models, split the observations into training and test sets with the [Data partition](#data-partition) tool. It creates a column in the Factor-Attribute that indicates the partition. | ![](images/imesc-essentials-pp-partition.gif){style="min-width: 300px;padding: 20px"} |
-+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+:::: gifrow
+::: {}
+For supervised models, first split the observations into training and test sets with the [Data partition](#data-partition) tool. It creates a column in the Factor-Attribute that indicates the partition.
+:::
 
-: Table S6.2 - Common Pre-processing steps
+![](images/imesc-essentials-pp-partition.gif)
+::::
+
+:::: gifrow
+::: {}
+Handle missing values with the [Data imputation](#data-imputation) tool. For supervised models, impute by group with **Learn from one level, apply to all** and the training level as reference.
+:::
+
+![](images/imesc-essentials-pp-impute.gif)
+::::
+
+:::: gifrow
+::: {}
+Transform the data as needed (e.g. log transformation, scaling) with the [Transformations](#transformations) tool, especially for distance-based methods (e.g. PCA, SOM, K-means).
+:::
+
+![](images/imesc-essentials-pp-transform.gif)
+::::
 
 ## Save changes and models
 
@@ -439,74 +499,17 @@ Saving data changes and trained models is a recurring step in iMESc. When someth
 ::: square
 ![](images/imesc-essentials-savepoint.png){style="float: right;" width="400"}
 
-A savepoint is a single `.rds` file with the whole workspace: all the Datalists with their attributes, saved models and comments, and the created palettes. It allows you to stop and continue an analysis later, on the same or on another computer, and to share the data and results of a workflow.
+A savepoint is a single `.rds` file with the whole workspace: the Datalists with their attributes, saved models and comments, and the created palettes, among other contents. It allows you to stop and continue an analysis later, on the same or on another computer, and to share the data and results of a workflow.
 
-To download a savepoint:
+-   **Download**: click the [Savepoint](#savepoint) button of the pre-processing tools and, in **Create a savepoint:**, click **Download**. The file `Savepoint_<date>.rds` is downloaded.
+-   **Restore**: in **Load a savepoint:**, click **Browse...**, select one or more savepoint files, read the warning and click **Proceed**.
 
-1.  Click the [Savepoint](#savepoint) button of the pre-processing tools.
-2.  In **Create a savepoint:**, click **Download**.
-3.  The file `Savepoint_<date>.rds` is downloaded to your computer.
-
-To restore a savepoint:
-
-1.  Click the [Savepoint](#savepoint) button of the pre-processing tools.
-2.  In **Load a savepoint:**, click **Browse...** and select the savepoint file. Several savepoint files can be selected together: their Datalists are combined (repeated names receive a suffix).
-3.  Read the warning and click **Proceed**.
+The [Savepoint](#savepoint) section lists everything a savepoint stores and shows how to read it in R without iMESc.
 :::
 
 ::: callout-important
 Loading a savepoint restarts the application with the loaded workspace: changes not saved in a savepoint are lost. Download a savepoint of the current work first if you need it.
 :::
-
-### Extracting the Savepoint Results by R Code:
-
-The content of a savepoint can be read in R without iMESc. Each Datalist is a `data.frame` (the Numeric-Attribute) and the other components are R attributes of it:
-
-```{r, eval=F}
-# Read the savepoint (use the path and name of your file)
-savepoint <- readRDS("Savepoint_2026-12-02.rds")
-
-# All saved Datalists and their names
-saved_data <- savepoint$saved_data
-names(saved_data)
-
-# One Datalist, named "datalist_name": the data.frame is the Numeric-Attribute
-datalist_name <- saved_data[["datalist_name"]]
-head(datalist_name)
-
-# The other components of the Datalist
-attr(datalist_name, "factors")      # Factor-Attribute
-attr(datalist_name, "coords")       # Coords-Attribute
-attr(datalist_name, "time")         # Temporal-Attribute
-attr(datalist_name, "base_shape")   # Base-Shape
-attr(datalist_name, "layer_shape")  # Layer-Shape
-attr(datalist_name, "extra_shape")  # Extra-Shapes (a named list)
-attr(datalist_name, "notes")        # Comment (line breaks stored as <br/>)
-
-# Saved models: one attribute per model type, holding a named list of models
-names(attr(datalist_name, "som"))              # names of the saved SOM models
-som_model <- attr(datalist_name, "som")[["model_name"]]
-
-# Supervised models are stored as list(m = <caret model>, ...)
-rf_model <- attr(datalist_name, "rf")[["model_name"]]$m
-
-# Model types (attribute names):
-# "som" (Self-Organizing Maps), "kmeans" (k-means), "hc" (hierarchical clustering),
-# "dbscan" (DBSCAN/HDBSCAN), "pwRDA" (piecewise RDA, segRDA), "rfGA" (Random Forest
-# with genetic algorithm), and the caret method of each supervised model: "rf", "gbm",
-# "cforest", "rpart", "evtree", "nb", "knn", "xyf", "glm", "gaussprRadial", "svmLinear",
-# "svmRadial", "svmRadialCost", "dnn", "avNNet", "nnet", "pcaNNet", "monmlp", "mlpML".
-
-# Names of all models saved in the Datalist, by type
-types <- c("som", "kmeans", "hc", "dbscan", "pwRDA", "rfGA", "rf", "gbm", "cforest",
-           "rpart", "evtree", "nb", "knn", "xyf", "glm", "gaussprRadial", "svmLinear",
-           "svmRadial", "svmRadialCost", "dnn", "avNNet", "nnet", "pcaNNet", "monmlp", "mlpML")
-models <- lapply(types, function(type) names(attr(datalist_name, type)))
-names(models) <- types
-models[lengths(models) > 0]
-```
-
-Replace the file name in `readRDS` with the path of your savepoint, and "datalist_name" and "model_name" with the names of a saved Datalist and model.
 
 ## Downloading figures and tables {#downloading-figures-and-tables}
 
@@ -871,6 +874,54 @@ For text dates, an ambiguous value such as 03/04/2021 is read as DD/MM/YYYY. For
 
 Creates predictors from the history of each Numeric-Attribute variable: past values (lags), smoothed memory, rolling summaries, changes, anomalies, cumulative values and calendar cycles. Environmental responses often depend on what happened before the sampling (e.g. chlorophyll responding to river discharge with a delay of weeks), and most machine learning models only see the values of the same row. These variables give the model that memory. The observations are ordered by a column of the Temporal-Attribute and, when the Datalist has a Coords-Attribute, each location can be treated as a separate series.
 
+#### How the features are built {#temporal-features-concepts}
+
+Each variable is treated as a **series**: its observations sorted by the **Temporal column**, with one series per location when **Group by coordinates** is checked. For each observation $t$, a feature summarises other observations of the same series: earlier ones ($t-1$, $t-2$, ...), the observation itself ($t$) or later ones ($t+1$, ...). Fig. S7.2.2 shows which observations each step uses. This choice is what matters most: a feature built from the response that uses its value at $t$, or later values, gives the model the answer it should predict ([leakage](#temporal-features-leakage)).
+
+::: {style="text-align: center"}
+![Fig. S7.2.2 - Observations used by each feature step to compute its value at observation $t$. With **Past values only**, Trend, Change, Anomaly and Cumulative move one step back, as shown for Trend. Lagged Exponential Decay and Cumulative reach back to the first observation of the series.](images/temporal-features-windows.png){#fig_temporal_windows}
+:::
+
+::: callout-tip
+Lags, leads and windows count **observations of the series**, not calendar time. With irregular sampling, `lag1` is the previous sample, whatever its date. Use a regular series (e.g. monthly values, see [Aggregate](#aggregate)) when the lag must mean a fixed time interval.
+:::
+
+#### Example {#temporal-features-example}
+
+Monthly chlorophyll-a (`chl`, mg m^-3^) at one station, with a bloom in April. The columns are the values created by the tool (Lags 1, Lagged Exponential Decay with Alpha 0.3, Trend with window 3 and Rolling mean, Change 1, Lead 1):
+
+| Month | `chl` | `chl_lag1` | `chl_led` | `chl_roll3_mean` | `chl_roll3_mean` (Past values only) | `chl_diff1` | `chl_lead1` |
+|----|----|----|----|----|----|----|----|
+| Jan | 1.20 | NA | NA | 1.20 | NA | NA | 1.50 |
+| Feb | 1.50 | 1.20 | 1.20 | 1.35 | 1.20 | 0.30 | 2.80 |
+| Mar | 2.80 | 1.50 | 1.29 | 1.83 | 1.35 | 1.30 | 4.10 |
+| Apr | **4.10** | 2.80 | 1.74 | **2.80** | **1.83** | 1.30 | 3.00 |
+| May | 3.00 | 4.10 | 2.45 | 3.30 | 2.80 | -1.10 | 2.20 |
+| Jun | 2.20 | 3.00 | 2.62 | 3.10 | 3.30 | -0.80 | 1.60 |
+| Jul | 1.60 | 2.20 | 2.49 | 2.27 | 3.10 | -0.60 | 1.40 |
+| Aug | 1.40 | 1.60 | 2.22 | 1.73 | 2.27 | -0.20 | NA |
+
+: Temporal features of a monthly chlorophyll series
+
+-   `chl_lag1` and `chl_lead1` are the series shifted by one observation; the first lag and the last lead are NA.
+-   `chl_led` is a weighted memory of the previous months: $L_t = 0.3\,x_{t-1} + 0.7\,L_{t-1}$. January has no past (NA), February starts from the first observed value (1.20), and March is $0.3 \times 1.50 + 0.7 \times 1.20 = 1.29$. The most recent month weighs 30%, the one before 21%, then 15%, and so on; the value of the month itself is never used, so the bloom of April only appears in May.
+-   Features that look at the past have NA at the **start** of the series (no history yet); only **Lead**, which looks at the future, has NA at the **end**.
+-   `chl_roll3_mean` of April (2.80) includes April's own value (4.10): as a predictor of chlorophyll it carries part of the answer. With **Past values only**, April receives 1.83, the mean of January to March.
+-   At the start of the series the windows are partial: `chl_roll3_mean` of January is January's value alone.
+-   `chl_lead1` of March is April's value. Used as the response, it lets a model predict next month's chlorophyll from what is known in March.
+
+#### A typical recipe {#temporal-features-recipe}
+
+Example: forecast next month's chlorophyll at several stations from its own history and from environmental drivers.
+
+1.  Make the series regular, one value per station and month ([Aggregate](#aggregate)), so that one step is one month.
+2.  In Temporal Features, keep **Group by coordinates** and **Past values only** checked.
+3.  Add **Lags** (e.g. 1, 2, 3) of chlorophyll and of the drivers, a **Lagged Exponential Decay** of drivers with delayed effects (e.g. river discharge) and **Seasonality** (Month sin/cos).
+4.  Choose how to forecast:
+    -   **Direct forecast**: add a **Lead** (1) of chlorophyll and use it as the response (Y); the predictors of month $t$ predict chlorophyll at $t+1$. In the [temporal validation](#temporal-block-cv), set **Gap blocks** to cover the lead.
+    -   **Model of the current value**: use chlorophyll itself as the response, with its lags as predictors, and validate with prequential [temporal block CV](#temporal-block-cv); **Recursive (iterated)** evaluates longer horizons from the model's own forecasts ([Horizon evaluation](#horizon-evaluation)).
+5.  Read the [Leakage check](#leakage-check) of the validation scheme before training.
+
 #### Setup
 
 | Parameter | Description |
@@ -883,10 +934,6 @@ Creates predictors from the history of each Numeric-Attribute variable: past val
 | **Past values only** | Leakage control for Trend, Change, Anomaly and Cumulative (see below). Checked by default. |
 
 Without a Temporal-Attribute the observations are ordered as they appear in the Datalist. A red warning appears under **Temporal column** when the selected column looks like a part of the date (e.g. Day or Month while a full Date column exists), or when several observations of a series share the same time value: in both cases the order is not chronological and lags and windows move through those observations in row order.
-
-::: callout-tip
-Lags, leads and windows count **observations of the series**, not calendar time. With irregular sampling, `lag1` is the previous sample, whatever its date. Use a regular series (e.g. monthly values, see [Aggregate](#aggregate)) when the lag must mean a fixed time interval.
-:::
 
 #### Feature steps
 
@@ -915,9 +962,9 @@ For a variable $x$ in a series ordered in time ($t$ = position of the observatio
 -   **Cumulative**: sum or mean of the values from the start of the series up to $t$ (missing values are skipped).
 -   **Seasonality**: cyclic encodings $\sin(2\pi m/12)$ and $\cos(2\pi m/12)$ for the month $m$, and $\sin(2\pi(d-1)/D)$, $\cos(2\pi(d-1)/D)$ for the day of the year $d$ ($D$ = 365 or 366), so that December is close to January. **Week** is the week of the year (0–53, weeks starting on Sunday) and **Year** the calendar year. **Custom cycles** are periods in observations (e.g. `12` for monthly data with an annual cycle): $\sin(2\pi i/P)$ and $\cos(2\pi i/P)$, with $i$ the position of the observation in its series. Seasonality uses the **Temporal column** selected when the step is added; text dates are read with the detected format (values that cannot be read become NA, with a warning). A numeric temporal column is read as year, month, day of the year, year-month (`YYYYMM`) or date (`YYYYMMDD`) according to its range.
 
-#### Leakage and the Past values only control
+#### Leakage and the Past values only control {#temporal-features-leakage}
 
-A predictor **leaks** when it contains information that would not be available when the model is used, typically the value of the response at the time being predicted or later. Validation then looks better than the real performance. This is common with temporal features built from the response itself (e.g. a rolling mean of chlorophyll used to predict chlorophyll).
+A predictor **leaks** when it contains information that would not be available when the model is used, typically the value of the response at the time being predicted or later. Validation then looks better than the real performance. This is common with temporal features built from the response itself (e.g. a rolling mean of chlorophyll used to predict chlorophyll; see the [example](#temporal-features-example)). The table summarises Fig. S7.2.2.
 
 | Step | Uses the value at $t$? | With **Past values only** |
 |----|----|----|
@@ -1505,7 +1552,55 @@ A savepoint stores:
 -   the palettes created with [Create Palette](#create-palette);
 -   the current selections of the modules (e.g. the selected Datalists) and the saved states of their inputs, which are restored when the savepoint is loaded.
 
-To read a savepoint in R, see [Essentials of Building a Workflow in iMESc](#essentials-of-building-a-workflow-in-imesc).
+### Reading a savepoint in R {#reading-a-savepoint-in-r}
+
+The content of a savepoint can be read in R without iMESc. Each Datalist is a `data.frame` (the Numeric-Attribute) and the other components are R attributes of it:
+
+```{r, eval=F}
+# Read the savepoint (use the path and name of your file)
+savepoint <- readRDS("Savepoint_2026-12-02.rds")
+
+# All saved Datalists and their names
+saved_data <- savepoint$saved_data
+names(saved_data)
+
+# One Datalist, named "datalist_name": the data.frame is the Numeric-Attribute
+datalist_name <- saved_data[["datalist_name"]]
+head(datalist_name)
+
+# The other components of the Datalist
+attr(datalist_name, "factors")      # Factor-Attribute
+attr(datalist_name, "coords")       # Coords-Attribute
+attr(datalist_name, "time")         # Temporal-Attribute
+attr(datalist_name, "base_shape")   # Base-Shape
+attr(datalist_name, "layer_shape")  # Layer-Shape
+attr(datalist_name, "extra_shape")  # Extra-Shapes (a named list)
+attr(datalist_name, "notes")        # Comment (line breaks stored as <br/>)
+
+# Saved models: one attribute per model type, holding a named list of models
+names(attr(datalist_name, "som"))              # names of the saved SOM models
+som_model <- attr(datalist_name, "som")[["model_name"]]
+
+# Supervised models are stored as list(m = <caret model>, ...)
+rf_model <- attr(datalist_name, "rf")[["model_name"]]$m
+
+# Model types (attribute names):
+# "som" (Self-Organizing Maps), "kmeans" (k-means), "hc" (hierarchical clustering),
+# "dbscan" (DBSCAN/HDBSCAN), "pwRDA" (piecewise RDA, segRDA), "rfGA" (Random Forest
+# with genetic algorithm), and the caret method of each supervised model: "rf", "gbm",
+# "cforest", "rpart", "evtree", "nb", "knn", "xyf", "glm", "gaussprRadial", "svmLinear",
+# "svmRadial", "svmRadialCost", "dnn", "avNNet", "nnet", "pcaNNet", "monmlp", "mlpML".
+
+# Names of all models saved in the Datalist, by type
+types <- c("som", "kmeans", "hc", "dbscan", "pwRDA", "rfGA", "rf", "gbm", "cforest",
+           "rpart", "evtree", "nb", "knn", "xyf", "glm", "gaussprRadial", "svmLinear",
+           "svmRadial", "svmRadialCost", "dnn", "avNNet", "nnet", "pcaNNet", "monmlp", "mlpML")
+models <- lapply(types, function(type) names(attr(datalist_name, type)))
+names(models) <- types
+models[lengths(models) > 0]
+```
+
+Replace the file name in `readRDS` with the path of your savepoint, and "datalist_name" and "model_name" with the names of a saved Datalist and model.
 
 # Sidebar menu
 
@@ -3124,15 +3219,21 @@ The **Validation** box sets how the performance of each tuning combination is es
 | Method | Description |
 |---|---|
 | **Repeated Cross-Validation** (default) | The data are split into k folds (**CV folds**); each fold is used once for testing and the others for training. **Repeat** repeats the whole procedure with new random folds. With **Repeat** = 1 this is k-fold cross-validation. |
-| **Boot** | Bootstrap samples (drawn with replacement) are used for training and the observations left out of each sample for testing. **Number** sets how many samples. |
+| **Boot** | Bootstrap samples (as many draws as training observations, with replacement) are used for training, and the observations not drawn (out-of-bag) for testing. **Number** sets how many samples. |
 | **Leave one out** | Each observation is tested once with a model fitted on all the others. |
-| **Leave-group out** | Repeated random splits; **Percentage:** is the percentage of the observations used for training in each split (default 75). |
+| **Leave-group out** | Independent random splits; **Number of splits** sets how many, and **Percentage:** the percentage of the observations used for training in each split (default 75). An observation can be tested in several splits or in none. |
 | **Adaptive CV** | Repeated cross-validation in which tuning combinations that are clearly worse are dropped during resampling (Kuhn, 2014). Options: **min** (minimum number of resamples before dropping), **alpha** (confidence level), **method** (`gls` or `BT`) and **complete**. |
 | **Spatial block CV** | Folds made of spatial blocks, so that test observations are spatially separated from training observations. See [Spatial block CV](#spatial-block-cv). |
 | **Temporal block CV** | Folds made of blocks of time, tested in leave-one-block-out or forward (prequential) order. See [Temporal block CV](#temporal-block-cv). |
 | **Spatiotemporal block CV** | Folds that combine spatial blocks and time blocks. See [Spatiotemporal block CV](#spatiotemporal-block-cv). |
 
 : Validation methods
+
+The first five methods split the observations at random (Fig. S8.6.1); the block methods are shown in Figs. S8.6.2 to S8.6.4.
+
+::: {style="text-align: center"}
+![Fig. S8.6.1 - Training and test observations of each resample (rows) in the random methods, for 12 observations. In Boot, the numbers are the copies of an observation drawn for training. In Adaptive CV, the rows are tuning combinations and the columns are resamples.](images/validation-resampling-schemes.png){#fig_validation_resampling width="820"}
+:::
 
 -   **Select Final** sets how the final tuning combination is chosen: `best` (best performance), `oneSE` (the simplest combination within one standard error of the best, Breiman et al., 1984) or `tolerance` (the simplest combination within a percentage of the best). Click the **?** next to it for details.
 -   **Seed** fixes the random number generator before training, so that random steps (resampling, random search, model initialisation) give the same result each time. Use the same seed to compare models or settings.
@@ -3141,15 +3242,28 @@ The **Validation** box sets how the performance of each tuning combination is es
 Random cross-validation assumes that observations are independent. With spatially or temporally autocorrelated data (e.g. nearby stations, consecutive samples), neighbouring observations end up in training and test folds, and the performance is overestimated (Roberts et al., 2017). Use a block method in these cases.
 :::
 
-For the three block methods, the button below **Method:** opens a window to build the scheme (**Create New Spatial CV scheme**, **Create New Temporal CV scheme** or **Create New Spatiotemporal CV scheme**). Once a scheme exists, the button reads **View / edit ... CV scheme** and the Validation box shows a summary of it. The windows have a **Result** box with the note **Scheme ready**: the scheme is kept when the window is closed, and the parameters are shown again when it is reopened. A scheme is discarded when the training data change (X Datalist, observations, Y or partition; a notification says so) and when one of the parameters used to create it is changed (for spatial schemes, the parameters of **Create Spatial Folds**). Selecting other columns of X or changing the tuning keeps the scheme.
+Choose the method by how the model will be used:
 
-<!-- FIGURE: Validation box with Method = Spatial block CV, showing the scheme summary and the "View / edit Spatial CV scheme" button -->
+| Data and use of the model | Method |
+|---|---|
+| Independent observations, or predictions for the same places and periods as the training data | **Repeated Cross-Validation** (default); **Leave one out** for very small data sets |
+| Spatially autocorrelated data, predictions for places without samples | **Spatial block CV** |
+| Time series, predictions for future periods | **Temporal block CV**, prequential scheme |
+| Data structured in space and time, predictions for new places or future periods | **Spatiotemporal block CV** |
+
+: Choosing a validation method
+
+For the three block methods, the button below **Method:** opens a window to build the scheme (**Create New Spatial CV scheme**, **Create New Temporal CV scheme** or **Create New Spatiotemporal CV scheme**). Once a scheme exists, the button reads **View / edit ... CV scheme** and the Validation box shows a summary of it. The windows have a **Result** box with the note **Scheme ready**: the scheme is kept when the window is closed, and the parameters are shown again when it is reopened. A scheme is discarded when the training data change (X Datalist, observations, Y or partition; a notification says so) and when one of the parameters used to create it is changed (for spatial schemes, the parameters of **Create Spatial Folds**). Selecting other columns of X or changing the tuning keeps the scheme.
 
 #### Spatial block CV {#spatial-block-cv .unnumbered}
 
 Requires the Coords-Attribute in the Training Datalist, with coordinates for every training observation. The coordinates are read as longitude/latitude (WGS 84) and projected to metres (EPSG:3857). The study area is divided into square or hexagonal blocks, and whole blocks are assigned to folds, following the method of the `blockCV` package (Valavi et al., 2019). The **Spatial Cross-Validation** window has three tabs.
 
-<!-- FIGURE: Spatial Cross-Validation window, Create Spatial Folds tab with the fold map -->
+Whole blocks are tested, so the test observations are farther from the training observations than in random cross-validation (Fig. S8.6.2). The separation holds only if the blocks are larger than the range of spatial autocorrelation of the response; the **Size Evaluation Tool** estimates this range and suggests a size.
+
+::: {style="text-align: center"}
+![Fig. S8.6.2 - Fold 1 tested with random cross-validation, spatial blocks and checkerboard blocks (synthetic points). The dashed circle is the autocorrelation range around a test point.](images/validation-spatial-schemes.png){#fig_validation_spatial width="820"}
+:::
 
 **Create Spatial Folds**
 
@@ -3182,9 +3296,11 @@ Fixed folds define which observations are used for training and testing. To comp
 
 #### Temporal block CV {#temporal-block-cv .unnumbered}
 
-Groups the observations into blocks of time and uses whole blocks for testing. The **Temporal Cross-Validation** window has one tab, **Create Temporal Folds**, with a **Parameters** box and a **Result** box.
+Groups the observations into blocks of time and uses whole blocks for testing. The **Temporal Cross-Validation** window has one tab, **Create Temporal Folds**, with a **Parameters** box and a **Result** box. Fig. S8.6.3 compares the schemes with random cross-validation, using 8 blocks; the **Preview:** of the window shows the same grid for the current parameters.
 
-<!-- FIGURE: Temporal Cross-Validation window, prequential scheme with the split preview -->
+::: {style="text-align: center"}
+![Fig. S8.6.3 - Training and test blocks of each split (rows) in random cross-validation and in the temporal schemes, for 8 temporal blocks (T1 to T8). The number of prequential splits follows the formula below.](images/validation-temporal-schemes.png){#fig_validation_temporal width="820"}
+:::
 
 **Time source and blocks**
 
@@ -3208,8 +3324,8 @@ With irregular sampling, **Observed time levels** gives blocks with the same num
 
 **Scheme**
 
--   **Leave-one-time-block-out CV**: each block is tested once, with all other blocks (before and after it) used for training.
--   **Prequential temporal CV** (default): forward validation. The model is trained on the blocks up to an origin and tested on the following blocks; the origin then moves forward. The model never sees data after the test period.
+-   **Leave-one-time-block-out CV**: each block is tested once, with all other blocks (before and after it) used for training. Training on later blocks is acceptable when the aim is to explain the past, but not to forecast.
+-   **Prequential temporal CV** (default): forward validation. The model is trained on the blocks up to an origin and tested on the following blocks; the origin then moves forward. The model never sees data after the test period (Fig. S8.6.3).
 
 | Parameter (prequential) | Description |
 |---|---|
@@ -3269,12 +3385,16 @@ The recursive option needs predictors derived from the response with the Tempora
 
 #### Spatiotemporal block CV {#spatiotemporal-block-cv .unnumbered}
 
-Requires the Coords-Attribute in the Training Datalist. Folds combine contiguous spatial blocks with temporal blocks, so the test data are separated from the training data in both space and time. The **Spatiotemporal Cross-Validation** window has two tabs: **Create Spatiotemporal Folds** and **Cell Size Evaluation**.
+Requires the Coords-Attribute in the Training Datalist. Folds combine contiguous spatial blocks with temporal blocks, so the test data are separated from the training data in both space and time (Fig. S8.6.4). The **Spatiotemporal Cross-Validation** window has two tabs: **Create Spatiotemporal Folds** and **Cell Size Evaluation**.
+
+::: {style="text-align: center"}
+![Fig. S8.6.4 - Training and test data of each split in the two spatiotemporal schemes, for 3 temporal blocks and 2 spatial folds. Each cube is the study area (lat, long) over time.](images/validation-spatiotemporal-schemes.png){#fig_validation_st width="820"}
+:::
 
 | Parameter | Description |
 |---|---|
 | **Time source:**, **Time variable:**, **Temporal block definition:** | As in [Temporal block CV](#temporal-block-cv), including **Block width**/**Block unit**, **Temporal blocks** and **Block column**. |
-| **Scheme:** | **Spatiotemporal block CV** (default): each test set is one temporal block in one spatial fold, and the model is trained on all other observations. **Prequential spatiotemporal block CV**: the model is trained on past blocks and tested on future blocks in each spatial fold. |
+| **Scheme:** | **Spatiotemporal block CV** (default): each test set is one temporal block in one spatial fold, and the model is trained on all other observations, including the same places at other times and other places at the same time. **Prequential spatiotemporal block CV**: the model is trained on all places of the blocks up to the origin and tested on the next blocks of one spatial fold at a time; the model never sees data after the test period. |
 | **Spatial folds from:** | **Contiguous blocks (created here)** or **Factor-Attribute** (a **Spatial fold column**, e.g. `stcv_space` or `spcv_Rep1`). Shown when the X Datalist has factors. |
 | **Spatial folds** | Number of contiguous spatial folds (default 2). |
 | **Cell size** | Size of the grid cells in metres. Use the **Cell Size Evaluation** tab to choose it. |
@@ -3286,8 +3406,6 @@ Requires the Coords-Attribute in the Training Datalist. Folds combine contiguous
 : Spatiotemporal parameters
 
 The [Leakage check](#leakage-check) is shown above **Create spatiotemporal CV scheme**. There is no recursive horizon evaluation in this scheme. The **Result** box summarises the scheme and lists the splits; **Save blocks to Factor-Attribute** writes the temporal blocks and the spatial folds to the X Datalist (`stcv_block` and `stcv_space` with the default prefix `stcv`), and **Check fold** maps a selected split. The **Cell Size Evaluation** tab works like the spatial [Size Evaluation Tool](#spatial-block-cv); **Use the suggested cell size** copies the result to **Cell size**.
-
-<!-- FIGURE: Spatiotemporal Cross-Validation window with the leakage check and the Result box -->
 
 ### Feature selection with rfGA
 
@@ -4037,9 +4155,11 @@ Vesanto, J., Himberg, J., Alhoniemi, E., & Parhankangas, J. (2000). *SOM Toolbox
 
 Vieira, D. C., & Fonseca, G. (2019). A simulation-based framework to explore the importance of non-selection and selection processes in structuring ecological communities. *Oecologia*, 190(3), 535–545. <https://doi.org/10.1007/s00442-019-04441-w>
 
-Vieira, D. C., Brustolin, M. C., Ferreira, F. C., & Fonseca, G. (2019). segRDA: An \<scp\>r\</scp\> package for performing piecewise redundancy analysis. *Methods in Ecology and Evolution*, *10*(12), 2189--2194. <https://doi.org/10.1111/2041-210X.13300>
+Vieira, D. C., Brustolin, M. C., Ferreira, F. C., & Fonseca, G. (2019). segRDA: An R package for performing piecewise redundancy analysis. *Methods in Ecology and Evolution*, *10*(12), 2189--2194. <https://doi.org/10.1111/2041-210X.13300>
 
 Vieira, D. C., Gallucci, F., Corte, G. N., Checon, H. H., Zacagnini Amaral, A. C., & Fonseca, G. (2021). The relative contribution of non-selection and selection processes in marine benthic assemblages. *Marine Environmental Research*, *163*, 105223. <https://doi.org/10.1016/j.marenvres.2020.105223>
+
+Vieira, D. C., Paula, F. S., Yaginuma, L. E., & Fonseca, G. (2025). iMESc – an interactive machine learning app for environmental sciences. *Frontiers in Environmental Science*, *13*, 1533292. <https://doi.org/10.3389/fenvs.2025.1533292>
 
 Vincent, P., Larochelle, H., Lajoie, I., Bengio, Y., & Manzagol, P.-A. (2010). Stacked denoising autoencoders: Learning useful representations in a deep network with a local denoising criterion. *Journal of Machine Learning Research*, *11*, 3371–3408.
 

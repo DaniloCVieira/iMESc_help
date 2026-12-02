@@ -214,6 +214,10 @@ h1.title {
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
+#postamble p.contact { margin-top: 4px; }
+#postamble p.contact a { color: #cfe8f2; text-decoration: none; }
+#postamble p.contact a:hover { color: white; text-decoration: underline; background: none; }
+
 /* table of contents */
 #toc {
   padding-top: 8px;
@@ -705,19 +709,38 @@ table {
 }
 
 /* ---------- page-specific blocks ---------- */
-#introduction {
-  background: url('images/image1345.png');
-  background-size: 90% auto;
-  background-position: right bottom;
-  background-repeat: no-repeat;
-  padding-bottom: 2em;
-}
+#introduction { padding-bottom: 2em; }
 
-#intro_content { width: 70%; }
+/* section list on the left, illustration on the right (stacked on phones) */
+#intro_wrap {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+#intro_content { flex: 1 1 auto; min-width: 0; }
+#intro_fig {
+  flex: 0 0 340px;
+  width: 340px;
+  height: auto;
+}
 
 #datalist_table { max-width: 60%; }
 #fig_datalist { max-width: 100%; display: block; }
 #fig_model_building { max-width: 100%; }
+#fig_workflow, #fig_temporal_windows { max-width: 100%; }
+
+/* text next to an animated example (Essentials); stacked on phones */
+.gifrow {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 0.8em 0;
+  padding-bottom: 0.8em;
+  border-bottom: 1px solid var(--line);
+}
+.gifrow > div { flex: 1 1 280px; min-width: 0; }
+.gifrow > p { flex: 0 1 400px; min-width: 0; margin: 0; }
+.gifrow img { width: 400px; max-width: 100%; height: auto; }
 
 .boxtext { background: WhiteSmoke; }
 .divflex { width: 100%; display: flex; }
@@ -799,7 +822,10 @@ label.click-to-gif {
   #main .section.level2 { padding-left: 0.9rem; }
   #main h2 { margin-left: -0.9rem; padding-left: calc(0.9rem - 4px); }
   #main h2 { font-size: 20px; }
-  #introduction { background-size: 100% auto; }
+  #intro_wrap { flex-direction: column; gap: 0.5rem; }
+  .gifrow { flex-direction: column; align-items: stretch; }
+  .gifrow > p { flex: none; }
+  #intro_fig { flex: none; width: 80%; max-width: 340px; align-self: center; }
   #intro_content, #datalist_table { width: 100%; max-width: 100%; }
   #main .float img[style*="float: right"],
   #main .float img[style*="float:right"] {

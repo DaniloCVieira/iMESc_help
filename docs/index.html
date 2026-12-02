@@ -247,10 +247,10 @@
       class="toc-section-number">6</span> Essentials of Building a
       Workflow in iMESc</a>
       <ul>
-      <li><a href="#create-datalists-based-on-model-specifications"
-      id="toc-create-datalists-based-on-model-specifications"><span
-      class="toc-section-number">6.1</span> Create Datalists Based on
-      Model Specifications</a></li>
+      <li><a href="#datalists-required-by-each-analysis"
+      id="toc-datalists-required-by-each-analysis"><span
+      class="toc-section-number">6.1</span> Datalists required by each
+      analysis</a></li>
       <li><a href="#pre-processing" id="toc-pre-processing"><span
       class="toc-section-number">6.2</span> Pre-processing</a></li>
       <li><a href="#save-changes-and-models"
@@ -260,13 +260,7 @@
       <li><a href="#loading-and-downloading-a-savepoint"
       id="toc-loading-and-downloading-a-savepoint"><span
       class="toc-section-number">6.4</span> Loading and downloading a
-      savepoint</a>
-      <ul>
-      <li><a href="#extracting-the-savepoint-results-by-r-code"
-      id="toc-extracting-the-savepoint-results-by-r-code"><span
-      class="toc-section-number">6.4.1</span> Extracting the Savepoint
-      Results by R Code:</a></li>
-      </ul></li>
+      savepoint</a></li>
       <li><a href="#downloading-figures-and-tables"
       id="toc-downloading-figures-and-tables"><span
       class="toc-section-number">6.5</span> Downloading figures and
@@ -382,7 +376,13 @@
       class="toc-section-number">7.10</span> <img
       src="images/savepoint.png"
       style="border: 1px solid #05668D;max-width: 44px; max-height: 31px"
-      width="40" /> Savepoint</a></li>
+      width="40" /> Savepoint</a>
+      <ul>
+      <li><a href="#reading-a-savepoint-in-r"
+      id="toc-reading-a-savepoint-in-r"><span
+      class="toc-section-number">7.10.1</span> Reading a savepoint in
+      R</a></li>
+      </ul></li>
       </ul></li>
       <li><a href="#sidebar-menu" id="toc-sidebar-menu"><span
       class="toc-section-number">8</span> Sidebar menu</a>
@@ -675,6 +675,7 @@ spatial and biodiversity tools with unsupervised and supervised
 algorithms, meeting the needs of environmental scientists in a single
 interface.</p>
 <p>This guide is organized into the following sections:</p>
+<div id="intro_wrap">
 <div id="intro_content">
 <ol style="list-style-type: decimal">
 <li><p><a href="#setup"><strong>Setup</strong></a>: step-by-step
@@ -708,6 +709,19 @@ tuning</strong></a>: the tuning parameters of each supervised
 algorithm.</p></li>
 </ol>
 </div>
+<p><img id="intro_fig" src="images/intro.jpg" alt="iMESc: clustering, spatial layers, 3D surfaces, self-organizing maps and regression around a globe"></p>
+</div>
+<p><strong>Contact:</strong> questions, bug reports and suggestions to
+<a href="mailto:imescapp@gmail.com">imescapp@gmail.com</a> (see <a
+href="#layout">what to include in a bug report</a>). Source code: <a
+href="https://github.com/DaniloCVieira/iMESc"
+class="uri">https://github.com/DaniloCVieira/iMESc</a>.</p>
+<p><strong>How to cite:</strong> if you use iMESc in your work, please
+cite Vieira, D. C., Paula, F. S., Yaginuma, L. E., &amp; Fonseca, G.
+(2025). iMESc – an interactive machine learning app for environmental
+sciences. <em>Frontiers in Environmental Science</em>, <em>13</em>,
+1533292. <a href="https://doi.org/10.3389/fenvs.2025.1533292"
+class="uri">https://doi.org/10.3389/fenvs.2025.1533292</a></p>
 </div>
 <div id="setup" class="section level1" number="1">
 <h1><span class="header-section-number">1</span> Setup</h1>
@@ -1944,71 +1958,134 @@ multivariate dispersions</td>
 class="section level1" number="6">
 <h1><span class="header-section-number">6</span> Essentials of Building
 a Workflow in iMESc</h1>
-<p>This section covers the steps that recur in any iMESc workflow:
-create the Datalists required by the analysis, pre-process them, save
-the changes and models, save the work in a savepoint and download
-figures and tables.</p>
-<div id="create-datalists-based-on-model-specifications"
-class="section level2" number="6.1">
-<h2><span class="header-section-number">6.1</span> Create Datalists
-Based on Model Specifications</h2>
+<p>Most analyses in iMESc follow the same path (Fig. S6.1). The data
+enter as a Datalist, are explored and prepared, and then follow one of
+two branches: the <strong>unsupervised</strong> branch finds groups of
+similar observations, and the <strong>supervised</strong> branch
+predicts a response from a set of predictors. Both branches end by
+saving the models and the workspace. The two branches can also be
+chained: the clusters found by an unsupervised method can be the
+response of a supervised model.</p>
+<div style="text-align: center">
+<div class="float" id="fig_workflow">
+<img src="images/imesc-workflow.png"
+alt="Fig. S6.1 - Typical iMESc workflow. Solid arrows: main path; dashed arrow: clusters saved in the Factor-Attribute used as the response of a supervised model." />
+<div class="figcaption">Fig. S6.1 - Typical iMESc workflow. Solid
+arrows: main path; dashed arrow: clusters saved in the Factor-Attribute
+used as the response of a supervised model.</div>
+</div>
+</div>
+<ol style="list-style-type: decimal">
+<li><strong>Create a Datalist</strong> with <a
+href="#create-a-datalist">Create a Datalist</a>: upload the
+Numeric-Attribute and, optionally, the Factor-, Coords- and
+Temporal-Attributes, or start with the example data. The attributes
+needed by each analysis are listed in <a
+href="#datalists-required-by-each-analysis">Datalists required by each
+analysis</a>.</li>
+<li><strong>Explore</strong> the data in the <a href="#data-bank">Data
+Bank</a> and with the <a href="#descriptive-tools">Descriptive
+tools</a>, <a href="#spatial-tools">Spatial tools</a> and <a
+href="#biodiversity-tools">Biodiversity tools</a>: distributions,
+missing values, outliers, correlations and maps.</li>
+<li><strong>Unsupervised branch</strong>: <a
+href="#pre-processing">pre-process</a> the data (filter, impute,
+transform), run a clustering method of the <a
+href="#unsupervised-algorithms">Unsupervised Algorithms</a> (SOM,
+hierarchical clustering, K-means, DBSCAN), interpret the clusters with
+plots and maps, and save them as a column of the Factor-Attribute.</li>
+<li><strong>Supervised branch</strong>: create the <a
+href="#data-partition">Data partition</a> first, then pre-process the
+data, train and validate the model in the <a
+href="#supervised-algorithms">Supervised Algorithms</a> (resampling, or
+spatial and temporal blocks), and use the results tabs, <a
+href="#compare-models">Compare Models</a> and the <a
+href="#predict">Predict</a> tab.</li>
+<li><strong>Save and share</strong>: <a
+href="#save-changes-and-models">save the changes and the models</a>,
+download a <a href="#loading-and-downloading-a-savepoint">savepoint</a>
+of the workspace, and download the <a
+href="#downloading-figures-and-tables">figures and tables</a>.</li>
+</ol>
+<div class="callout-important">
+<p><strong>Partition before pre-processing (supervised models).</strong>
+The test observations must not inform the training data, or the
+validation becomes optimistic (data leakage). Create the partition
+first; impute by group with <strong>Learn from one level, apply to
+all</strong> and the training level (<a href="#data-imputation">Data
+imputation</a>); and create <a href="#smote">SMOTE</a> rows from the
+training observations only. <a
+href="#transformations">Transformations</a> use all the observations of
+the Datalist: those computed within each observation (log, square root,
+Total, Hellinger, Presence/Absence) are safe, while those based on
+column statistics (Scale, Range, Max, Frequency, Chi.square, BoxCox,
+YeoJohnson, expoTrans) let the test observations influence the
+transformed training data.</p>
+</div>
+<div class="callout-note">
+<p><strong>Clusters as the response.</strong> Clusters saved in the
+Factor-Attribute can be the response (Y) of a classification model, for
+example to predict assemblages from environmental variables. Use
+predictors other than the variables used to build the clusters:
+predicting the clusters from those same variables only recovers the
+clustering rule, and the high accuracy obtained says little about the
+system.</p>
+</div>
+<div id="datalists-required-by-each-analysis" class="section level2"
+number="6.1">
+<h2><span class="header-section-number">6.1</span> Datalists required by
+each analysis</h2>
 <p>Each analysis expects specific attributes in the selected Datalists
-(Fig. S6.1). In the figure, blue cells are the data used for training,
+(Fig. S6.2). In the figure, blue cells are the data used for training,
 the green column is the partition reference (test observations in grey),
 and the purple and teal cells are the Coords and time variable used to
 build the spatial and temporal validation blocks.</p>
 <div style="text-align: center">
 <div class="float" id="fig_model_building">
 <img src="images/imesc-essentials.png" width="500"
-alt="Fig. S6.1 - Datalists and attributes required by each type of model in iMESc, by learning type, problem and validation scheme." />
-<div class="figcaption">Fig. S6.1 - Datalists and attributes required by
+alt="Fig. S6.2 - Datalists and attributes required by each type of model in iMESc, by learning type, problem and validation scheme." />
+<div class="figcaption">Fig. S6.2 - Datalists and attributes required by
 each type of model in iMESc, by learning type, problem and validation
 scheme.</div>
 </div>
 </div>
-<table>
-<caption>Table S6.1 - Datalist Creation and Selection Based on Model
-Specifications</caption>
-<colgroup>
-<col width="75%" />
-<col width="24%" />
-</colgroup>
-<tbody>
-<tr class="odd">
-<td><a href="#create-a-datalist">Use the pre-processing tools to create
+<div class="gifrow">
+<div>
+<p><a href="#create-a-datalist">Use the pre-processing tools to create
 Datalists</a> with the attributes required by the chosen analytical
-method.</td>
-<td><img src="images/imesc-essentials-create-datalist.gif"
-style="min-width: 400px;padding: 20px" width="300" /></td>
-</tr>
-<tr class="even">
-<td><strong>Unsupervised methods</strong> (SOM, HC, K-Means, DBSCAN)
-only need a Numeric-Attribute (X): iMESc uses the Numeric-Attribute of
-the selected Datalist. HC, K-Means and DBSCAN can also cluster the
-codebook of a SOM model saved in the Datalist. A SOM can have several
-layers, each one the Numeric-Attribute of a Datalist.</td>
-<td><img src="images/imesc-essentials-unsup.gif"
-style="min-width: 400px;padding: 20px" width="400" /></td>
-</tr>
-<tr class="odd">
-<td><strong>Supervised classification models</strong> need a
+method.</p>
+</div>
+<p><img src="images/imesc-essentials-create-datalist.gif" /></p>
+</div>
+<div class="gifrow">
+<div>
+<p><strong>Unsupervised methods</strong> (SOM, HC, K-Means, DBSCAN) only
+need a Numeric-Attribute (X): iMESc uses the Numeric-Attribute of the
+selected Datalist. HC, K-Means and DBSCAN can also cluster the codebook
+of a SOM model saved in the Datalist. A SOM can have several layers,
+each one the Numeric-Attribute of a Datalist.</p>
+</div>
+<p><img src="images/imesc-essentials-unsup.gif" /></p>
+</div>
+<div class="gifrow">
+<div>
+<p><strong>Supervised classification models</strong> need a
 Numeric-Attribute (X, the predictors) and a Factor-Attribute column (Y,
 the response). X and Y can come from the same or from different
-Datalists; observations are matched by their IDs.</td>
-<td><img src="images/imesc-essentials-supervised_1.gif"
-style="min-width: 400px;padding: 20px" width="400" /></td>
-</tr>
-<tr class="even">
-<td><strong>Supervised regression models</strong> need a
+Datalists; observations are matched by their IDs.</p>
+</div>
+<p><img src="images/imesc-essentials-supervised_1.gif" /></p>
+</div>
+<div class="gifrow">
+<div>
+<p><strong>Supervised regression models</strong> need a
 Numeric-Attribute (X) and a Numeric-Attribute column (Y). X and Y can
-come from the same or from different Datalists.</td>
-<td><img src="images/imesc-essentials-supervised-reg.gif"
-style="min-width: 400px;padding: 20px" width="400" /></td>
-</tr>
-</tbody>
-</table>
+come from the same or from different Datalists.</p>
+</div>
+<p><img src="images/imesc-essentials-supervised-reg.gif" /></p>
+</div>
 <p>The validation of a supervised model can use other attributes (lower
-part of Fig. S6.1):</p>
+part of Fig. S6.2):</p>
 <ul>
 <li><strong>Test partition</strong>: a column of the Factor-Attribute of
 the Y Datalist (created with <a href="#data-partition">Data
@@ -2025,36 +2102,32 @@ the Coords-Attribute and the Temporal-Attribute of the X Datalist.</li>
 </div>
 <div id="pre-processing" class="section level2" number="6.2">
 <h2><span class="header-section-number">6.2</span> Pre-processing</h2>
-<table>
-<caption>Table S6.2 - Common Pre-processing steps</caption>
-<colgroup>
-<col width="69%" />
-<col width="30%" />
-</colgroup>
-<tbody>
-<tr class="odd">
-<td>Handle missing values with the <a href="#data-imputation">Data
-imputation</a> tool.</td>
-<td><img src="images/imesc-essentials-pp-impute.gif"
-style="min-width: 300px;padding: 20px" /></td>
-</tr>
-<tr class="even">
-<td>Transform the data as needed (e.g. scaling, centring, log
-transformation) with the <a href="#transformations">Transformations</a>
-tool, especially for distance-based methods (e.g. PCA, SOM).</td>
-<td><img src="images/imesc-essentials-pp-transform.gif"
-style="min-width: 300px;padding: 20px" /></td>
-</tr>
-<tr class="odd">
-<td>For supervised models, split the observations into training and test
-sets with the <a href="#data-partition">Data partition</a> tool. It
+<div class="gifrow">
+<div>
+<p>For supervised models, first split the observations into training and
+test sets with the <a href="#data-partition">Data partition</a> tool. It
 creates a column in the Factor-Attribute that indicates the
-partition.</td>
-<td><img src="images/imesc-essentials-pp-partition.gif"
-style="min-width: 300px;padding: 20px" /></td>
-</tr>
-</tbody>
-</table>
+partition.</p>
+</div>
+<p><img src="images/imesc-essentials-pp-partition.gif" /></p>
+</div>
+<div class="gifrow">
+<div>
+<p>Handle missing values with the <a href="#data-imputation">Data
+imputation</a> tool. For supervised models, impute by group with
+<strong>Learn from one level, apply to all</strong> and the training
+level as reference.</p>
+</div>
+<p><img src="images/imesc-essentials-pp-impute.gif" /></p>
+</div>
+<div class="gifrow">
+<div>
+<p>Transform the data as needed (e.g. log transformation, scaling) with
+the <a href="#transformations">Transformations</a> tool, especially for
+distance-based methods (e.g. PCA, SOM, K-means).</p>
+</div>
+<p><img src="images/imesc-essentials-pp-transform.gif" /></p>
+</div>
 </div>
 <div id="save-changes-and-models" class="section level2" number="6.3">
 <h2><span class="header-section-number">6.3</span> Save changes and
@@ -2092,86 +2165,27 @@ downloading a savepoint</h2>
 <p><img src="images/imesc-essentials-savepoint.png"
 style="float: right;" width="400" /></p>
 <p>A savepoint is a single <code>.rds</code> file with the whole
-workspace: all the Datalists with their attributes, saved models and
-comments, and the created palettes. It allows you to stop and continue
-an analysis later, on the same or on another computer, and to share the
-data and results of a workflow.</p>
-<p>To download a savepoint:</p>
-<ol style="list-style-type: decimal">
-<li>Click the <a href="#savepoint">Savepoint</a> button of the
-pre-processing tools.</li>
-<li>In <strong>Create a savepoint:</strong>, click
-<strong>Download</strong>.</li>
-<li>The file <code>Savepoint_&lt;date&gt;.rds</code> is downloaded to
-your computer.</li>
-</ol>
-<p>To restore a savepoint:</p>
-<ol style="list-style-type: decimal">
-<li>Click the <a href="#savepoint">Savepoint</a> button of the
-pre-processing tools.</li>
-<li>In <strong>Load a savepoint:</strong>, click
-<strong>Browse…</strong> and select the savepoint file. Several
-savepoint files can be selected together: their Datalists are combined
-(repeated names receive a suffix).</li>
-<li>Read the warning and click <strong>Proceed</strong>.</li>
-</ol>
+workspace: the Datalists with their attributes, saved models and
+comments, and the created palettes, among other contents. It allows you
+to stop and continue an analysis later, on the same or on another
+computer, and to share the data and results of a workflow.</p>
+<ul>
+<li><strong>Download</strong>: click the <a
+href="#savepoint">Savepoint</a> button of the pre-processing tools and,
+in <strong>Create a savepoint:</strong>, click
+<strong>Download</strong>. The file
+<code>Savepoint_&lt;date&gt;.rds</code> is downloaded.</li>
+<li><strong>Restore</strong>: in <strong>Load a savepoint:</strong>,
+click <strong>Browse…</strong>, select one or more savepoint files, read
+the warning and click <strong>Proceed</strong>.</li>
+</ul>
+<p>The <a href="#savepoint">Savepoint</a> section lists everything a
+savepoint stores and shows how to read it in R without iMESc.</p>
 </div>
 <div class="callout-important">
 <p>Loading a savepoint restarts the application with the loaded
 workspace: changes not saved in a savepoint are lost. Download a
 savepoint of the current work first if you need it.</p>
-</div>
-<div id="extracting-the-savepoint-results-by-r-code"
-class="section level3" number="6.4.1">
-<h3><span class="header-section-number">6.4.1</span> Extracting the
-Savepoint Results by R Code:</h3>
-<p>The content of a savepoint can be read in R without iMESc. Each
-Datalist is a <code>data.frame</code> (the Numeric-Attribute) and the
-other components are R attributes of it:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="co"># Read the savepoint (use the path and name of your file)</span></span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>savepoint <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">&quot;Savepoint_2026-12-02.rds&quot;</span>)</span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co"># All saved Datalists and their names</span></span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>saved_data <span class="ot">&lt;-</span> savepoint<span class="sc">$</span>saved_data</span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="fu">names</span>(saved_data)</span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a></span>
-<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co"># One Datalist, named &quot;datalist_name&quot;: the data.frame is the Numeric-Attribute</span></span>
-<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>datalist_name <span class="ot">&lt;-</span> saved_data[[<span class="st">&quot;datalist_name&quot;</span>]]</span>
-<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="fu">head</span>(datalist_name)</span>
-<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a></span>
-<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co"># The other components of the Datalist</span></span>
-<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;factors&quot;</span>)      <span class="co"># Factor-Attribute</span></span>
-<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;coords&quot;</span>)       <span class="co"># Coords-Attribute</span></span>
-<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;time&quot;</span>)         <span class="co"># Temporal-Attribute</span></span>
-<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;base_shape&quot;</span>)   <span class="co"># Base-Shape</span></span>
-<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;layer_shape&quot;</span>)  <span class="co"># Layer-Shape</span></span>
-<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;extra_shape&quot;</span>)  <span class="co"># Extra-Shapes (a named list)</span></span>
-<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;notes&quot;</span>)        <span class="co"># Comment (line breaks stored as &lt;br/&gt;)</span></span>
-<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a></span>
-<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="co"># Saved models: one attribute per model type, holding a named list of models</span></span>
-<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a><span class="fu">names</span>(<span class="fu">attr</span>(datalist_name, <span class="st">&quot;som&quot;</span>))              <span class="co"># names of the saved SOM models</span></span>
-<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a>som_model <span class="ot">&lt;-</span> <span class="fu">attr</span>(datalist_name, <span class="st">&quot;som&quot;</span>)[[<span class="st">&quot;model_name&quot;</span>]]</span>
-<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a></span>
-<span id="cb6-25"><a href="#cb6-25" tabindex="-1"></a><span class="co"># Supervised models are stored as list(m = &lt;caret model&gt;, ...)</span></span>
-<span id="cb6-26"><a href="#cb6-26" tabindex="-1"></a>rf_model <span class="ot">&lt;-</span> <span class="fu">attr</span>(datalist_name, <span class="st">&quot;rf&quot;</span>)[[<span class="st">&quot;model_name&quot;</span>]]<span class="sc">$</span>m</span>
-<span id="cb6-27"><a href="#cb6-27" tabindex="-1"></a></span>
-<span id="cb6-28"><a href="#cb6-28" tabindex="-1"></a><span class="co"># Model types (attribute names):</span></span>
-<span id="cb6-29"><a href="#cb6-29" tabindex="-1"></a><span class="co"># &quot;som&quot; (Self-Organizing Maps), &quot;kmeans&quot; (k-means), &quot;hc&quot; (hierarchical clustering),</span></span>
-<span id="cb6-30"><a href="#cb6-30" tabindex="-1"></a><span class="co"># &quot;dbscan&quot; (DBSCAN/HDBSCAN), &quot;pwRDA&quot; (piecewise RDA, segRDA), &quot;rfGA&quot; (Random Forest</span></span>
-<span id="cb6-31"><a href="#cb6-31" tabindex="-1"></a><span class="co"># with genetic algorithm), and the caret method of each supervised model: &quot;rf&quot;, &quot;gbm&quot;,</span></span>
-<span id="cb6-32"><a href="#cb6-32" tabindex="-1"></a><span class="co"># &quot;cforest&quot;, &quot;rpart&quot;, &quot;evtree&quot;, &quot;nb&quot;, &quot;knn&quot;, &quot;xyf&quot;, &quot;glm&quot;, &quot;gaussprRadial&quot;, &quot;svmLinear&quot;,</span></span>
-<span id="cb6-33"><a href="#cb6-33" tabindex="-1"></a><span class="co"># &quot;svmRadial&quot;, &quot;svmRadialCost&quot;, &quot;dnn&quot;, &quot;avNNet&quot;, &quot;nnet&quot;, &quot;pcaNNet&quot;, &quot;monmlp&quot;, &quot;mlpML&quot;.</span></span>
-<span id="cb6-34"><a href="#cb6-34" tabindex="-1"></a></span>
-<span id="cb6-35"><a href="#cb6-35" tabindex="-1"></a><span class="co"># Names of all models saved in the Datalist, by type</span></span>
-<span id="cb6-36"><a href="#cb6-36" tabindex="-1"></a>types <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;som&quot;</span>, <span class="st">&quot;kmeans&quot;</span>, <span class="st">&quot;hc&quot;</span>, <span class="st">&quot;dbscan&quot;</span>, <span class="st">&quot;pwRDA&quot;</span>, <span class="st">&quot;rfGA&quot;</span>, <span class="st">&quot;rf&quot;</span>, <span class="st">&quot;gbm&quot;</span>, <span class="st">&quot;cforest&quot;</span>,</span>
-<span id="cb6-37"><a href="#cb6-37" tabindex="-1"></a>           <span class="st">&quot;rpart&quot;</span>, <span class="st">&quot;evtree&quot;</span>, <span class="st">&quot;nb&quot;</span>, <span class="st">&quot;knn&quot;</span>, <span class="st">&quot;xyf&quot;</span>, <span class="st">&quot;glm&quot;</span>, <span class="st">&quot;gaussprRadial&quot;</span>, <span class="st">&quot;svmLinear&quot;</span>,</span>
-<span id="cb6-38"><a href="#cb6-38" tabindex="-1"></a>           <span class="st">&quot;svmRadial&quot;</span>, <span class="st">&quot;svmRadialCost&quot;</span>, <span class="st">&quot;dnn&quot;</span>, <span class="st">&quot;avNNet&quot;</span>, <span class="st">&quot;nnet&quot;</span>, <span class="st">&quot;pcaNNet&quot;</span>, <span class="st">&quot;monmlp&quot;</span>, <span class="st">&quot;mlpML&quot;</span>)</span>
-<span id="cb6-39"><a href="#cb6-39" tabindex="-1"></a>models <span class="ot">&lt;-</span> <span class="fu">lapply</span>(types, <span class="cf">function</span>(type) <span class="fu">names</span>(<span class="fu">attr</span>(datalist_name, type)))</span>
-<span id="cb6-40"><a href="#cb6-40" tabindex="-1"></a><span class="fu">names</span>(models) <span class="ot">&lt;-</span> types</span>
-<span id="cb6-41"><a href="#cb6-41" tabindex="-1"></a>models[<span class="fu">lengths</span>(models) <span class="sc">&gt;</span> <span class="dv">0</span>]</span></code></pre></div>
-<p>Replace the file name in <code>readRDS</code> with the path of your
-savepoint, and “datalist_name” and “model_name” with the names of a
-saved Datalist and model.</p>
 </div>
 </div>
 <div id="downloading-figures-and-tables" class="section level2"
@@ -3410,8 +3424,219 @@ and most machine learning models only see the values of the same row.
 These variables give the model that memory. The observations are ordered
 by a column of the Temporal-Attribute and, when the Datalist has a
 Coords-Attribute, each location can be treated as a separate series.</p>
-<div id="setup-1" class="section level4" number="7.2.10.1">
-<h4><span class="header-section-number">7.2.10.1</span> Setup</h4>
+<div id="temporal-features-concepts" class="section level4"
+number="7.2.10.1">
+<h4><span class="header-section-number">7.2.10.1</span> How the features
+are built</h4>
+<p>Each variable is treated as a <strong>series</strong>: its
+observations sorted by the <strong>Temporal column</strong>, with one
+series per location when <strong>Group by coordinates</strong> is
+checked. For each observation <span class="math inline">\(t\)</span>, a
+feature summarises other observations of the same series: earlier ones
+(<span class="math inline">\(t-1\)</span>, <span
+class="math inline">\(t-2\)</span>, …), the observation itself (<span
+class="math inline">\(t\)</span>) or later ones (<span
+class="math inline">\(t+1\)</span>, …). Fig. S7.2.2 shows which
+observations each step uses. This choice is what matters most: a feature
+built from the response that uses its value at <span
+class="math inline">\(t\)</span>, or later values, gives the model the
+answer it should predict (<a
+href="#temporal-features-leakage">leakage</a>).</p>
+<div style="text-align: center">
+<div class="float" id="fig_temporal_windows">
+<img src="images/temporal-features-windows.png"
+alt="Fig. S7.2.2 - Observations used by each feature step to compute its value at observation t. With Past values only, Trend, Change, Anomaly and Cumulative move one step back, as shown for Trend. Lagged Exponential Decay and Cumulative reach back to the first observation of the series." />
+<div class="figcaption">Fig. S7.2.2 - Observations used by each feature
+step to compute its value at observation <span
+class="math inline">\(t\)</span>. With <strong>Past values
+only</strong>, Trend, Change, Anomaly and Cumulative move one step back,
+as shown for Trend. Lagged Exponential Decay and Cumulative reach back
+to the first observation of the series.</div>
+</div>
+</div>
+<div class="callout-tip">
+<p>Lags, leads and windows count <strong>observations of the
+series</strong>, not calendar time. With irregular sampling,
+<code>lag1</code> is the previous sample, whatever its date. Use a
+regular series (e.g. monthly values, see <a
+href="#aggregate">Aggregate</a>) when the lag must mean a fixed time
+interval.</p>
+</div>
+</div>
+<div id="temporal-features-example" class="section level4"
+number="7.2.10.2">
+<h4><span class="header-section-number">7.2.10.2</span> Example</h4>
+<p>Monthly chlorophyll-a (<code>chl</code>, mg m<sup>-3</sup>) at one
+station, with a bloom in April. The columns are the values created by
+the tool (Lags 1, Lagged Exponential Decay with Alpha 0.3, Trend with
+window 3 and Rolling mean, Change 1, Lead 1):</p>
+<table>
+<caption>Temporal features of a monthly chlorophyll series</caption>
+<colgroup>
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Month</th>
+<th><code>chl</code></th>
+<th><code>chl_lag1</code></th>
+<th><code>chl_led</code></th>
+<th><code>chl_roll3_mean</code></th>
+<th><code>chl_roll3_mean</code> (Past values only)</th>
+<th><code>chl_diff1</code></th>
+<th><code>chl_lead1</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Jan</td>
+<td>1.20</td>
+<td>NA</td>
+<td>NA</td>
+<td>1.20</td>
+<td>NA</td>
+<td>NA</td>
+<td>1.50</td>
+</tr>
+<tr class="even">
+<td>Feb</td>
+<td>1.50</td>
+<td>1.20</td>
+<td>1.20</td>
+<td>1.35</td>
+<td>1.20</td>
+<td>0.30</td>
+<td>2.80</td>
+</tr>
+<tr class="odd">
+<td>Mar</td>
+<td>2.80</td>
+<td>1.50</td>
+<td>1.29</td>
+<td>1.83</td>
+<td>1.35</td>
+<td>1.30</td>
+<td>4.10</td>
+</tr>
+<tr class="even">
+<td>Apr</td>
+<td><strong>4.10</strong></td>
+<td>2.80</td>
+<td>1.74</td>
+<td><strong>2.80</strong></td>
+<td><strong>1.83</strong></td>
+<td>1.30</td>
+<td>3.00</td>
+</tr>
+<tr class="odd">
+<td>May</td>
+<td>3.00</td>
+<td>4.10</td>
+<td>2.45</td>
+<td>3.30</td>
+<td>2.80</td>
+<td>-1.10</td>
+<td>2.20</td>
+</tr>
+<tr class="even">
+<td>Jun</td>
+<td>2.20</td>
+<td>3.00</td>
+<td>2.62</td>
+<td>3.10</td>
+<td>3.30</td>
+<td>-0.80</td>
+<td>1.60</td>
+</tr>
+<tr class="odd">
+<td>Jul</td>
+<td>1.60</td>
+<td>2.20</td>
+<td>2.49</td>
+<td>2.27</td>
+<td>3.10</td>
+<td>-0.60</td>
+<td>1.40</td>
+</tr>
+<tr class="even">
+<td>Aug</td>
+<td>1.40</td>
+<td>1.60</td>
+<td>2.22</td>
+<td>1.73</td>
+<td>2.27</td>
+<td>-0.20</td>
+<td>NA</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>chl_lag1</code> and <code>chl_lead1</code> are the series
+shifted by one observation; the first lag and the last lead are NA.</li>
+<li><code>chl_led</code> is a weighted memory of the previous months:
+<span class="math inline">\(L_t = 0.3\,x_{t-1} + 0.7\,L_{t-1}\)</span>.
+January has no past (NA), February starts from the first observed value
+(1.20), and March is <span class="math inline">\(0.3 \times 1.50 + 0.7
+\times 1.20 = 1.29\)</span>. The most recent month weighs 30%, the one
+before 21%, then 15%, and so on; the value of the month itself is never
+used, so the bloom of April only appears in May.</li>
+<li>Features that look at the past have NA at the <strong>start</strong>
+of the series (no history yet); only <strong>Lead</strong>, which looks
+at the future, has NA at the <strong>end</strong>.</li>
+<li><code>chl_roll3_mean</code> of April (2.80) includes April’s own
+value (4.10): as a predictor of chlorophyll it carries part of the
+answer. With <strong>Past values only</strong>, April receives 1.83, the
+mean of January to March.</li>
+<li>At the start of the series the windows are partial:
+<code>chl_roll3_mean</code> of January is January’s value alone.</li>
+<li><code>chl_lead1</code> of March is April’s value. Used as the
+response, it lets a model predict next month’s chlorophyll from what is
+known in March.</li>
+</ul>
+</div>
+<div id="temporal-features-recipe" class="section level4"
+number="7.2.10.3">
+<h4><span class="header-section-number">7.2.10.3</span> A typical
+recipe</h4>
+<p>Example: forecast next month’s chlorophyll at several stations from
+its own history and from environmental drivers.</p>
+<ol style="list-style-type: decimal">
+<li>Make the series regular, one value per station and month (<a
+href="#aggregate">Aggregate</a>), so that one step is one month.</li>
+<li>In Temporal Features, keep <strong>Group by coordinates</strong> and
+<strong>Past values only</strong> checked.</li>
+<li>Add <strong>Lags</strong> (e.g. 1, 2, 3) of chlorophyll and of the
+drivers, a <strong>Lagged Exponential Decay</strong> of drivers with
+delayed effects (e.g. river discharge) and <strong>Seasonality</strong>
+(Month sin/cos).</li>
+<li>Choose how to forecast:
+<ul>
+<li><strong>Direct forecast</strong>: add a <strong>Lead</strong> (1) of
+chlorophyll and use it as the response (Y); the predictors of month
+<span class="math inline">\(t\)</span> predict chlorophyll at <span
+class="math inline">\(t+1\)</span>. In the <a
+href="#temporal-block-cv">temporal validation</a>, set <strong>Gap
+blocks</strong> to cover the lead.</li>
+<li><strong>Model of the current value</strong>: use chlorophyll itself
+as the response, with its lags as predictors, and validate with
+prequential <a href="#temporal-block-cv">temporal block CV</a>;
+<strong>Recursive (iterated)</strong> evaluates longer horizons from the
+model’s own forecasts (<a href="#horizon-evaluation">Horizon
+evaluation</a>).</li>
+</ul></li>
+<li>Read the <a href="#leakage-check">Leakage check</a> of the
+validation scheme before training.</li>
+</ol>
+</div>
+<div id="setup-1" class="section level4" number="7.2.10.4">
+<h4><span class="header-section-number">7.2.10.4</span> Setup</h4>
 <table>
 <colgroup>
 <col width="50%" />
@@ -3464,17 +3689,9 @@ column</strong> when the selected column looks like a part of the date
 observations of a series share the same time value: in both cases the
 order is not chronological and lags and windows move through those
 observations in row order.</p>
-<div class="callout-tip">
-<p>Lags, leads and windows count <strong>observations of the
-series</strong>, not calendar time. With irregular sampling,
-<code>lag1</code> is the previous sample, whatever its date. Use a
-regular series (e.g. monthly values, see <a
-href="#aggregate">Aggregate</a>) when the lag must mean a fixed time
-interval.</p>
 </div>
-</div>
-<div id="feature-steps" class="section level4" number="7.2.10.2">
-<h4><span class="header-section-number">7.2.10.2</span> Feature
+<div id="feature-steps" class="section level4" number="7.2.10.5">
+<h4><span class="header-section-number">7.2.10.5</span> Feature
 steps</h4>
 <p>The features are built as a <strong>recipe</strong>: open a step in
 the <strong>Feature steps</strong> box, set its options and click
@@ -3623,16 +3840,18 @@ temporal column is read as year, month, day of the year, year-month
 range.</li>
 </ul>
 </div>
-<div id="leakage-and-the-past-values-only-control"
-class="section level4" number="7.2.10.3">
-<h4><span class="header-section-number">7.2.10.3</span> Leakage and the
+<div id="temporal-features-leakage" class="section level4"
+number="7.2.10.6">
+<h4><span class="header-section-number">7.2.10.6</span> Leakage and the
 Past values only control</h4>
 <p>A predictor <strong>leaks</strong> when it contains information that
 would not be available when the model is used, typically the value of
 the response at the time being predicted or later. Validation then looks
 better than the real performance. This is common with temporal features
 built from the response itself (e.g. a rolling mean of chlorophyll used
-to predict chlorophyll).</p>
+to predict chlorophyll; see the <a
+href="#temporal-features-example">example</a>). The table summarises
+Fig. S7.2.2.</p>
 <table>
 <colgroup>
 <col width="33%" />
@@ -3692,8 +3911,8 @@ module uses this record in the temporal validation to flag predictors
 and horizons with leakage, and to recompute the derived predictors from
 its own predictions in the recursive horizon evaluation.</p>
 </div>
-<div id="save-changes-dialog" class="section level4" number="7.2.10.4">
-<h4><span class="header-section-number">7.2.10.4</span> Output and
+<div id="save-changes-dialog" class="section level4" number="7.2.10.7">
+<h4><span class="header-section-number">7.2.10.7</span> Output and
 saving</h4>
 <table>
 <colgroup>
@@ -4432,13 +4651,13 @@ expression, or the error message. The Datalists are in the list
 Datalist (<code>"factors"</code>, <code>"coords"</code>,
 <code>"time"</code>, <code>"base_shape"</code>,
 <code>"layer_shape"</code>).</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">names</span>(saved_data)                            <span class="co"># names of the Datalists</span></span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">attr</span>(saved_data[[<span class="st">&quot;nema_araca&quot;</span>]], <span class="st">&quot;factors&quot;</span>)  <span class="co"># Factor-Attribute of &#39;nema_araca&#39;</span></span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="fu">attr</span>(saved_data[[<span class="st">&quot;nema_araca&quot;</span>]], <span class="st">&quot;coords&quot;</span>)   <span class="co"># Coords-Attribute</span></span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="fu">attr</span>(saved_data[[<span class="st">&quot;drivers_fza&quot;</span>]], <span class="st">&quot;time&quot;</span>)    <span class="co"># Temporal-Attribute</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">names</span>(saved_data)                            <span class="co"># names of the Datalists</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="fu">attr</span>(saved_data[[<span class="st">&quot;nema_araca&quot;</span>]], <span class="st">&quot;factors&quot;</span>)  <span class="co"># Factor-Attribute of &#39;nema_araca&#39;</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">attr</span>(saved_data[[<span class="st">&quot;nema_araca&quot;</span>]], <span class="st">&quot;coords&quot;</span>)   <span class="co"># Coords-Attribute</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="fu">attr</span>(saved_data[[<span class="st">&quot;drivers_fza&quot;</span>]], <span class="st">&quot;time&quot;</span>)    <span class="co"># Temporal-Attribute</span></span></code></pre></div>
 <p>Assignments to <code>saved_data</code> (or to
 <code>vals$saved_data</code>) change the Datalists of the session:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">names</span>(saved_data)[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="st">&quot;new name&quot;</span>           <span class="co"># renames the first Datalist</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">names</span>(saved_data)[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="st">&quot;new name&quot;</span>           <span class="co"># renames the first Datalist</span></span></code></pre></div>
 <div class="callout-important">
 <p>Changes made by a script are permanent and cannot be undone. Create a
 <a href="#savepoint">Savepoint</a> before running code that modifies
@@ -5810,9 +6029,58 @@ Palette</a>;</li>
 and the saved states of their inputs, which are restored when the
 savepoint is loaded.</li>
 </ul>
-<p>To read a savepoint in R, see <a
-href="#essentials-of-building-a-workflow-in-imesc">Essentials of
-Building a Workflow in iMESc</a>.</p>
+<div id="reading-a-savepoint-in-r" class="section level3"
+number="7.10.1">
+<h3><span class="header-section-number">7.10.1</span> Reading a
+savepoint in R</h3>
+<p>The content of a savepoint can be read in R without iMESc. Each
+Datalist is a <code>data.frame</code> (the Numeric-Attribute) and the
+other components are R attributes of it:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># Read the savepoint (use the path and name of your file)</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>savepoint <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">&quot;Savepoint_2026-12-02.rds&quot;</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co"># All saved Datalists and their names</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>saved_data <span class="ot">&lt;-</span> savepoint<span class="sc">$</span>saved_data</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="fu">names</span>(saved_data)</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co"># One Datalist, named &quot;datalist_name&quot;: the data.frame is the Numeric-Attribute</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>datalist_name <span class="ot">&lt;-</span> saved_data[[<span class="st">&quot;datalist_name&quot;</span>]]</span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="fu">head</span>(datalist_name)</span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co"># The other components of the Datalist</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;factors&quot;</span>)      <span class="co"># Factor-Attribute</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;coords&quot;</span>)       <span class="co"># Coords-Attribute</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;time&quot;</span>)         <span class="co"># Temporal-Attribute</span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;base_shape&quot;</span>)   <span class="co"># Base-Shape</span></span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;layer_shape&quot;</span>)  <span class="co"># Layer-Shape</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;extra_shape&quot;</span>)  <span class="co"># Extra-Shapes (a named list)</span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;notes&quot;</span>)        <span class="co"># Comment (line breaks stored as &lt;br/&gt;)</span></span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co"># Saved models: one attribute per model type, holding a named list of models</span></span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="fu">names</span>(<span class="fu">attr</span>(datalist_name, <span class="st">&quot;som&quot;</span>))              <span class="co"># names of the saved SOM models</span></span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a>som_model <span class="ot">&lt;-</span> <span class="fu">attr</span>(datalist_name, <span class="st">&quot;som&quot;</span>)[[<span class="st">&quot;model_name&quot;</span>]]</span>
+<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a></span>
+<span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a><span class="co"># Supervised models are stored as list(m = &lt;caret model&gt;, ...)</span></span>
+<span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a>rf_model <span class="ot">&lt;-</span> <span class="fu">attr</span>(datalist_name, <span class="st">&quot;rf&quot;</span>)[[<span class="st">&quot;model_name&quot;</span>]]<span class="sc">$</span>m</span>
+<span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a></span>
+<span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a><span class="co"># Model types (attribute names):</span></span>
+<span id="cb8-29"><a href="#cb8-29" tabindex="-1"></a><span class="co"># &quot;som&quot; (Self-Organizing Maps), &quot;kmeans&quot; (k-means), &quot;hc&quot; (hierarchical clustering),</span></span>
+<span id="cb8-30"><a href="#cb8-30" tabindex="-1"></a><span class="co"># &quot;dbscan&quot; (DBSCAN/HDBSCAN), &quot;pwRDA&quot; (piecewise RDA, segRDA), &quot;rfGA&quot; (Random Forest</span></span>
+<span id="cb8-31"><a href="#cb8-31" tabindex="-1"></a><span class="co"># with genetic algorithm), and the caret method of each supervised model: &quot;rf&quot;, &quot;gbm&quot;,</span></span>
+<span id="cb8-32"><a href="#cb8-32" tabindex="-1"></a><span class="co"># &quot;cforest&quot;, &quot;rpart&quot;, &quot;evtree&quot;, &quot;nb&quot;, &quot;knn&quot;, &quot;xyf&quot;, &quot;glm&quot;, &quot;gaussprRadial&quot;, &quot;svmLinear&quot;,</span></span>
+<span id="cb8-33"><a href="#cb8-33" tabindex="-1"></a><span class="co"># &quot;svmRadial&quot;, &quot;svmRadialCost&quot;, &quot;dnn&quot;, &quot;avNNet&quot;, &quot;nnet&quot;, &quot;pcaNNet&quot;, &quot;monmlp&quot;, &quot;mlpML&quot;.</span></span>
+<span id="cb8-34"><a href="#cb8-34" tabindex="-1"></a></span>
+<span id="cb8-35"><a href="#cb8-35" tabindex="-1"></a><span class="co"># Names of all models saved in the Datalist, by type</span></span>
+<span id="cb8-36"><a href="#cb8-36" tabindex="-1"></a>types <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;som&quot;</span>, <span class="st">&quot;kmeans&quot;</span>, <span class="st">&quot;hc&quot;</span>, <span class="st">&quot;dbscan&quot;</span>, <span class="st">&quot;pwRDA&quot;</span>, <span class="st">&quot;rfGA&quot;</span>, <span class="st">&quot;rf&quot;</span>, <span class="st">&quot;gbm&quot;</span>, <span class="st">&quot;cforest&quot;</span>,</span>
+<span id="cb8-37"><a href="#cb8-37" tabindex="-1"></a>           <span class="st">&quot;rpart&quot;</span>, <span class="st">&quot;evtree&quot;</span>, <span class="st">&quot;nb&quot;</span>, <span class="st">&quot;knn&quot;</span>, <span class="st">&quot;xyf&quot;</span>, <span class="st">&quot;glm&quot;</span>, <span class="st">&quot;gaussprRadial&quot;</span>, <span class="st">&quot;svmLinear&quot;</span>,</span>
+<span id="cb8-38"><a href="#cb8-38" tabindex="-1"></a>           <span class="st">&quot;svmRadial&quot;</span>, <span class="st">&quot;svmRadialCost&quot;</span>, <span class="st">&quot;dnn&quot;</span>, <span class="st">&quot;avNNet&quot;</span>, <span class="st">&quot;nnet&quot;</span>, <span class="st">&quot;pcaNNet&quot;</span>, <span class="st">&quot;monmlp&quot;</span>, <span class="st">&quot;mlpML&quot;</span>)</span>
+<span id="cb8-39"><a href="#cb8-39" tabindex="-1"></a>models <span class="ot">&lt;-</span> <span class="fu">lapply</span>(types, <span class="cf">function</span>(type) <span class="fu">names</span>(<span class="fu">attr</span>(datalist_name, type)))</span>
+<span id="cb8-40"><a href="#cb8-40" tabindex="-1"></a><span class="fu">names</span>(models) <span class="ot">&lt;-</span> types</span>
+<span id="cb8-41"><a href="#cb8-41" tabindex="-1"></a>models[<span class="fu">lengths</span>(models) <span class="sc">&gt;</span> <span class="dv">0</span>]</span></code></pre></div>
+<p>Replace the file name in <code>readRDS</code> with the path of your
+savepoint, and “datalist_name” and “model_name” with the names of a
+saved Datalist and model.</p>
+</div>
 </div>
 </div>
 <div id="sidebar-menu" class="section level1" number="8">
@@ -11419,9 +11687,10 @@ cross-validation.</td>
 </tr>
 <tr class="even">
 <td><strong>Boot</strong></td>
-<td>Bootstrap samples (drawn with replacement) are used for training and
-the observations left out of each sample for testing.
-<strong>Number</strong> sets how many samples.</td>
+<td>Bootstrap samples (as many draws as training observations, with
+replacement) are used for training, and the observations not drawn
+(out-of-bag) for testing. <strong>Number</strong> sets how many
+samples.</td>
 </tr>
 <tr class="odd">
 <td><strong>Leave one out</strong></td>
@@ -11430,9 +11699,10 @@ others.</td>
 </tr>
 <tr class="even">
 <td><strong>Leave-group out</strong></td>
-<td>Repeated random splits; <strong>Percentage:</strong> is the
-percentage of the observations used for training in each split (default
-75).</td>
+<td>Independent random splits; <strong>Number of splits</strong> sets
+how many, and <strong>Percentage:</strong> the percentage of the
+observations used for training in each split (default 75). An
+observation can be tested in several splits or in none.</td>
 </tr>
 <tr class="odd">
 <td><strong>Adaptive CV</strong></td>
@@ -11462,6 +11732,19 @@ href="#spatiotemporal-block-cv">Spatiotemporal block CV</a>.</td>
 </tr>
 </tbody>
 </table>
+<p>The first five methods split the observations at random (Fig.
+S8.6.1); the block methods are shown in Figs. S8.6.2 to S8.6.4.</p>
+<div style="text-align: center">
+<div class="float" id="fig_validation_resampling">
+<img src="images/validation-resampling-schemes.png" width="820"
+alt="Fig. S8.6.1 - Training and test observations of each resample (rows) in the random methods, for 12 observations. In Boot, the numbers are the copies of an observation drawn for training. In Adaptive CV, the rows are tuning combinations and the columns are resamples." />
+<div class="figcaption">Fig. S8.6.1 - Training and test observations of
+each resample (rows) in the random methods, for 12 observations. In
+Boot, the numbers are the copies of an observation drawn for training.
+In Adaptive CV, the rows are tuning combinations and the columns are
+resamples.</div>
+</div>
+</div>
 <ul>
 <li><strong>Select Final</strong> sets how the final tuning combination
 is chosen: <code>best</code> (best performance), <code>oneSE</code> (the
@@ -11481,6 +11764,42 @@ consecutive samples), neighbouring observations end up in training and
 test folds, and the performance is overestimated (Roberts et al., 2017).
 Use a block method in these cases.</p>
 </div>
+<p>Choose the method by how the model will be used:</p>
+<table>
+<caption>Choosing a validation method</caption>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data and use of the model</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Independent observations, or predictions for the same places and
+periods as the training data</td>
+<td><strong>Repeated Cross-Validation</strong> (default); <strong>Leave
+one out</strong> for very small data sets</td>
+</tr>
+<tr class="even">
+<td>Spatially autocorrelated data, predictions for places without
+samples</td>
+<td><strong>Spatial block CV</strong></td>
+</tr>
+<tr class="odd">
+<td>Time series, predictions for future periods</td>
+<td><strong>Temporal block CV</strong>, prequential scheme</td>
+</tr>
+<tr class="even">
+<td>Data structured in space and time, predictions for new places or
+future periods</td>
+<td><strong>Spatiotemporal block CV</strong></td>
+</tr>
+</tbody>
+</table>
 <p>For the three block methods, the button below
 <strong>Method:</strong> opens a window to build the scheme
 (<strong>Create New Spatial CV scheme</strong>, <strong>Create New
@@ -11495,7 +11814,6 @@ or partition; a notification says so) and when one of the parameters
 used to create it is changed (for spatial schemes, the parameters of
 <strong>Create Spatial Folds</strong>). Selecting other columns of X or
 changing the tuning keeps the scheme.</p>
-<!-- FIGURE: Validation box with Method = Spatial block CV, showing the scheme summary and the "View / edit Spatial CV scheme" button -->
 </div>
 <div id="spatial-block-cv" class="section level4 unnumbered">
 <h4 class="unnumbered">Spatial block CV</h4>
@@ -11506,7 +11824,21 @@ study area is divided into square or hexagonal blocks, and whole blocks
 are assigned to folds, following the method of the <code>blockCV</code>
 package (Valavi et al., 2019). The <strong>Spatial
 Cross-Validation</strong> window has three tabs.</p>
-<!-- FIGURE: Spatial Cross-Validation window, Create Spatial Folds tab with the fold map -->
+<p>Whole blocks are tested, so the test observations are farther from
+the training observations than in random cross-validation (Fig. S8.6.2).
+The separation holds only if the blocks are larger than the range of
+spatial autocorrelation of the response; the <strong>Size Evaluation
+Tool</strong> estimates this range and suggests a size.</p>
+<div style="text-align: center">
+<div class="float" id="fig_validation_spatial">
+<img src="images/validation-spatial-schemes.png" width="820"
+alt="Fig. S8.6.2 - Fold 1 tested with random cross-validation, spatial blocks and checkerboard blocks (synthetic points). The dashed circle is the autocorrelation range around a test point." />
+<div class="figcaption">Fig. S8.6.2 - Fold 1 tested with random
+cross-validation, spatial blocks and checkerboard blocks (synthetic
+points). The dashed circle is the autocorrelation range around a test
+point.</div>
+</div>
+</div>
 <p><strong>Create Spatial Folds</strong></p>
 <table>
 <caption>Spatial folds parameters</caption>
@@ -11617,8 +11949,20 @@ forest).</p>
 <p>Groups the observations into blocks of time and uses whole blocks for
 testing. The <strong>Temporal Cross-Validation</strong> window has one
 tab, <strong>Create Temporal Folds</strong>, with a
-<strong>Parameters</strong> box and a <strong>Result</strong> box.</p>
-<!-- FIGURE: Temporal Cross-Validation window, prequential scheme with the split preview -->
+<strong>Parameters</strong> box and a <strong>Result</strong> box. Fig.
+S8.6.3 compares the schemes with random cross-validation, using 8
+blocks; the <strong>Preview:</strong> of the window shows the same grid
+for the current parameters.</p>
+<div style="text-align: center">
+<div class="float" id="fig_validation_temporal">
+<img src="images/validation-temporal-schemes.png" width="820"
+alt="Fig. S8.6.3 - Training and test blocks of each split (rows) in random cross-validation and in the temporal schemes, for 8 temporal blocks (T1 to T8). The number of prequential splits follows the formula below." />
+<div class="figcaption">Fig. S8.6.3 - Training and test blocks of each
+split (rows) in random cross-validation and in the temporal schemes, for
+8 temporal blocks (T1 to T8). The number of prequential splits follows
+the formula below.</div>
+</div>
+</div>
 <p><strong>Time source and blocks</strong></p>
 <table>
 <caption>Time source and temporal blocks</caption>
@@ -11690,12 +12034,13 @@ period (e.g. one month).</p>
 <p><strong>Scheme</strong></p>
 <ul>
 <li><strong>Leave-one-time-block-out CV</strong>: each block is tested
-once, with all other blocks (before and after it) used for
-training.</li>
+once, with all other blocks (before and after it) used for training.
+Training on later blocks is acceptable when the aim is to explain the
+past, but not to forecast.</li>
 <li><strong>Prequential temporal CV</strong> (default): forward
 validation. The model is trained on the blocks up to an origin and
 tested on the following blocks; the origin then moves forward. The model
-never sees data after the test period.</li>
+never sees data after the test period (Fig. S8.6.3).</li>
 </ul>
 <table>
 <caption>Prequential parameters</caption>
@@ -11884,10 +12229,19 @@ and set <strong>Gap blocks</strong> to cover the lead.</p>
 <h4 class="unnumbered">Spatiotemporal block CV</h4>
 <p>Requires the Coords-Attribute in the Training Datalist. Folds combine
 contiguous spatial blocks with temporal blocks, so the test data are
-separated from the training data in both space and time. The
-<strong>Spatiotemporal Cross-Validation</strong> window has two tabs:
-<strong>Create Spatiotemporal Folds</strong> and <strong>Cell Size
+separated from the training data in both space and time (Fig. S8.6.4).
+The <strong>Spatiotemporal Cross-Validation</strong> window has two
+tabs: <strong>Create Spatiotemporal Folds</strong> and <strong>Cell Size
 Evaluation</strong>.</p>
+<div style="text-align: center">
+<div class="float" id="fig_validation_st">
+<img src="images/validation-spatiotemporal-schemes.png" width="820"
+alt="Fig. S8.6.4 - Training and test data of each split in the two spatiotemporal schemes, for 3 temporal blocks and 2 spatial folds. Each cube is the study area (lat, long) over time." />
+<div class="figcaption">Fig. S8.6.4 - Training and test data of each
+split in the two spatiotemporal schemes, for 3 temporal blocks and 2
+spatial folds. Each cube is the study area (lat, long) over time.</div>
+</div>
+</div>
 <table>
 <caption>Spatiotemporal parameters</caption>
 <colgroup>
@@ -11912,9 +12266,11 @@ Evaluation</strong>.</p>
 <td><strong>Scheme:</strong></td>
 <td><strong>Spatiotemporal block CV</strong> (default): each test set is
 one temporal block in one spatial fold, and the model is trained on all
-other observations. <strong>Prequential spatiotemporal block
-CV</strong>: the model is trained on past blocks and tested on future
-blocks in each spatial fold.</td>
+other observations, including the same places at other times and other
+places at the same time. <strong>Prequential spatiotemporal block
+CV</strong>: the model is trained on all places of the blocks up to the
+origin and tested on the next blocks of one spatial fold at a time; the
+model never sees data after the test period.</td>
 </tr>
 <tr class="odd">
 <td><strong>Spatial folds from:</strong></td>
@@ -11967,7 +12323,6 @@ Evaluation</strong> tab works like the spatial <a
 href="#spatial-block-cv">Size Evaluation Tool</a>; <strong>Use the
 suggested cell size</strong> copies the result to <strong>Cell
 size</strong>.</p>
-<!-- FIGURE: Spatiotemporal Cross-Validation window with the leakage check and the Result box -->
 </div>
 </div>
 <div id="feature-selection-with-rfga" class="section level3"
@@ -14690,10 +15045,9 @@ structuring ecological communities. <em>Oecologia</em>, 190(3), 535–545.
 <a href="https://doi.org/10.1007/s00442-019-04441-w"
 class="uri">https://doi.org/10.1007/s00442-019-04441-w</a></p>
 <p>Vieira, D. C., Brustolin, M. C., Ferreira, F. C., &amp; Fonseca, G.
-(2019). segRDA: An &lt;scp&gt;r&lt;/scp&gt; package for performing
-piecewise redundancy analysis. <em>Methods in Ecology and
-Evolution</em>, <em>10</em>(12), 2189–2194. <a
-href="https://doi.org/10.1111/2041-210X.13300"
+(2019). segRDA: An R package for performing piecewise redundancy
+analysis. <em>Methods in Ecology and Evolution</em>, <em>10</em>(12),
+2189–2194. <a href="https://doi.org/10.1111/2041-210X.13300"
 class="uri">https://doi.org/10.1111/2041-210X.13300</a></p>
 <p>Vieira, D. C., Gallucci, F., Corte, G. N., Checon, H. H., Zacagnini
 Amaral, A. C., &amp; Fonseca, G. (2021). The relative contribution of
@@ -14701,6 +15055,11 @@ non-selection and selection processes in marine benthic assemblages.
 <em>Marine Environmental Research</em>, <em>163</em>, 105223. <a
 href="https://doi.org/10.1016/j.marenvres.2020.105223"
 class="uri">https://doi.org/10.1016/j.marenvres.2020.105223</a></p>
+<p>Vieira, D. C., Paula, F. S., Yaginuma, L. E., &amp; Fonseca, G.
+(2025). iMESc – an interactive machine learning app for environmental
+sciences. <em>Frontiers in Environmental Science</em>, <em>13</em>,
+1533292. <a href="https://doi.org/10.3389/fenvs.2025.1533292"
+class="uri">https://doi.org/10.3389/fenvs.2025.1533292</a></p>
 <p>Vincent, P., Larochelle, H., Lajoie, I., Bengio, Y., &amp; Manzagol,
 P.-A. (2010). Stacked denoising autoencoders: Learning useful
 representations in a deep network with a local denoising criterion.
@@ -14735,6 +15094,15 @@ class="uri">https://doi.org/10.1093/biomet/87.4.954</a></p>
         });
         box.addEventListener('click', function () { box.classList.remove('open'); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('open'); });
+      })();
+      // contact e-mail below the authors, in the sidebar footer
+      (function () {
+        var post = document.getElementById('postamble');
+        if (!post) return;
+        var p = document.createElement('p');
+        p.className = 'contact';
+        p.innerHTML = '<span class="glyphicon glyphicon-envelope"></span> <a href="mailto:imescapp@gmail.com">imescapp@gmail.com</a>';
+        post.appendChild(p);
       })();
       // copy button on each code block
       document.querySelectorAll('#main div.sourceCode').forEach(function (box) {

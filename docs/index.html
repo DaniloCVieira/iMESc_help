@@ -3767,10 +3767,14 @@ optional and needed only by <strong>Same time</strong> and
 <div class="callout-note">
 <p>With longitude and latitude in decimal degrees, the distances, the
 <strong>Radius</strong> and the <strong>Distance</strong> features are
-in degrees. Neighbours are searched among all other observations (rows):
-when a site was sampled several times, its own records at other dates
-are neighbours at distance 0, unless the step restricts them by time
-(<strong>Same time</strong>, <strong>Space-time lag</strong>).</p>
+in degrees. In <strong>Nearest</strong>, <strong>Spatial
+context</strong>, <strong>Local anomaly</strong> and
+<strong>Distance</strong>, the neighbours of an observation are the
+observations at <strong>other locations</strong> (distance greater than
+0): when a site was sampled several times, its own records at other
+dates are not neighbours. <strong>Space-time lag</strong> is the
+exception: it also uses the location’s own record at the earlier time
+(see below).</p>
 </div>
 <div id="setup-and-steps" class="section level4" number="7.2.11.1">
 <h4><span class="header-section-number">7.2.11.1</span> Setup and
@@ -3846,7 +3850,8 @@ nearest neighbours, or of all neighbours within the radius. With
 <strong>Same time</strong>, only neighbours with the same value in the
 temporal column are used.</li>
 <li><strong>Local anomaly</strong> is the current value minus the mean
-or median of its neighbourhood (neighbours at any time).</li>
+or median of its neighbourhood (neighbours at other locations, at any
+time).</li>
 <li><strong>Space-time lag</strong> summarizes the neighbours observed
 at an earlier time. With <strong>Observed time levels</strong>, lag 1 is
 the previous time value present in the Datalist (the distinct values of
@@ -3858,8 +3863,8 @@ for numeric times. The location’s own record at the earlier time is
 included when it exists. Use a temporal column stored as a date,
 date-time or number, so that its values sort chronologically.</li>
 <li><strong>Distance</strong> uses only the geometry: the distance to
-the closest other observation and the distance to the mean of the
-coordinates.</li>
+the closest observation at another location and the distance to the mean
+of the coordinates.</li>
 </ul>
 </div>
 <div id="leakage-risks" class="section level4" number="7.2.11.2">
@@ -4407,8 +4412,9 @@ these variables (and in the class), followed by the synthetic rows
 in classification, the class factor from Datalist Y. Synthetic rows
 receive their class and NA in the other factors.
 <code>SMOTE_source</code> marks original and synthetic rows; in
-regression, <code>SMOTER_region</code> gives the rare region of the
-synthetic rows (<code>Rare low</code>, <code>Rare high</code>).</li>
+regression, <code>SMOTER_region</code> gives the region of the response
+of every row, original or synthetic: <code>Regular</code>,
+<code>Rare low</code> or <code>Rare high</code>.</li>
 <li><strong>Coords-Attribute</strong> and
 <strong>Temporal-Attribute</strong> of Datalist X, interpolated or NA
 for the synthetic rows; the shapes of Datalist X.</li>
@@ -5659,12 +5665,14 @@ each class of Y, so that the class proportions are similar in the
 training and test sets. For regression, Y is divided into groups by its
 percentiles and the sampling is done within each group. Y cannot have
 missing values for regression. The new column is named
-<code>Partition_&lt;Y&gt;</code>, with levels <code>training</code> and
-<code>test</code>.</li>
+<code>Partition_&lt;Y&gt;</code>.</li>
 <li><strong>Random</strong> samples the test observations at random from
-all observations. The new column is named <code>Partition</code>, with
-levels <code>Training</code> and <code>Test</code>.</li>
+all observations. The new column is named <code>Partition</code>.</li>
 </ul>
+<p>Both types create a factor with the levels <code>training</code> and
+<code>test</code>. When the Factor-Attribute already has a column with
+the same name, the new column gets a suffix
+(e.g. <code>Partition.1</code>).</p>
 <p>Click <strong>Create partition &gt;&gt;</strong> to see the new
 column and a count of the observations in each set. In the <strong>Save
 changes</strong> dialog, <strong>Create</strong> adds the column to the
@@ -10535,6 +10543,19 @@ one), <strong>Sort clusters</strong> (Numeric-Attribute) renumbers the
 clusters by the mean of a variable (cluster 1 has the lowest mean), and
 <strong>+ Download model</strong> downloads the K-means result as
 <code>.rds</code>. <strong>Download plot</strong> saves the figure.</p>
+<p><strong>show result:</strong> (in the <strong>Options</strong> box,
+after RUN) shows a table of the <code>stats::kmeans</code> result below
+the plot: <strong>cluster</strong> (cluster of each observation, or of
+each neuron for a SOM codebook), <strong>centers</strong> (cluster
+centres; for a SOM codebook, in the multidimensional scaling coordinates
+used for clustering), <strong>totss</strong> (total sum of squares),
+<strong>withinss</strong> (within-cluster sum of squares of each
+cluster), <strong>tot.withinss</strong> (their sum),
+<strong>betweenss</strong> (between-cluster sum of squares, totss −
+tot.withinss), <strong>size</strong> (number of observations, or
+neurons, in each cluster), <strong>iter</strong> (number of iterations)
+and <strong>ifault</strong> (an indicator of a possible algorithm
+problem; 0 means none).</p>
 </div>
 <div id="kmeans-optimal-number-of-clusters"
 class="section level4 unnumbered">

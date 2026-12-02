@@ -953,7 +953,7 @@ Creates predictors that describe the spatial context of each observation: the va
 The tool requires a Coords-Attribute (a message in **Setup** says whether it was detected). The first two coordinate columns are used and distances are Euclidean, **in the units of the coordinates**. A Temporal-Attribute column is optional and needed only by **Same time** and **Space-time lag**.
 
 ::: callout-note
-With longitude and latitude in decimal degrees, the distances, the **Radius** and the **Distance** features are in degrees. Neighbours are searched among all other observations (rows): when a site was sampled several times, its own records at other dates are neighbours at distance 0, unless the step restricts them by time (**Same time**, **Space-time lag**).
+With longitude and latitude in decimal degrees, the distances, the **Radius** and the **Distance** features are in degrees. In **Nearest**, **Spatial context**, **Local anomaly** and **Distance**, the neighbours of an observation are the observations at **other locations** (distance greater than 0): when a site was sampled several times, its own records at other dates are not neighbours. **Space-time lag** is the exception: it also uses the location's own record at the earlier time (see below).
 :::
 
 #### Setup and steps
@@ -969,9 +969,9 @@ With longitude and latitude in decimal degrees, the distances, the **Radius** an
 | **Distance** | **Types**: **Nearest-neighbor distance**, **Distance to centroid** (both by default) | `coords_nearest_dist`, `coords_centroid_dist` |
 
 -   **Spatial context** summarizes the values of the k nearest neighbours, or of all neighbours within the radius. With **Same time**, only neighbours with the same value in the temporal column are used.
--   **Local anomaly** is the current value minus the mean or median of its neighbourhood (neighbours at any time).
+-   **Local anomaly** is the current value minus the mean or median of its neighbourhood (neighbours at other locations, at any time).
 -   **Space-time lag** summarizes the neighbours observed at an earlier time. With **Observed time levels**, lag 1 is the previous time value present in the Datalist (the distinct values of the temporal column, sorted). With **Real time interval**, the lag is subtracted from the time value itself and the neighbours at that target time (± **Match tolerance**) are used: units are days for dates, seconds for date-times and the column's own units for numeric times. The location's own record at the earlier time is included when it exists. Use a temporal column stored as a date, date-time or number, so that its values sort chronologically.
--   **Distance** uses only the geometry: the distance to the closest other observation and the distance to the mean of the coordinates.
+-   **Distance** uses only the geometry: the distance to the closest observation at another location and the distance to the mean of the coordinates.
 
 #### Leakage risks
 
@@ -1116,7 +1116,7 @@ $$\mathbf{x}_{new} = \mathbf{x}_i + u\,(\mathbf{x}_{nn}-\mathbf{x}_i), \qquad u 
 **Preview** fills the **Preview output** box: number of synthetic rows, variables used, a table of the size of each group (**Before**, **After**, **Added**), and how each attribute was handled. **Run SMOTE** opens the [Save Changes](#save-changes-dialog) dialog (proposed name `<Datalist X>_smote` or `_smoter`). The new Datalist contains:
 
 -   **Numeric-Attribute**: the selected predictors (and the response, in regression) of the observations without missing values in these variables (and in the class), followed by the synthetic rows `SMOTE_1`, `SMOTE_2`, ... or `SMOTER_1`, ...
--   **Factor-Attribute**: the factors of Datalist X plus, in classification, the class factor from Datalist Y. Synthetic rows receive their class and NA in the other factors. `SMOTE_source` marks original and synthetic rows; in regression, `SMOTER_region` gives the rare region of the synthetic rows (`Rare low`, `Rare high`).
+-   **Factor-Attribute**: the factors of Datalist X plus, in classification, the class factor from Datalist Y. Synthetic rows receive their class and NA in the other factors. `SMOTE_source` marks original and synthetic rows; in regression, `SMOTER_region` gives the region of the response of every row, original or synthetic: `Regular`, `Rare low` or `Rare high`.
 -   **Coords-Attribute** and **Temporal-Attribute** of Datalist X, interpolated or NA for the synthetic rows; the shapes of Datalist X.
 
 ### Run Script {#run-script}
@@ -1439,8 +1439,10 @@ Splits the observations into training and test sets and adds the partition as a 
 | **Size (%):** | Percentage of the observations that go to the test set (default 20). |
 | **Seed:** | Seed of the random numbers, for a reproducible partition. Empty gives a different partition each time. |
 
--   **Balanced** uses the function `createDataPartition` of the `caret` package (Kuhn, 2008). For classification, the observations are sampled within each class of Y, so that the class proportions are similar in the training and test sets. For regression, Y is divided into groups by its percentiles and the sampling is done within each group. Y cannot have missing values for regression. The new column is named `Partition_<Y>`, with levels `training` and `test`.
--   **Random** samples the test observations at random from all observations. The new column is named `Partition`, with levels `Training` and `Test`.
+-   **Balanced** uses the function `createDataPartition` of the `caret` package (Kuhn, 2008). For classification, the observations are sampled within each class of Y, so that the class proportions are similar in the training and test sets. For regression, Y is divided into groups by its percentiles and the sampling is done within each group. Y cannot have missing values for regression. The new column is named `Partition_<Y>`.
+-   **Random** samples the test observations at random from all observations. The new column is named `Partition`.
+
+Both types create a factor with the levels `training` and `test`. When the Factor-Attribute already has a column with the same name, the new column gets a suffix (e.g. `Partition.1`).
 
 Click **Create partition \>\>** to see the new column and a count of the observations in each set. In the **Save changes** dialog, **Create** adds the column to the Factor-Attribute of the Datalist (its name can be edited) and **Replace** overwrites an existing column of the Factor-Attribute. When several partition columns were created, they are all added with **Create**.
 
@@ -2885,6 +2887,8 @@ K-means uses Euclidean distances on the Numeric-Attribute as it is. When variabl
 -   **SOM codebook**: the SOM is drawn with the neurons coloured by cluster, with the option boxes of the SOM [BMU plot](#som-bmus) (**Background**, **Points**, **Labels**, **Variable factor map**, **General options**). **+ Create Datalist with the Codebook and kmeans class** creates a Datalist of the codebook with the cluster of each neuron.
 
 In the **Options** box, the save button (**Save Clusters in Datalist X**) saves the cluster of each observation in the Factor-Attribute of the training Datalist (**Create** a new column or **Overwrite** one), **Sort clusters** (Numeric-Attribute) renumbers the clusters by the mean of a variable (cluster 1 has the lowest mean), and **+ Download model** downloads the K-means result as `.rds`. **Download plot** saves the figure.
+
+**show result:** (in the **Options** box, after RUN) shows a table of the `stats::kmeans` result below the plot: **cluster** (cluster of each observation, or of each neuron for a SOM codebook), **centers** (cluster centres; for a SOM codebook, in the multidimensional scaling coordinates used for clustering), **totss** (total sum of squares), **withinss** (within-cluster sum of squares of each cluster), **tot.withinss** (their sum), **betweenss** (between-cluster sum of squares, totss − tot.withinss), **size** (number of observations, or neurons, in each cluster), **iter** (number of iterations) and **ifault** (an indicator of a possible algorithm problem; 0 means none).
 
 #### 2. Optimal number of clusters {#kmeans-optimal-number-of-clusters .unnumbered}
 

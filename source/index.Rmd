@@ -2678,6 +2678,25 @@ A Self-Organizing Map (SOM; Kohonen, 1982) is a neural network that projects mul
 
 iMESc trains the map with the `supersom` function of the `kohonen` package (Wehrens & Kruisselbrink, 2018). The module has three tabs: **1. Training**, **2. Results** and **3. Predict**.
 
+#### How the map learns {#som-how-it-learns .unnumbered}
+
+Training repeats four steps (Fig. S8.5.1.1):
+
+1.  An observation $x$ is presented (in the `online` mode, one at a time and in random order).
+2.  Its best-matching unit (BMU) $c$ is found: the neuron whose codebook vector is closest to $x$, by the chosen distance.
+3.  The BMU and its neighbours on the grid within the current **radius** are updated. With `neigh.fct` = `gaussian`, the influence $h_{ci}$ of the BMU on neuron $i$ decreases with their distance on the grid; with `bubble`, all neurons within the radius receive the same update.
+4.  Their codebook vectors move towards the observation: $m_i \leftarrow m_i + \alpha\, h_{ci}\,(x - m_i)$, where $\alpha$ is the learning rate.
+
+The whole data set is presented `rlen` times, while $\alpha$ and the radius decrease linearly. With a large radius, whole regions of the grid move together and the map gets ordered; as the radius shrinks, the updates become local, and below 1 only the BMU moves, which fine-tunes the codebook vectors. In the `batch` mode, each codebook vector is instead replaced, at each iteration, by the mean of the observations mapped to it and to its neighbours, weighted by the neighbourhood, without $\alpha$. At the end, neurons that are neighbours on the grid have similar codebook vectors, so the map keeps the topology of the data.
+
+::: {style="text-align: center"}
+<div class="frameplayer" id="fig_som_training" data-base="images/som-training/f" data-n="30" data-durations="2700,1800,1800,2700,2700,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,5400"><img src="images/som-training/f01.png" alt="Training of a SOM, frame by frame"></div>
+
+<p class="caption">Fig. S8.5.1.1 - Training of a 7 × 5 hexagonal SOM on two variables (online mode, rlen = 60, gaussian neighbourhood). Step through the frames with the arrows (or the arrow keys) or click <b>Play</b>. Frames 1 to 5 show one update of the starting codebook (movements enlarged); the next frames are the states of the training computed with <code>kohonen</code>.</p>
+:::
+
+The example has two variables, so the data space can be drawn directly. With more variables, **2.4. Network plot** shows the same view for a trained model, on the first two principal axes of the data ([Network plot](#som-network-plot)).
+
 #### Model Setup {#som-model-setup .unnumbered}
 
 | Control | Description |
@@ -2795,7 +2814,7 @@ With several layers, **Layer** selects the layer of the variables. When the rank
 
 ##### Network plot {#som-network-plot .unnumbered}
 
-The **2.4. Network plot** tab shows the map in the space of the data. In **Network in the data space**, the observations (grey) are placed by a PCA of the training data, and each neuron's codebook vector is projected onto the same axes and linked to its grid neighbours. Filled neurons have observations and open ones are empty; faint lines link each observation to its BMU. With several layers, each layer enters the PCA with the same total variance multiplied by its weight.
+The **2.4. Network plot** tab shows the map in the space of the data, as in Fig. S8.5.1.1. In **Network in the data space**, the observations (grey) are placed by a PCA of the training data, and each neuron's codebook vector is projected onto the same axes and linked to its grid neighbours. Filled neurons have observations and open ones are empty; faint lines link each observation to its BMU. With several layers, each layer enters the PCA with the same total variance multiplied by its weight.
 
 The **Training animation** box replays the actual training of the model:
 
@@ -2804,8 +2823,6 @@ The **Training animation** box replays the actual training of the model:
 3.  Move the **Frame:** slider or click **Play >>**. **interval** sets the time between frames (ms) and **Loop** repeats the animation.
 
 The axes are the same in all frames, so the unfolding of the network over the data can be followed. The title of each frame gives the iteration, and the subtitle gives alpha, radius and the mean distance to the BMU at that moment. **Plot options** shows or hides the neuron labels (**Show Neuron Labels**) and the observations (**Show Observations**). A model that does not store its starting codebook cannot be animated; train it again.
-
-<!-- FIGURE: SOM 2.4 Network plot, Network in the data space with the Frame slider -->
 
 #### 3. Predict {#som-predict .unnumbered}
 

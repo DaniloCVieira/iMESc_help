@@ -9759,6 +9759,59 @@ href="#density-based-clustering">Density-based clustering</a>.</p>
 <code>kohonen</code> package (Wehrens &amp; Kruisselbrink, 2018). The
 module has three tabs: <strong>1. Training</strong>, <strong>2.
 Results</strong> and <strong>3. Predict</strong>.</p>
+<div id="som-how-it-learns" class="section level4 unnumbered">
+<h4 class="unnumbered">How the map learns</h4>
+<p>Training repeats four steps (Fig. S8.5.1.1):</p>
+<ol style="list-style-type: decimal">
+<li>An observation <span class="math inline">\(x\)</span> is presented
+(in the <code>online</code> mode, one at a time and in random
+order).</li>
+<li>Its best-matching unit (BMU) <span class="math inline">\(c\)</span>
+is found: the neuron whose codebook vector is closest to <span
+class="math inline">\(x\)</span>, by the chosen distance.</li>
+<li>The BMU and its neighbours on the grid within the current
+<strong>radius</strong> are updated. With <code>neigh.fct</code> =
+<code>gaussian</code>, the influence <span
+class="math inline">\(h_{ci}\)</span> of the BMU on neuron <span
+class="math inline">\(i\)</span> decreases with their distance on the
+grid; with <code>bubble</code>, all neurons within the radius receive
+the same update.</li>
+<li>Their codebook vectors move towards the observation: <span
+class="math inline">\(m_i \leftarrow m_i + \alpha\, h_{ci}\,(x -
+m_i)\)</span>, where <span class="math inline">\(\alpha\)</span> is the
+learning rate.</li>
+</ol>
+<p>The whole data set is presented <code>rlen</code> times, while <span
+class="math inline">\(\alpha\)</span> and the radius decrease linearly.
+With a large radius, whole regions of the grid move together and the map
+gets ordered; as the radius shrinks, the updates become local, and below
+1 only the BMU moves, which fine-tunes the codebook vectors. In the
+<code>batch</code> mode, each codebook vector is instead replaced, at
+each iteration, by the mean of the observations mapped to it and to its
+neighbours, weighted by the neighbourhood, without <span
+class="math inline">\(\alpha\)</span>. At the end, neurons that are
+neighbours on the grid have similar codebook vectors, so the map keeps
+the topology of the data.</p>
+<div style="text-align: center">
+<div id="fig_som_training" class="frameplayer"
+data-base="images/som-training/f" data-n="30"
+data-durations="2700,1800,1800,2700,2700,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,500,5400">
+<img src="images/som-training/f01.png" alt="Training of a SOM, frame by frame">
+</div>
+<p class="caption">
+Fig. S8.5.1.1 - Training of a 7 × 5 hexagonal SOM on two variables
+(online mode, rlen = 60, gaussian neighbourhood). Step through the
+frames with the arrows (or the arrow keys) or click <b>Play</b>. Frames
+1 to 5 show one update of the starting codebook (movements enlarged);
+the next frames are the states of the training computed with
+<code>kohonen</code>.
+</p>
+</div>
+<p>The example has two variables, so the data space can be drawn
+directly. With more variables, <strong>2.4. Network plot</strong> shows
+the same view for a trained model, on the first two principal axes of
+the data (<a href="#som-network-plot">Network plot</a>).</p>
+</div>
 <div id="som-model-setup" class="section level4 unnumbered">
 <h4 class="unnumbered">Model Setup</h4>
 <table>
@@ -10183,13 +10236,13 @@ with the variables shown in the pies.</p>
 <div id="som-network-plot" class="section level5 unnumbered">
 <h5 class="unnumbered">Network plot</h5>
 <p>The <strong>2.4. Network plot</strong> tab shows the map in the space
-of the data. In <strong>Network in the data space</strong>, the
-observations (grey) are placed by a PCA of the training data, and each
-neuron’s codebook vector is projected onto the same axes and linked to
-its grid neighbours. Filled neurons have observations and open ones are
-empty; faint lines link each observation to its BMU. With several
-layers, each layer enters the PCA with the same total variance
-multiplied by its weight.</p>
+of the data, as in Fig. S8.5.1.1. In <strong>Network in the data
+space</strong>, the observations (grey) are placed by a PCA of the
+training data, and each neuron’s codebook vector is projected onto the
+same axes and linked to its grid neighbours. Filled neurons have
+observations and open ones are empty; faint lines link each observation
+to its BMU. With several layers, each layer enters the PCA with the same
+total variance multiplied by its weight.</p>
 <p>The <strong>Training animation</strong> box replays the actual
 training of the model:</p>
 <ol style="list-style-type: decimal">
@@ -10212,7 +10265,6 @@ the BMU at that moment. <strong>Plot options</strong> shows or hides the
 neuron labels (<strong>Show Neuron Labels</strong>) and the observations
 (<strong>Show Observations</strong>). A model that does not store its
 starting codebook cannot be animated; train it again.</p>
-<!-- FIGURE: SOM 2.4 Network plot, Network in the data space with the Frame slider -->
 </div>
 </div>
 <div id="som-predict" class="section level4 unnumbered">
@@ -15092,7 +15144,7 @@ class="uri">https://doi.org/10.1093/biomet/87.4.954</a></p>
 </div>
 
    
-      <!-- iMESc help extras (styles in styles.css): full-screen figures (#img-zoom), copy buttons on code blocks, toc highlight offset -->
+      <!-- iMESc help extras (styles in styles.css): full-screen figures (#img-zoom), copy buttons on code blocks, frame players, toc highlight offset -->
       <div id="img-zoom" role="dialog" aria-label="Figure"><img alt=""></div>
       <script>
       (function () {
@@ -15129,6 +15181,60 @@ class="uri">https://doi.org/10.1093/biomet/87.4.954</a></p>
           });
         });
         box.appendChild(b);
+      });
+      // frame players (e.g. the SOM training): <div class="frameplayer" data-base="images/x/f" data-n="30"
+      // data-durations="ms,ms,..."> holding the first frame as <img>. Starts paused: step with the buttons, the
+      // slider or the arrow keys, or Play (each frame shown for its duration; stops at the last frame).
+      document.querySelectorAll('#main .frameplayer').forEach(function (box) {
+        var img = box.querySelector('img');
+        var n = parseInt(box.dataset.n, 10);
+        var base = box.dataset.base, ext = box.dataset.ext || '.png';
+        var dur = (box.dataset.durations || '').split(',').map(Number);
+        var src = function (k) { return base + (k < 10 ? '0' : '') + k + ext; };
+        for (var k = 1; k <= n; k++) { (new Image()).src = src(k); }
+        var bar = document.createElement('div');
+        bar.className = 'fp-controls';
+        bar.innerHTML =
+          '<button type="button" class="fp-first" title="First frame"><span class="glyphicon glyphicon-step-backward"></span></button>' +
+          '<button type="button" class="fp-prev" title="Previous frame (left arrow)"><span class="glyphicon glyphicon-chevron-left"></span></button>' +
+          '<button type="button" class="fp-play" title="Play / pause"><span class="glyphicon glyphicon-play"></span> Play</button>' +
+          '<button type="button" class="fp-next" title="Next frame (right arrow)"><span class="glyphicon glyphicon-chevron-right"></span></button>' +
+          '<input type="range" class="fp-range" min="1" max="' + n + '" value="1" aria-label="Frame">' +
+          '<span class="fp-count"></span>';
+        box.appendChild(bar);
+        box.tabIndex = 0;
+        var range = bar.querySelector('.fp-range'), count = bar.querySelector('.fp-count'), play = bar.querySelector('.fp-play');
+        var cur = 1, timer = null;
+        function show(k) {
+          cur = Math.max(1, Math.min(n, k));
+          img.src = src(cur);
+          range.value = cur;
+          count.textContent = cur + ' / ' + n;
+        }
+        function stop() {
+          clearTimeout(timer); timer = null;
+          play.innerHTML = '<span class="glyphicon glyphicon-play"></span> Play';
+        }
+        function tick() {
+          if (cur >= n) { stop(); return; }
+          show(cur + 1);
+          timer = setTimeout(tick, dur[cur - 1] || 600);
+        }
+        play.addEventListener('click', function () {
+          if (timer) { stop(); return; }
+          if (cur >= n) show(1);
+          play.innerHTML = '<span class="glyphicon glyphicon-pause"></span> Pause';
+          timer = setTimeout(tick, dur[cur - 1] || 600);
+        });
+        bar.querySelector('.fp-first').addEventListener('click', function () { stop(); show(1); });
+        bar.querySelector('.fp-prev').addEventListener('click', function () { stop(); show(cur - 1); });
+        bar.querySelector('.fp-next').addEventListener('click', function () { stop(); show(cur + 1); });
+        range.addEventListener('input', function () { stop(); show(parseInt(range.value, 10)); });
+        box.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') { stop(); show(cur + 1); e.preventDefault(); }
+          if (e.key === 'ArrowLeft') { stop(); show(cur - 1); e.preventDefault(); }
+        });
+        show(1);
       });
       // the fixed top bar covers ~60px: make the toc highlight the section under it
       $(function () {

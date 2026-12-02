@@ -844,3 +844,15 @@ label.click-to-gif {
 #main table col {
   width: auto !important;
 }
+
+/* frame player (extras.html): animation that can be stepped or played */
+.frameplayer { max-width: 760px; margin: 0.5em auto 0; border: 1px solid #d5dde3; border-radius: 8px; padding: 8px 8px 6px; background: #fff; outline: none; }
+.frameplayer:focus-visible { box-shadow: 0 0 0 2px #05668D55; }
+.frameplayer > img { display: block; width: 100%; height: auto; }
+.fp-controls { display: flex; align-items: center; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.fp-controls button { border: 1px solid #05668D; background: #fff; color: #05668D; border-radius: 4px; padding: 3px 9px; font-size: 13px; line-height: 1.4; }
+.fp-controls button:hover { background: #e8f2f6; }
+.fp-controls .fp-play { background: #05668D; color: #fff; min-width: 84px; }
+.fp-controls .fp-play:hover { background: #04506f; }
+.fp-range { flex: 1 1 160px; min-width: 120px; accent-color: #05668D; margin: 0 4px; }
+.fp-count { font-size: 12.5px; color: #5f6b75; min-width: 52px; text-align: right; }

@@ -1,4 +1,4 @@
-<!-- iMESc help extras (styles in styles.css): full-screen figures (#img-zoom), copy buttons on code blocks, toc highlight offset -->
+<!-- iMESc help extras (styles in styles.css): full-screen figures (#img-zoom), copy buttons on code blocks, frame players, toc highlight offset -->
 <div id="img-zoom" role="dialog" aria-label="Figure"><img alt=""></div>
 <script>
 (function () {
@@ -35,6 +35,60 @@ document.querySelectorAll('#main div.sourceCode').forEach(function (box) {
     });
   });
   box.appendChild(b);
+});
+// frame players (e.g. the SOM training): <div class="frameplayer" data-base="images/x/f" data-n="30"
+// data-durations="ms,ms,..."> holding the first frame as <img>. Starts paused: step with the buttons, the
+// slider or the arrow keys, or Play (each frame shown for its duration; stops at the last frame).
+document.querySelectorAll('#main .frameplayer').forEach(function (box) {
+  var img = box.querySelector('img');
+  var n = parseInt(box.dataset.n, 10);
+  var base = box.dataset.base, ext = box.dataset.ext || '.png';
+  var dur = (box.dataset.durations || '').split(',').map(Number);
+  var src = function (k) { return base + (k < 10 ? '0' : '') + k + ext; };
+  for (var k = 1; k <= n; k++) { (new Image()).src = src(k); }
+  var bar = document.createElement('div');
+  bar.className = 'fp-controls';
+  bar.innerHTML =
+    '<button type="button" class="fp-first" title="First frame"><span class="glyphicon glyphicon-step-backward"></span></button>' +
+    '<button type="button" class="fp-prev" title="Previous frame (left arrow)"><span class="glyphicon glyphicon-chevron-left"></span></button>' +
+    '<button type="button" class="fp-play" title="Play / pause"><span class="glyphicon glyphicon-play"></span> Play</button>' +
+    '<button type="button" class="fp-next" title="Next frame (right arrow)"><span class="glyphicon glyphicon-chevron-right"></span></button>' +
+    '<input type="range" class="fp-range" min="1" max="' + n + '" value="1" aria-label="Frame">' +
+    '<span class="fp-count"></span>';
+  box.appendChild(bar);
+  box.tabIndex = 0;
+  var range = bar.querySelector('.fp-range'), count = bar.querySelector('.fp-count'), play = bar.querySelector('.fp-play');
+  var cur = 1, timer = null;
+  function show(k) {
+    cur = Math.max(1, Math.min(n, k));
+    img.src = src(cur);
+    range.value = cur;
+    count.textContent = cur + ' / ' + n;
+  }
+  function stop() {
+    clearTimeout(timer); timer = null;
+    play.innerHTML = '<span class="glyphicon glyphicon-play"></span> Play';
+  }
+  function tick() {
+    if (cur >= n) { stop(); return; }
+    show(cur + 1);
+    timer = setTimeout(tick, dur[cur - 1] || 600);
+  }
+  play.addEventListener('click', function () {
+    if (timer) { stop(); return; }
+    if (cur >= n) show(1);
+    play.innerHTML = '<span class="glyphicon glyphicon-pause"></span> Pause';
+    timer = setTimeout(tick, dur[cur - 1] || 600);
+  });
+  bar.querySelector('.fp-first').addEventListener('click', function () { stop(); show(1); });
+  bar.querySelector('.fp-prev').addEventListener('click', function () { stop(); show(cur - 1); });
+  bar.querySelector('.fp-next').addEventListener('click', function () { stop(); show(cur + 1); });
+  range.addEventListener('input', function () { stop(); show(parseInt(range.value, 10)); });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { stop(); show(cur + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { stop(); show(cur - 1); e.preventDefault(); }
+  });
+  show(1);
 });
 // the fixed top bar covers ~60px: make the toc highlight the section under it
 $(function () {

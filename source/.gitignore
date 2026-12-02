@@ -1,0 +1,10 @@
+.Rproj.user
+.Rhistory
+.RData
+_site/
+index.log
+index.tex
+index.docx
+*.knit.md
+index.html
+site_libs/

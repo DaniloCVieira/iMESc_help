@@ -534,7 +534,7 @@ Tables are downloaded as `.xlsx` or `.csv` (**Format:**). For `.csv` files, choo
 
 # Pre-processing Tools {#pre-processing-tools}
 
-![Video S7 - Pre-processing tools tutorial (recorded with an earlier version of the interface; some labels and options differ)](images/pre-processing.mp4){style="width: 600px;height: auto" width="400"}
+![Video S7 - Pre-processing tools tutorial](images/pre-processing.mp4){style="width: 600px;height: auto" width="400"}
 
 The Pre-processing Tools are the buttons of the toolbar at the top of the page. They create Datalists, edit them and prepare their data before the analyses:
 

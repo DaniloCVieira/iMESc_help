@@ -1052,110 +1052,185 @@ Datalist.</p>
 </div>
 <div id="widgets" class="section level1" number="3">
 <h1><span class="header-section-number">3</span> Widgets</h1>
-<p>The app is built using widgets: web elements that users interact
-with. The standard <span
-style="font-family: &#39;Alata&#39;, sans-serif;">iMESc</span> widgets
-are:</p>
-<table style="width:99%;">
-<caption>Table S3.1 - iMESc widgets</caption>
+<p>Users interact with <span
+style="font-family: &#39;Alata&#39;, sans-serif;">iMESc</span> through
+widgets: the web elements in Table S3.1. Table S3.2 shows how the pages
+are organised.</p>
+<table>
+<caption>Table S3.1 - Widgets used to enter values and choose
+options</caption>
 <colgroup>
-<col width="10%" />
-<col width="55%" />
-<col width="24%" />
-<col width="8%" />
+<col width="15%" />
+<col width="36%" />
+<col width="47%" />
 </colgroup>
+<thead>
+<tr class="header">
+<th align="left">Widget</th>
+<th align="left">Task</th>
+<th align="center">Example</th>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
-<td rowspan="2"><h1 id="widgets-1">Widgets</h1>
-<p>Button</p></td>
-<td rowspan="2"><h1 id="task">Task</h1>
-<p>Performs an action when clicked</p></td>
-<td rowspan="2">========================================== <img
-src="gif/wid_button.gif" width="286" /></td>
-<td></td>
+<td align="left">Button</td>
+<td align="left">Performs an action when clicked,
+e.g. <strong>Detect</strong> or <strong>RUN</strong>; while it runs, the
+button stays pressed.</td>
+<td align="center"><img src="gif/wid_button.gif" /></td>
 </tr>
 <tr class="even">
-<td></td>
+<td align="left">Link</td>
+<td align="left">Text that performs an action. Links starting with
+<strong>+</strong> (e.g. <strong>+ Show Variogram tuning</strong>,
+<strong>+ select columns</strong>) show extra options that are hidden by
+default.</td>
+<td align="center"><img src="gif/wid_link.gif" /></td>
 </tr>
 <tr class="odd">
-<td>Picker/Dropdown</td>
-<td colspan="3">Opens a list of options; some pickers accept one option,
-others several (with a count of the selected ones) | <img
-src="gif/wid_picker.gif" width="67" /></td>
+<td align="left">Picker</td>
+<td align="left">Opens a list and keeps one option.</td>
+<td align="center"><img src="gif/wid_picker.gif" /></td>
 </tr>
 <tr class="even">
-<td>Checkbox</td>
-<td>Interactive box that can be toggled by the user to indicate an
-affirmative or negative choice</td>
-<td><img src="gif/wid_check.gif" width="49" /></td>
-<td></td>
+<td align="left">Multiple picker</td>
+<td align="left">Opens a list in which several options can be selected.
+The search field filters the list, <strong>Select All</strong> /
+<strong>Deselect All</strong> act on the options shown, and the closed
+picker shows how many are selected.</td>
+<td align="center"><img src="gif/wid_picker_multi.gif" /></td>
 </tr>
 <tr class="odd">
-<td>Checkbox group</td>
-<td>A group of check boxes</td>
-<td><img src="gif/wid_checkgroup.gif" width="115" /></td>
-<td></td>
+<td align="left">Checkbox</td>
+<td align="left">Turns an option on or off.</td>
+<td align="center"><img src="gif/wid_check.gif" /></td>
 </tr>
 <tr class="even">
-<td>Radiobuttons</td>
-<td>Allows the user to choose only one of a predefined set of mutually
-exclusive options</td>
-<td><img src="gif/wid_radio.gif" width="366" /></td>
-<td></td>
+<td align="left">Checkbox group</td>
+<td align="left">A list of options; each one is checked
+independently.</td>
+<td align="center"><img src="gif/wid_checkgroup.gif" /></td>
 </tr>
 <tr class="odd">
-<td>File</td>
-<td>A file upload control wizard</td>
-<td><img src="gif/wid_file.gif" width="328" /></td>
-<td></td>
+<td align="left">Radio buttons</td>
+<td align="left">A set of mutually exclusive options: selecting one
+deselects the others.</td>
+<td align="center"><img src="gif/wid_radio.gif" /></td>
 </tr>
 <tr class="even">
-<td>Numeric</td>
-<td>A field to enter numbers</td>
-<td><img src="gif/wid_num.gif" width="90" /></td>
-<td></td>
+<td align="left">Button group</td>
+<td align="left">A row of joined buttons that works like radio buttons:
+the highlighted button is the selected option.</td>
+<td align="center"><img src="gif/wid_buttongroup.gif" /></td>
 </tr>
 <tr class="odd">
-<td>Text</td>
-<td>A field to enter text</td>
-<td><img src="gif/wid_text.gif" width="110" /></td>
-<td></td>
+<td align="left">Switch</td>
+<td align="left">An on/off toggle, equivalent to a checkbox.</td>
+<td align="center"><img src="gif/wid_switch.gif" /></td>
+</tr>
+<tr class="even">
+<td align="left">Numeric</td>
+<td align="left">A field for a number: type it or use the arrows, which
+step by a fixed amount.</td>
+<td align="center"><img src="gif/wid_num.gif" /></td>
+</tr>
+<tr class="odd">
+<td align="left">Text</td>
+<td align="left">A field for text, e.g. a name or a prefix.</td>
+<td align="center"><img src="gif/wid_text.gif" /></td>
+</tr>
+<tr class="even">
+<td align="left">Slider</td>
+<td align="left">Drag the handle to set a number within a range.</td>
+<td align="center"><img src="gif/wid_slider.gif" /></td>
+</tr>
+<tr class="odd">
+<td align="left">Colour</td>
+<td align="left">Click to open a colour picker, or type the colour code.
+Palettes are chosen from a list of gradients; new ones are made with <a
+href="#create-palette">Create Palette</a>.</td>
+<td align="center"><img src="gif/wid_colour.gif" /></td>
+</tr>
+<tr class="even">
+<td align="left">Drag-and-drop list</td>
+<td align="left">Blocks dragged to set an order, e.g. the levels of a
+new factor in <a href="#exchange-attributes">Exchange Attributes</a> or
+the order of the operations in <a
+href="#transformations">Transformations</a>.</td>
+<td align="center"><img src="gif/wid_dragdrop.gif" /></td>
+</tr>
+<tr class="odd">
+<td align="left">Date range</td>
+<td align="left">First and last dates of a period; click a date to open
+a calendar.</td>
+<td align="center"><img src="gif/wid_daterange.gif" /></td>
+</tr>
+<tr class="even">
+<td align="left">File</td>
+<td align="left">Click <strong>Browse…</strong> to choose a file on the
+computer; its name then appears in the field.</td>
+<td align="center"><img src="gif/wid_file.gif" /></td>
 </tr>
 </tbody>
 </table>
-<p>Other controls that appear often:</p>
+<table>
+<caption>Table S3.2 - Page elements</caption>
+<colgroup>
+<col width="15%" />
+<col width="36%" />
+<col width="47%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Widget</th>
+<th align="left">Task</th>
+<th align="center">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Tabs</td>
+<td align="left">Switch between the parts of a page. Numbered tabs (1,
+1.1, 1.2…) follow the order of the analysis.</td>
+<td align="center"><img src="gif/wid_tabs.gif" /></td>
+</tr>
+<tr class="even">
+<td align="left">Box</td>
+<td align="left">Controls and results are grouped in titled boxes. The
+<strong>-</strong> button at the left of the title collapses a box and
+<strong>+</strong> expands it again.</td>
+<td align="center"><img src="gif/wid_box.gif" /></td>
+</tr>
+<tr class="odd">
+<td align="left">Help icon</td>
+<td align="left">Hovering the question mark shows a short explanation of
+the control. Some icons, when clicked, open a window with details,
+formulas and references.</td>
+<td align="center"><img src="gif/wid_help.gif" /></td>
+</tr>
+</tbody>
+</table>
+<p>Other controls use the same principles:</p>
 <ul>
-<li><strong>Button groups</strong>: a row of joined buttons
-(e.g. <strong>Copy</strong> | <strong>Move</strong>, or
-<strong>Classification</strong> | <strong>Regression</strong>). They
-work like radio buttons: the highlighted button is the selected
-option.</li>
-<li><strong>Switches</strong>: on/off toggles, equivalent to a
-checkbox.</li>
-<li><strong>Drag-and-drop lists</strong>: blocks that are dragged to set
-an order, e.g. the levels of a new factor in <a
-href="#exchange-attributes">Exchange Attributes</a> or the order of the
-operations in <a href="#transformations">Transformations</a>.</li>
-<li><strong>Colour fields</strong> and palette pickers: click to choose
-a colour or a palette; new palettes are made with <a
-href="#create-palette">Create Palette</a>.</li>
-<li><strong>Sliders</strong>: drag to set a number within a range.</li>
+<li><strong>Searchable lists</strong>: some long lists (e.g. columns in
+Exchange Attributes) have a search field at the top and scroll inside
+the list.</li>
+<li><strong>Data tables</strong>: <strong>Show entries</strong> sets the
+number of rows per page, <strong>Search</strong> filters the rows and a
+click on a column name sorts the table.</li>
+<li><strong>Text areas</strong>: multi-line fields, e.g. the comments of
+a Datalist or the code of <a href="#run-script">Run Script</a>.</li>
+<li><strong>Windows (dialogs)</strong>: settings such as saving a result
+or creating a validation scheme open in a window over the page; they are
+closed with their buttons (e.g. <strong>Confirm</strong>,
+<strong>Cancel</strong>, <strong>Close</strong>).</li>
 </ul>
-<p>The interface follows a few conventions:</p>
+<p>The interface also follows a few conventions:</p>
 <ul>
-<li><strong>Boxes</strong>: the controls and results are grouped in
-titled boxes. The <strong>-</strong> button at the left of a box title
-collapses the box and <strong>+</strong> expands it again.</li>
-<li><strong>Help icons</strong> (question mark): hovering shows a short
-explanation of the control; some icons, when clicked, open a window with
-details, formulas and references.</li>
 <li><strong>RUN</strong> buttons: analyses that take time are computed
 only when <strong>RUN</strong> (or <strong>RUN &gt;&gt;</strong>) is
 clicked. After a setting changes, click it again to update the
 result.</li>
-<li><strong>Links starting with +</strong> (e.g. <strong>+ select
-columns</strong>, <strong>+ Train multiple models</strong>, <strong>+
-Palette</strong>) show extra options that are hidden by default.</li>
 <li><strong>Save</strong> (floppy disk) and <strong>delete</strong>
 (trash) buttons next to a result store it in the Datalist or remove it;
 saving opens a dialog to name it (<a
@@ -3070,7 +3145,17 @@ Datalist.</p>
 <div id="temporal-features" class="section level3" number="7.2.10">
 <h3><span class="header-section-number">7.2.10</span> Temporal
 Features</h3>
-<!-- FIGURE: Temporal Features, page with the Setup, Feature steps and Output boxes and a recipe of three steps -->
+<div style="text-align: center">
+<div class="float">
+<img src="images/temporal-features.png"
+alt="Fig. S7.2.2 - Temporal Features applied to drivers_fza (so, analysed_sst, PAR_mean; temporal column Date, grouped by coordinates, past values only), with a three-step recipe (Memory, LED, Seasonality) in the Output box and the preview of the appended columns." />
+<div class="figcaption">Fig. S7.2.2 - Temporal Features applied to
+drivers_fza (so, analysed_sst, PAR_mean; temporal column Date, grouped
+by coordinates, past values only), with a three-step recipe (Memory,
+LED, Seasonality) in the Output box and the preview of the appended
+columns.</div>
+</div>
+</div>
 <p>Creates predictors from the history of each Numeric-Attribute
 variable: past values (lags), smoothed memory, rolling summaries,
 changes, anomalies, cumulative values and calendar cycles. Environmental
@@ -3092,7 +3177,7 @@ feature summarises other observations of the same series: earlier ones
 (<span class="math inline">\(t-1\)</span>, <span
 class="math inline">\(t-2\)</span>, …), the observation itself (<span
 class="math inline">\(t\)</span>) or later ones (<span
-class="math inline">\(t+1\)</span>, …). Fig. S7.2.2 shows which
+class="math inline">\(t+1\)</span>, …). Fig. S7.2.3 shows which
 observations each step uses. This choice is what matters most: a feature
 built from the response that uses its value at <span
 class="math inline">\(t\)</span>, or later values, gives the model the
@@ -3101,8 +3186,8 @@ href="#temporal-features-leakage">leakage</a>).</p>
 <div style="text-align: center">
 <div class="float" id="fig_temporal_windows">
 <img src="images/temporal-features-windows.png"
-alt="Fig. S7.2.2 - Observations used by each feature step to compute its value at observation t. With Past values only, Trend, Change, Anomaly and Cumulative move one step back, as shown for Trend. Lagged Exponential Decay and Cumulative reach back to the first observation of the series." />
-<div class="figcaption">Fig. S7.2.2 - Observations used by each feature
+alt="Fig. S7.2.3 - Observations used by each feature step to compute its value at observation t. With Past values only, Trend, Change, Anomaly and Cumulative move one step back, as shown for Trend. Lagged Exponential Decay and Cumulative reach back to the first observation of the series." />
+<div class="figcaption">Fig. S7.2.3 - Observations used by each feature
 step to compute its value at observation <span
 class="math inline">\(t\)</span>. With <strong>Past values
 only</strong>, Trend, Change, Anomaly and Cumulative move one step back,
@@ -3576,7 +3661,7 @@ better than the real performance. This is common with temporal features
 built from the response itself (e.g. a rolling mean of chlorophyll used
 to predict chlorophyll; see the <a
 href="#temporal-features-example">example</a>). The table summarises
-Fig. S7.2.2.</p>
+Fig. S7.2.3.</p>
 <table>
 <colgroup>
 <col width="33%" />
@@ -3693,7 +3778,15 @@ Datalist, for the rows it contains.</p>
 number="7.2.11">
 <h3><span class="header-section-number">7.2.11</span> Spatio-temporal
 Features</h3>
-<!-- FIGURE: Spatio-temporal Features, Feature steps box with the Space-time lag step and its leakage message -->
+<div style="text-align: center">
+<div class="float">
+<img src="images/spatiotemporal-features-stlag.png" width="553"
+alt="Fig. S7.2.4 - Feature steps box of Spatio-temporal Features with the Space-time lag step (temporal lag 1, k = 5 nearest neighbours, Mean) and its prediction-safety message." />
+<div class="figcaption">Fig. S7.2.4 - Feature steps box of
+Spatio-temporal Features with the Space-time lag step (temporal lag 1, k
+= 5 nearest neighbours, Mean) and its prediction-safety message.</div>
+</div>
+</div>
 <p>Creates predictors that describe the spatial context of each
 observation: the value at the nearest neighbour, summaries of the
 neighbourhood, the deviation from the neighbourhood, the values of the
@@ -3703,8 +3796,8 @@ or the chlorophyll of the area in the previous month).</p>
 <div style="text-align: center">
 <div class="float" id="fig_spatiotemporal">
 <img src="images/spatiotemporal-neighbours.png" width="820"
-alt="Fig. S7.2.3 - Neighbours chosen by Spatio-temporal Features (k = 4) for one observation, computed with the tool’s neighbour search on synthetic sites sampled at two dates. (a) Without Same time, the neighbours can come from any date, past or future. (b) With Same time, only from the same date. (c) The Space-time lag uses the previous time level, including the site’s own earlier record." />
-<div class="figcaption">Fig. S7.2.3 - Neighbours chosen by
+alt="Fig. S7.2.5 - Neighbours chosen by Spatio-temporal Features (k = 4) for one observation, computed with the tool’s neighbour search on synthetic sites sampled at two dates. (a) Without Same time, the neighbours can come from any date, past or future. (b) With Same time, only from the same date. (c) The Space-time lag uses the previous time level, including the site’s own earlier record." />
+<div class="figcaption">Fig. S7.2.5 - Neighbours chosen by
 Spatio-temporal Features (k = 4) for one observation, computed with the
 tool’s neighbour search on synthetic sites sampled at two dates. (a)
 Without <strong>Same time</strong>, the neighbours can come from any
@@ -3893,7 +3986,16 @@ href="#saving-pre-processing-results">Save Changes</a> dialog) and the
 <div id="outlier-handling" class="section level3" number="7.2.12">
 <h3><span class="header-section-number">7.2.12</span> Outlier
 Handling</h3>
-<!-- FIGURE: Outlier Handling, Plots tab with boxplot and flags -->
+<div style="text-align: center">
+<div class="float">
+<img src="images/outlier-handling-plots.png" width="722"
+alt="Fig. S7.2.6 - Plots tab of Outlier Handling with boxplots of Chl, TOC, FS, MUD and CS (envi_araca, IQR rule); flagged values in red, fences as dashed lines, 41 values flagged in 40 of the 141 observations." />
+<div class="figcaption">Fig. S7.2.6 - Plots tab of Outlier Handling with
+boxplots of Chl, TOC, FS, MUD and CS (envi_araca, IQR rule); flagged
+values in red, fences as dashed lines, 41 values flagged in 40 of the
+141 observations.</div>
+</div>
+</div>
 <p>Detects extreme values in Numeric-Attribute variables, shows them in
 tables and plots, and treats the ones you choose in a new Datalist.
 Field and sensor data often contain errors (transcription mistakes,
@@ -4074,8 +4176,8 @@ only</strong>. The default k changes with the method.</p>
 <div style="text-align: center">
 <div class="float" id="fig_outliers">
 <img src="images/outlier-concepts.png" width="820"
-alt="Fig. S7.2.4 - Outlier detection and treatment with the default settings, computed with the app’s functions on synthetic data. (a) Univariate limits on the same 40 values: a gross error inflates the SD, so the Z-score (k = 3) misses two moderate outliers (masking), while the IQR (k = 1.5) and the Robust z (k = 3.5) flag them. (b) Hampel filter (k = 3, Half window = 5): the rolling median ± k·MAD follows the seasonal cycle and flags a value that is ordinary for the whole series but not for its period. (c) Mahalanobis distance (Alpha = 0.025): an observation whose values are each ordinary but whose combination breaks the correlation. (d) The same flags under each Action; only Remove the observations deletes the valid values of the flagged rows." />
-<div class="figcaption">Fig. S7.2.4 - Outlier detection and treatment
+alt="Fig. S7.2.7 - Outlier detection and treatment with the default settings, computed with the app’s functions on synthetic data. (a) Univariate limits on the same 40 values: a gross error inflates the SD, so the Z-score (k = 3) misses two moderate outliers (masking), while the IQR (k = 1.5) and the Robust z (k = 3.5) flag them. (b) Hampel filter (k = 3, Half window = 5): the rolling median ± k·MAD follows the seasonal cycle and flags a value that is ordinary for the whole series but not for its period. (c) Mahalanobis distance (Alpha = 0.025): an observation whose values are each ordinary but whose combination breaks the correlation. (d) The same flags under each Action; only Remove the observations deletes the valid values of the flagged rows." />
+<div class="figcaption">Fig. S7.2.7 - Outlier detection and treatment
 with the default settings, computed with the app’s functions on
 synthetic data. (a) Univariate limits on the same 40 values: a gross
 error inflates the SD, so the Z-score (k = 3) misses two moderate
@@ -4120,7 +4222,7 @@ save the current view.</p>
 </div>
 <div id="treatment" class="section level4" number="7.2.12.4">
 <h4><span class="header-section-number">7.2.12.4</span> Treatment</h4>
-<p>The actions are compared in Fig. S7.2.4d. <strong>Flags to
+<p>The actions are compared in Fig. S7.2.7d. <strong>Flags to
 treat</strong> lists the flagged values grouped by variable, all
 selected: deselect those that are valid observations. Then choose the
 <strong>Action</strong>:</p>
@@ -4171,7 +4273,15 @@ proposed name (<code>&lt;Datalist&gt;_outliers_NA</code>,
 </div>
 <div id="smote" class="section level3" number="7.2.13">
 <h3><span class="header-section-number">7.2.13</span> SMOTE</h3>
-<!-- FIGURE: SMOTE, Setup and SMOTE settings boxes with the Preview output table (Before/After/Added) -->
+<div style="text-align: center">
+<div class="float">
+<img src="images/smote-preview.png"
+alt="Fig. S7.2.8 - SMOTE Setup and settings with the Preview output table: each depth class is brought to 67 observations (deep +42, medium +46, shallow +39), adding 127 synthetic rows." />
+<div class="figcaption">Fig. S7.2.8 - SMOTE Setup and settings with the
+Preview output table: each depth class is brought to 67 observations
+(deep +42, medium +46, shallow +39), adding 127 synthetic rows.</div>
+</div>
+</div>
 <p>Creates synthetic observations of rare cases. When a class (e.g. a
 rare habitat, presence of a species) or a range of a response (e.g. very
 high chlorophyll) is under-represented, a model learns mostly from the
@@ -4265,8 +4375,8 @@ u\,(\mathbf{x}_{nn}-\mathbf{x}_i), \qquad u \sim U(0,1)\]</span></p>
 <div style="text-align: center">
 <div class="float" id="fig_smote">
 <img src="images/smote-concept.png" width="820"
-alt="Fig. S7.2.5 - SMOTE with the default settings (Classic SMOTE, k = 5, Balance to largest group), on synthetic data. (a) Imbalanced training data. (b) A synthetic row is placed at a random fraction u of the segment between an observation of class B and one of its k nearest neighbours of the same class. (c) Class B grows to the size of class A; class A is not reduced. (d) Synthetic rows are created from the training observations only; the test observations keep the original class proportions." />
-<div class="figcaption">Fig. S7.2.5 - SMOTE with the default settings
+alt="Fig. S7.2.9 - SMOTE with the default settings (Classic SMOTE, k = 5, Balance to largest group), on synthetic data. (a) Imbalanced training data. (b) A synthetic row is placed at a random fraction u of the segment between an observation of class B and one of its k nearest neighbours of the same class. (c) Class B grows to the size of class A; class A is not reduced. (d) Synthetic rows are created from the training observations only; the test observations keep the original class proportions." />
+<div class="figcaption">Fig. S7.2.9 - SMOTE with the default settings
 (Classic SMOTE, k = 5, Balance to largest group), on synthetic data. (a)
 Imbalanced training data. (b) A synthetic row is placed at a random
 fraction <span class="math inline">\(u\)</span> of the segment between
@@ -5074,7 +5184,17 @@ create the partition first and impute by group, preferably with
 <strong>Learn from one level, apply to all</strong> and the training
 level as reference.</p>
 </div>
-<!-- FIGURE: Data imputation with Impute by group checked (Factor from, Group by, Learn from) and the imputed-values table -->
+<div style="text-align: center">
+<div class="float">
+<img src="images/imputation-by-group.png" width="551"
+alt="Fig. S7.6.1 - Data imputation (knn) with Impute by group checked: the imputation is learned from the training level of the Partition_season factor of envi_araca and applied to all observations. Show imputed values highlights the 8 imputed values." />
+<div class="figcaption">Fig. S7.6.1 - Data imputation (knn) with Impute
+by group checked: the imputation is learned from the training level of
+the Partition_season factor of envi_araca and applied to all
+observations. <strong>Show imputed values</strong> highlights the 8
+imputed values.</div>
+</div>
+</div>
 </div>
 </div>
 <div id="data-partition" class="section level2" number="7.7">
@@ -6233,7 +6353,16 @@ the Datalist already has a comment, it is shown for editing.</li>
 <li>The <strong>Download</strong> link saves the comment as a
 <code>.txt</code> file.</li>
 </ul>
-<!-- FIGURE: Data Bank, Numeric-Attribute view with the Datalist picker, the attribute buttons (including Temporal-Attribute) and the rows/columns/NAs summary -->
+<div style="text-align: center">
+<div class="float">
+<img src="images/databank-temporal.png"
+alt="Fig. S8.1.1 - Data Bank with drivers_fza selected: attribute buttons (Numeric, Factor, Coords, Temporal, Base-shape/Layer-shape, Extra-shape) and the Numeric-Attribute table with 2400 rows, 16 columns and 0 NAs." />
+<div class="figcaption">Fig. S8.1.1 - Data Bank with drivers_fza
+selected: attribute buttons (Numeric, Factor, Coords, Temporal,
+Base-shape/Layer-shape, Extra-shape) and the Numeric-Attribute table
+with 2400 rows, 16 columns and 0 NAs.</div>
+</div>
+</div>
 </div>
 </div>
 <div id="descriptive-tools" class="section level2" number="8.2">
@@ -9088,7 +9217,16 @@ value and the final values chosen.</li>
 </ul>
 <p>If the interpolation fails (e.g. an unsuitable variogram model), an
 error message is shown above the map.</p>
-<!-- FIGURE: Interpolation tab, Kriging selected, Model Results tab with the variogram plot and the cross-validation table -->
+<div style="text-align: center">
+<div class="float">
+<img src="images/interpolation-kriging-model-results.png"
+alt="Fig. S8.4.2 - Kriging of MUD (envi_araca), Model Results tab: fitted exponential variogram and cross-validation statistics (ME −0.45, MSE 89.32, MSNE 0.42, COP 0.90, CPR 0.21, R² 0.81)." />
+<div class="figcaption">Fig. S8.4.2 - Kriging of MUD (envi_araca), Model
+Results tab: fitted exponential variogram and cross-validation
+statistics (ME −0.45, MSE 89.32, MSNE 0.42, COP 0.90, CPR 0.21, R²
+0.81).</div>
+</div>
+</div>
 </div>
 </div>
 <div id="spatial-autocorrelation" class="section level3" number="8.4.5">
@@ -9199,8 +9337,8 @@ pattern.</p>
 <div style="text-align: center">
 <div class="float" id="fig_moran">
 <img src="images/moran-concepts.png" width="820"
-alt="Fig. S8.4.2 - Moran’s I, computed with the functions of the Autocorrelation tab. (a) The same 225 values in three arrangements: I is positive when similar values are close together, close to its expectation when they are arranged at random, and negative when neighbours differ. (b) The correlogram of the clustered map: I falls to about zero at the approximate size of the patches." />
-<div class="figcaption">Fig. S8.4.2 - Moran’s I, computed with the
+alt="Fig. S8.4.3 - Moran’s I, computed with the functions of the Autocorrelation tab. (a) The same 225 values in three arrangements: I is positive when similar values are close together, close to its expectation when they are arranged at random, and negative when neighbours differ. (b) The correlogram of the clustered map: I falls to about zero at the approximate size of the patches." />
+<div class="figcaption">Fig. S8.4.3 - Moran’s I, computed with the
 functions of the Autocorrelation tab. (a) The same 225 values in three
 arrangements: I is positive when similar values are close together,
 close to its expectation when they are arranged at random, and negative
@@ -9359,7 +9497,15 @@ box.</p>
 alone. Use an adjustment such as <strong>FDR
 (Benjamini-Hochberg)</strong> before interpreting isolated clusters.</p>
 </div>
-<!-- FIGURE: Autocorrelation tab, Local Moran (LISA) sub-tab with the cluster map and the Spatial weights box -->
+<div style="text-align: center">
+<div class="float">
+<img src="images/autocorrelation-lisa.png"
+alt="Fig. S8.4.4 - Local Moran (LISA) of MUD with k = 4 nearest-neighbour weights: cluster map (9 High-High, 1 Low-High, 27 not significant among 37 locations) and the Spatial weights box." />
+<div class="figcaption">Fig. S8.4.4 - Local Moran (LISA) of MUD with k =
+4 nearest-neighbour weights: cluster map (9 High-High, 1 Low-High, 27
+not significant among 37 locations) and the Spatial weights box.</div>
+</div>
+</div>
 </div>
 <div id="correlogram" class="section level4" number="8.4.5.4">
 <h4><span class="header-section-number">8.4.5.4</span> Correlogram</h4>
@@ -9930,7 +10076,15 @@ ones used by <strong>RUN &gt;&gt;</strong>.</p>
 compared: with separate breaks, the same colour means a different value
 in each panel.</p>
 </div>
-<!-- FIGURE: Grid Maps window with Panels by Time (Season), Subtitles list and Preview -->
+<div style="text-align: center">
+<div class="float">
+<img src="images/grid-maps-time-season.png" width="903"
+alt="Fig. S8.4.5 - Grid Maps window with panels by time (Season, any year) for analysed_sst of drivers_fza, the editable subtitles of the four panels, and the layout Preview." />
+<div class="figcaption">Fig. S8.4.5 - Grid Maps window with panels by
+time (Season, any year) for analysed_sst of drivers_fza, the editable
+subtitles of the four panels, and the layout Preview.</div>
+</div>
+</div>
 </div>
 </div>
 <div id="unsupervised-algorithms" class="section level2" number="8.5">
@@ -11342,6 +11496,14 @@ number="8.5.4">
 <h3><span class="header-section-number">8.5.4</span> <img
 src="images/side_dbscan.png" style="max-width: 54px; max-height: 30px"
 width="40" /> Density-based clustering (DBSCAN / HDBSCAN)</h3>
+<div class="float">
+<video src="images/module06b-density-based-clustering.mp4"
+style="width: 600px;height: auto" width="400" controls=""><a
+href="images/module06b-density-based-clustering.mp4">Video 10 -
+Density-based clustering tutorial</a></video>
+<div class="figcaption">Video 10 - Density-based clustering
+tutorial</div>
+</div>
 <p>Density-based methods find groups of observations separated by
 regions of low density. They do not need the number of clusters in
 advance, can find clusters of any shape, and leave isolated observations
@@ -11710,7 +11872,16 @@ and title. <strong>Mark GLOSH outliers</strong> (HDBSCAN on the
 Numeric-Attribute) circles the observations whose GLOSH score is above
 the <strong>GLOSH quantile:</strong> (default 0.9).
 <strong>Download</strong> saves the figure.</p>
-<!-- FIGURE: Density-based clustering, 2. Results with the Condensed tree view -->
+<div style="text-align: center">
+<div class="float">
+<img src="images/dbscan-condensed-tree.png"
+alt="Fig. S8.5.4.2 - HDBSCAN results (envi_araca with kNN imputation, 9 scaled variables, minPts = min cluster size = 14): 2 clusters, 31.2% noise, DBCV 0.378, and the condensed tree with the two selected clusters." />
+<div class="figcaption">Fig. S8.5.4.2 - HDBSCAN results (envi_araca with
+kNN imputation, 9 scaled variables, minPts = min cluster size = 14): 2
+clusters, 31.2% noise, DBCV 0.378, and the condensed tree with the two
+selected clusters.</div>
+</div>
+</div>
 <div id="dbscan-dbcv" class="section level5 unnumbered">
 <h5 class="unnumbered">DBCV</h5>
 <p>DBCV, Density-Based Clustering Validation (Moulavi et al., 2014),
@@ -11785,9 +11956,9 @@ width="40" /> Supervised Algorithms</h2>
 <div class="float">
 <video src="images/module08-supervised-algorithms.mp4"
 style="width: 600px;height: auto" width="400" controls=""><a
-href="images/module08-supervised-algorithms.mp4">Video 10 - Supervised
+href="images/module08-supervised-algorithms.mp4">Video 11 - Supervised
 Algorithms tutorial</a></video>
-<div class="figcaption">Video 10 - Supervised Algorithms tutorial</div>
+<div class="figcaption">Video 11 - Supervised Algorithms tutorial</div>
 </div>
 <p>The Supervised Algorithms module trains models that predict a
 response (Y) from a set of predictors (X). A model is a regression when
@@ -12220,6 +12391,15 @@ shows:</p>
 </div>
 <div id="validation" class="section level3" number="8.6.3">
 <h3><span class="header-section-number">8.6.3</span> Validation</h3>
+<div class="float">
+<video src="images/module08b-supervised-validation.mp4"
+style="width: 600px;height: auto" width="400" controls=""><a
+href="images/module08b-supervised-validation.mp4">Video 12 - Validation
+schemes tutorial: random, spatial, temporal and spatiotemporal
+cross-validation</a></video>
+<div class="figcaption">Video 12 - Validation schemes tutorial: random,
+spatial, temporal and spatiotemporal cross-validation</div>
+</div>
 <p>The <strong>Validation</strong> box sets how the performance of each
 tuning combination is estimated. Part of the training data is held out
 in turn, the model is fitted on the rest and evaluated on the held-out
@@ -13228,7 +13408,17 @@ pooled</strong> adds the metric computed with all predictions together.
 Horizons beyond the leakage-free horizon are drawn in red and marked in
 the table. Recursive models show the exact window by default.</li>
 </ul>
-<!-- FIGURE: Performance > By Horizon with the horizon curve and leaky horizons in red -->
+<div style="text-align: center">
+<div class="float">
+<img src="images/performance-by-horizon.png"
+alt="Fig. S8.6.7 - By Horizon of a random forest for CHL (chl_lags_noNA) with prequential temporal CV (10 blocks, initial 4, Horizon blocks = 1, 2, 3, 4 origins): cumulative RMSE ± SD by horizon, with t+2 and t+3 drawn in red because the 6- and 12-month CHL lags leak beyond t+1." />
+<div class="figcaption">Fig. S8.6.7 - By Horizon of a random forest for
+CHL (chl_lags_noNA) with prequential temporal CV (10 blocks, initial 4,
+Horizon blocks = 1, 2, 3, 4 origins): cumulative RMSE ± SD by horizon,
+with t+2 and t+3 drawn in red because the 6- and 12-month CHL lags leak
+beyond t+1.</div>
+</div>
+</div>
 </div>
 <div id="confusion-matrix" class="section level4 unnumbered">
 <h4 class="unnumbered">2.3. Confusion matrix</h4>
@@ -13590,7 +13780,16 @@ steps.</td>
 </tr>
 </tbody>
 </table>
-<!-- FIGURE: Predict > Temporal tab, Residuals (Hovmoller) sub-tab -->
+<div style="text-align: center">
+<div class="float">
+<img src="images/predict-temporal-hovmoller.png"
+alt="Fig. S8.6.8 - Residuals (Hovmöller) sub-tab of 3.3. Temporal: predicted − observed CHL for each location (ordered by y coordinate) against time, with the Options box (time column, ordering, fill and colours)." />
+<div class="figcaption">Fig. S8.6.8 - Residuals (Hovmöller) sub-tab of
+3.3. Temporal: predicted − observed CHL for each location (ordered by y
+coordinate) against time, with the Options box (time column, ordering,
+fill and colours).</div>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -13601,9 +13800,9 @@ width="40" /> Compare Models</h2>
 <div class="float">
 <video src="images/module09-compare-models.mp4"
 style="width: 600px;height: auto" width="400" controls=""><a
-href="images/module09-compare-models.mp4">Video 11 - Compare Models
+href="images/module09-compare-models.mp4">Video 13 - Compare Models
 tutorial</a></video>
-<div class="figcaption">Video 11 - Compare Models tutorial</div>
+<div class="figcaption">Video 13 - Compare Models tutorial</div>
 </div>
 <p>Compares the resampling performance of supervised models saved in the
 same Datalist, using <code>caret::resamples</code>. Models can only be

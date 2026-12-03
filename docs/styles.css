@@ -860,3 +860,9 @@ label.click-to-gif {
 /* collapsible formula blocks */
 details { margin: 6px 0 12px 0; }
 details > summary { cursor: pointer; color: #05668D; font-weight: 600; }
+
+/* Widgets chapter: the GIFs keep their 400 px width inside the table */
+#content td img[src^="gif/wid_"] {
+  width: 400px;
+  max-width: 40vw;
+}

@@ -201,44 +201,47 @@ Notes about a Datalist are written in the **Comments** of the [Data Bank](#data-
 
 # Widgets {#widgets}
 
-The app is built using widgets: web elements that users interact with. The standard [iMESc]{style="font-family: 'Alata', sans-serif;"} widgets are:
+Users interact with [iMESc]{style="font-family: 'Alata', sans-serif;"} through widgets: the web elements in Table S3.1. Table S3.2 shows how the pages are organised.
 
-+-----------------+-----------------------------------------------------------------------------------------------+------------------------------------------+
-| Widgets         | Task                                                                                          |                                          |
-+=================+===============================================================================================+==========================================+
-| Button          | Performs an action when clicked                                                               | ![](gif/wid_button.gif){width="286"}     |
-+-----------------+-----------------------------------------------------------------------------------------------+------------------------------------------+
-| Picker/Dropdown | Opens a list of options; some pickers accept one option, others several (with a count of the selected ones) | ![](gif/wid_picker.gif){width="67"}      |
-+-----------------+-----------------------------------------------------------------------------------------------+------------------------------------------+
-| Checkbox        | Interactive box that can be toggled by the user to indicate an affirmative or negative choice | ![](gif/wid_check.gif){width="49"}       |
-+-----------------+-----------------------------------------------------------------------------------------------+------------------------------------------+
-| Checkbox group  | A group of check boxes                                                                        | ![](gif/wid_checkgroup.gif){width="115"} |
-+-----------------+-----------------------------------------------------------------------------------------------+------------------------------------------+
-| Radiobuttons    | Allows the user to choose only one of a predefined set of mutually exclusive options          | ![](gif/wid_radio.gif){width="366"}      |
-+-----------------+-----------------------------------------------------------------------------------------------+------------------------------------------+
-| File            | A file upload control wizard                                                                  | ![](gif/wid_file.gif){width="328"}       |
-+-----------------+-----------------------------------------------------------------------------------------------+------------------------------------------+
-| Numeric         | A field to enter numbers                                                                      | ![](gif/wid_num.gif){width="90"}         |
-+-----------------+-----------------------------------------------------------------------------------------------+------------------------------------------+
-| Text            | A field to enter text                                                                         | ![](gif/wid_text.gif){width="110"}       |
-+-----------------+-----------------------------------------------------------------------------------------------+------------------------------------------+
+| Widget | Task | Example |
+|:--|:------|:-------:|
+| Button | Performs an action when clicked, e.g. **Detect** or **RUN**; while it runs, the button stays pressed. | ![](gif/wid_button.gif) |
+| Link | Text that performs an action. Links starting with **+** (e.g. **+ Show Variogram tuning**, **+ select columns**) show extra options that are hidden by default. | ![](gif/wid_link.gif) |
+| Picker | Opens a list and keeps one option. | ![](gif/wid_picker.gif) |
+| Multiple picker | Opens a list in which several options can be selected. The search field filters the list, **Select All** / **Deselect All** act on the options shown, and the closed picker shows how many are selected. | ![](gif/wid_picker_multi.gif) |
+| Checkbox | Turns an option on or off. | ![](gif/wid_check.gif) |
+| Checkbox group | A list of options; each one is checked independently. | ![](gif/wid_checkgroup.gif) |
+| Radio buttons | A set of mutually exclusive options: selecting one deselects the others. | ![](gif/wid_radio.gif) |
+| Button group | A row of joined buttons that works like radio buttons: the highlighted button is the selected option. | ![](gif/wid_buttongroup.gif) |
+| Switch | An on/off toggle, equivalent to a checkbox. | ![](gif/wid_switch.gif) |
+| Numeric | A field for a number: type it or use the arrows, which step by a fixed amount. | ![](gif/wid_num.gif) |
+| Text | A field for text, e.g. a name or a prefix. | ![](gif/wid_text.gif) |
+| Slider | Drag the handle to set a number within a range. | ![](gif/wid_slider.gif) |
+| Colour | Click to open a colour picker, or type the colour code. Palettes are chosen from a list of gradients; new ones are made with [Create Palette](#create-palette). | ![](gif/wid_colour.gif) |
+| Drag-and-drop list | Blocks dragged to set an order, e.g. the levels of a new factor in [Exchange Attributes](#exchange-attributes) or the order of the operations in [Transformations](#transformations). | ![](gif/wid_dragdrop.gif) |
+| Date range | First and last dates of a period; click a date to open a calendar. | ![](gif/wid_daterange.gif) |
+| File | Click **Browse...** to choose a file on the computer; its name then appears in the field. | ![](gif/wid_file.gif) |
 
-: Table S3.1 - iMESc widgets
+: Table S3.1 - Widgets used to enter values and choose options
 
-Other controls that appear often:
+| Widget | Task | Example |
+|:--|:------|:-------:|
+| Tabs | Switch between the parts of a page. Numbered tabs (1, 1.1, 1.2...) follow the order of the analysis. | ![](gif/wid_tabs.gif) |
+| Box | Controls and results are grouped in titled boxes. The **-** button at the left of the title collapses a box and **+** expands it again. | ![](gif/wid_box.gif) |
+| Help icon | Hovering the question mark shows a short explanation of the control. Some icons, when clicked, open a window with details, formulas and references. | ![](gif/wid_help.gif) |
 
--   **Button groups**: a row of joined buttons (e.g. **Copy** \| **Move**, or **Classification** \| **Regression**). They work like radio buttons: the highlighted button is the selected option.
--   **Switches**: on/off toggles, equivalent to a checkbox.
--   **Drag-and-drop lists**: blocks that are dragged to set an order, e.g. the levels of a new factor in [Exchange Attributes](#exchange-attributes) or the order of the operations in [Transformations](#transformations).
--   **Colour fields** and palette pickers: click to choose a colour or a palette; new palettes are made with [Create Palette](#create-palette).
--   **Sliders**: drag to set a number within a range.
+: Table S3.2 - Page elements
 
-The interface follows a few conventions:
+Other controls use the same principles:
 
--   **Boxes**: the controls and results are grouped in titled boxes. The **-** button at the left of a box title collapses the box and **+** expands it again.
--   **Help icons** (question mark): hovering shows a short explanation of the control; some icons, when clicked, open a window with details, formulas and references.
+-   **Searchable lists**: some long lists (e.g. columns in Exchange Attributes) have a search field at the top and scroll inside the list.
+-   **Data tables**: **Show entries** sets the number of rows per page, **Search** filters the rows and a click on a column name sorts the table.
+-   **Text areas**: multi-line fields, e.g. the comments of a Datalist or the code of [Run Script](#run-script).
+-   **Windows (dialogs)**: settings such as saving a result or creating a validation scheme open in a window over the page; they are closed with their buttons (e.g. **Confirm**, **Cancel**, **Close**).
+
+The interface also follows a few conventions:
+
 -   **RUN** buttons: analyses that take time are computed only when **RUN** (or **RUN >>**) is clicked. After a setting changes, click it again to update the result.
--   **Links starting with +** (e.g. **+ select columns**, **+ Train multiple models**, **+ Palette**) show extra options that are hidden by default.
 -   **Save** (floppy disk) and **delete** (trash) buttons next to a result store it in the Datalist or remove it; saving opens a dialog to name it ([Save changes and models](#save-changes-and-models)).
 -   **Download** buttons save figures and tables ([Downloading figures and tables](#downloading-figures-and-tables)).
 
@@ -832,16 +835,18 @@ For text dates, an ambiguous value such as 03/04/2021 is read as DD/MM/YYYY. For
 
 ### Temporal Features {#temporal-features}
 
-<!-- FIGURE: Temporal Features, page with the Setup, Feature steps and Output boxes and a recipe of three steps -->
+::: {style="text-align: center"}
+![Fig. S7.2.2 - Temporal Features applied to drivers_fza (so, analysed_sst, PAR_mean; temporal column Date, grouped by coordinates, past values only), with a three-step recipe (Memory, LED, Seasonality) in the Output box and the preview of the appended columns.](images/temporal-features.png)
+:::
 
 Creates predictors from the history of each Numeric-Attribute variable: past values (lags), smoothed memory, rolling summaries, changes, anomalies, cumulative values and calendar cycles. Environmental responses often depend on what happened before the sampling (e.g. chlorophyll responding to river discharge with a delay of weeks), and most machine learning models only see the values of the same row. These variables give the model that memory. The observations are ordered by a column of the Temporal-Attribute and, when the Datalist has a Coords-Attribute, each location can be treated as a separate series.
 
 #### How the features are built {#temporal-features-concepts}
 
-Each variable is treated as a **series**: its observations sorted by the **Temporal column**, with one series per location when **Group by coordinates** is checked. For each observation $t$, a feature summarises other observations of the same series: earlier ones ($t-1$, $t-2$, ...), the observation itself ($t$) or later ones ($t+1$, ...). Fig. S7.2.2 shows which observations each step uses. This choice is what matters most: a feature built from the response that uses its value at $t$, or later values, gives the model the answer it should predict ([leakage](#temporal-features-leakage)).
+Each variable is treated as a **series**: its observations sorted by the **Temporal column**, with one series per location when **Group by coordinates** is checked. For each observation $t$, a feature summarises other observations of the same series: earlier ones ($t-1$, $t-2$, ...), the observation itself ($t$) or later ones ($t+1$, ...). Fig. S7.2.3 shows which observations each step uses. This choice is what matters most: a feature built from the response that uses its value at $t$, or later values, gives the model the answer it should predict ([leakage](#temporal-features-leakage)).
 
 ::: {style="text-align: center"}
-![Fig. S7.2.2 - Observations used by each feature step to compute its value at observation $t$. With **Past values only**, Trend, Change, Anomaly and Cumulative move one step back, as shown for Trend. Lagged Exponential Decay and Cumulative reach back to the first observation of the series.](images/temporal-features-windows.png){#fig_temporal_windows}
+![Fig. S7.2.3 - Observations used by each feature step to compute its value at observation $t$. With **Past values only**, Trend, Change, Anomaly and Cumulative move one step back, as shown for Trend. Lagged Exponential Decay and Cumulative reach back to the first observation of the series.](images/temporal-features-windows.png){#fig_temporal_windows}
 :::
 
 ::: callout-tip
@@ -943,7 +948,7 @@ For a variable $x$ in a series ordered in time ($t$ = position of the observatio
 
 #### Leakage and the Past values only control {#temporal-features-leakage}
 
-A predictor **leaks** when it contains information that would not be available when the model is used, typically the value of the response at the time being predicted or later. Validation then looks better than the real performance. This is common with temporal features built from the response itself (e.g. a rolling mean of chlorophyll used to predict chlorophyll; see the [example](#temporal-features-example)). The table summarises Fig. S7.2.2.
+A predictor **leaks** when it contains information that would not be available when the model is used, typically the value of the response at the time being predicted or later. Validation then looks better than the real performance. This is common with temporal features built from the response itself (e.g. a rolling mean of chlorophyll used to predict chlorophyll; see the [example](#temporal-features-example)). The table summarises Fig. S7.2.3.
 
 | Step | Uses the value at $t$? | With **Past values only** |
 |----|----|----|
@@ -972,12 +977,14 @@ Every variable created by this tool is recorded in the Datalist attribute `tempo
 
 ### Spatio-temporal Features {#spatio-temporal-features}
 
-<!-- FIGURE: Spatio-temporal Features, Feature steps box with the Space-time lag step and its leakage message -->
+::: {style="text-align: center"}
+![Fig. S7.2.4 - Feature steps box of Spatio-temporal Features with the Space-time lag step (temporal lag 1, k = 5 nearest neighbours, Mean) and its prediction-safety message.](images/spatiotemporal-features-stlag.png){width="553"}
+:::
 
 Creates predictors that describe the spatial context of each observation: the value at the nearest neighbour, summaries of the neighbourhood, the deviation from the neighbourhood, the values of the neighbours at earlier times, and distances. They help when a response depends on its surroundings (e.g. the salinity of neighbouring stations, or the chlorophyll of the area in the previous month).
 
 ::: {style="text-align: center"}
-![Fig. S7.2.3 - Neighbours chosen by Spatio-temporal Features (k = 4) for one observation, computed with the tool's neighbour search on synthetic sites sampled at two dates. (a) Without **Same time**, the neighbours can come from any date, past or future. (b) With **Same time**, only from the same date. (c) The Space-time lag uses the previous time level, including the site's own earlier record.](images/spatiotemporal-neighbours.png){#fig_spatiotemporal width="820"}
+![Fig. S7.2.5 - Neighbours chosen by Spatio-temporal Features (k = 4) for one observation, computed with the tool's neighbour search on synthetic sites sampled at two dates. (a) Without **Same time**, the neighbours can come from any date, past or future. (b) With **Same time**, only from the same date. (c) The Space-time lag uses the previous time level, including the site's own earlier record.](images/spatiotemporal-neighbours.png){#fig_spatiotemporal width="820"}
 :::
 
 The tool requires a Coords-Attribute (a message in **Setup** says whether it was detected). The first two coordinate columns are used and distances are Euclidean, **in the units of the coordinates**. A Temporal-Attribute column is optional and needed only by **Same time** and **Space-time lag**.
@@ -1025,7 +1032,9 @@ The **Output** box works as in Temporal Features: **Mode** (**Append** or **New 
 
 ### Outlier Handling {#outlier-handling}
 
-<!-- FIGURE: Outlier Handling, Plots tab with boxplot and flags -->
+::: {style="text-align: center"}
+![Fig. S7.2.6 - Plots tab of Outlier Handling with boxplots of Chl, TOC, FS, MUD and CS (envi_araca, IQR rule); flagged values in red, fences as dashed lines, 41 values flagged in 40 of the 141 observations.](images/outlier-handling-plots.png){width="722"}
+:::
 
 Detects extreme values in Numeric-Attribute variables, shows them in tables and plots, and treats the ones you choose in a new Datalist. Field and sensor data often contain errors (transcription mistakes, sensor spikes, wrong units), but also real, rare events (a bloom, a flood, a storm). The tool helps to tell them apart: detection changes nothing, and only the values you select are treated.
 
@@ -1068,7 +1077,7 @@ Each method computes limits (or a distance) for every variable and, with **Group
 with $D_i^2=(\mathbf{x}_i-\boldsymbol{\mu})^{\top}\boldsymbol{\Sigma}^{-1}(\mathbf{x}_i-\boldsymbol{\mu})$. **Flag values** (univariate methods) restricts the flags to **Below and above the limits** (default), **Below the lower limit only** or **Above the upper limit only**. The default k changes with the method.
 
 ::: {style="text-align: center"}
-![Fig. S7.2.4 - Outlier detection and treatment with the default settings, computed with the app's functions on synthetic data. (a) Univariate limits on the same 40 values: a gross error inflates the SD, so the Z-score (k = 3) misses two moderate outliers (masking), while the IQR (k = 1.5) and the Robust z (k = 3.5) flag them. (b) Hampel filter (k = 3, Half window = 5): the rolling median ± k·MAD follows the seasonal cycle and flags a value that is ordinary for the whole series but not for its period. (c) Mahalanobis distance (Alpha = 0.025): an observation whose values are each ordinary but whose combination breaks the correlation. (d) The same flags under each Action; only Remove the observations deletes the valid values of the flagged rows.](images/outlier-concepts.png){#fig_outliers width="820"}
+![Fig. S7.2.7 - Outlier detection and treatment with the default settings, computed with the app's functions on synthetic data. (a) Univariate limits on the same 40 values: a gross error inflates the SD, so the Z-score (k = 3) misses two moderate outliers (masking), while the IQR (k = 1.5) and the Robust z (k = 3.5) flag them. (b) Hampel filter (k = 3, Half window = 5): the rolling median ± k·MAD follows the seasonal cycle and flags a value that is ordinary for the whole series but not for its period. (c) Mahalanobis distance (Alpha = 0.025): an observation whose values are each ordinary but whose combination breaks the correlation. (d) The same flags under each Action; only Remove the observations deletes the valid values of the flagged rows.](images/outlier-concepts.png){#fig_outliers width="820"}
 :::
 
 #### Results
@@ -1084,7 +1093,7 @@ The **Results** box shows the number of flagged values and observations, and fou
 
 #### Treatment
 
-The actions are compared in Fig. S7.2.4d. **Flags to treat** lists the flagged values grouped by variable, all selected: deselect those that are valid observations. Then choose the **Action**:
+The actions are compared in Fig. S7.2.7d. **Flags to treat** lists the flagged values grouped by variable, all selected: deselect those that are valid observations. Then choose the **Action**:
 
 | Action | Effect |
 |----|----|
@@ -1097,7 +1106,9 @@ For the multivariate methods the actions are **Replace the observation values by
 
 ### SMOTE {#smote}
 
-<!-- FIGURE: SMOTE, Setup and SMOTE settings boxes with the Preview output table (Before/After/Added) -->
+::: {style="text-align: center"}
+![Fig. S7.2.8 - SMOTE Setup and settings with the Preview output table: each depth class is brought to 67 observations (deep +42, medium +46, shallow +39), adding 127 synthetic rows.](images/smote-preview.png)
+:::
 
 Creates synthetic observations of rare cases. When a class (e.g. a rare habitat, presence of a species) or a range of a response (e.g. very high chlorophyll) is under-represented, a model learns mostly from the common cases and predicts the rare ones poorly. SMOTE adds new rows by interpolating between an observed row and one of its nearest neighbours of the same group; SMOTER does the same inside the rare low and/or high values of a numeric response. The help windows (**?**) next to the title and to several options explain each choice and give the references.
 
@@ -1124,7 +1135,7 @@ For a seed observation $\mathbf{x}_i$ and a neighbour $\mathbf{x}_{nn}$ chosen a
 $$\mathbf{x}_{new} = \mathbf{x}_i + u\,(\mathbf{x}_{nn}-\mathbf{x}_i), \qquad u \sim U(0,1)$$
 
 ::: {style="text-align: center"}
-![Fig. S7.2.5 - SMOTE with the default settings (Classic SMOTE, k = 5, Balance to largest group), on synthetic data. (a) Imbalanced training data. (b) A synthetic row is placed at a random fraction $u$ of the segment between an observation of class B and one of its k nearest neighbours of the same class. (c) Class B grows to the size of class A; class A is not reduced. (d) Synthetic rows are created from the training observations only; the test observations keep the original class proportions.](images/smote-concept.png){#fig_smote width="820"}
+![Fig. S7.2.9 - SMOTE with the default settings (Classic SMOTE, k = 5, Balance to largest group), on synthetic data. (a) Imbalanced training data. (b) A synthetic row is placed at a random fraction $u$ of the segment between an observation of class B and one of its k nearest neighbours of the same class. (c) Class B grows to the size of class A; class A is not reduced. (d) Synthetic rows are created from the training observations only; the test observations keep the original class proportions.](images/smote-concept.png){#fig_smote width="820"}
 :::
 
 | Mode / method | Seeds and neighbours |
@@ -1333,7 +1344,9 @@ The imputation stops with a message when a level has no observed value in a vari
 Imputing training and test observations together lets the test data inform the values filled in the training data (and vice versa), which makes model evaluation optimistic (data leakage). When the data will be used in [Supervised Algorithms](#supervised-algorithms), create the partition first and impute by group, preferably with **Learn from one level, apply to all** and the training level as reference.
 :::
 
-<!-- FIGURE: Data imputation with Impute by group checked (Factor from, Group by, Learn from) and the imputed-values table -->
+::: {style="text-align: center"}
+![Fig. S7.6.1 - Data imputation (knn) with Impute by group checked: the imputation is learned from the training level of the Partition_season factor of envi_araca and applied to all observations. **Show imputed values** highlights the 8 imputed values.](images/imputation-by-group.png){width="551"}
+:::
 
 ## ![](images/split.png){style="border: 1px solid #05668D;max-width: 44px; max-height: 31px" width="40"} Data partition
 
@@ -1719,7 +1732,9 @@ These buttons appear only when the Datalist has saved models of their type:
 -   The trash button deletes the comment, after confirmation.
 -   The **Download** link saves the comment as a `.txt` file.
 
-<!-- FIGURE: Data Bank, Numeric-Attribute view with the Datalist picker, the attribute buttons (including Temporal-Attribute) and the rows/columns/NAs summary -->
+::: {style="text-align: center"}
+![Fig. S8.1.1 - Data Bank with drivers_fza selected: attribute buttons (Numeric, Factor, Coords, Temporal, Base-shape/Layer-shape, Extra-shape) and the Numeric-Attribute table with 2400 rows, 16 columns and 0 NAs.](images/databank-temporal.png)
+:::
 
 ## ![](images/side2_desc.png){style="max-width: 54px; max-height: 30px" width="40"} Descriptive tools
 
@@ -2533,7 +2548,9 @@ For all methods except IDW, a **Model Results** tab is added to the **Plot Engin
 
 If the interpolation fails (e.g. an unsuitable variogram model), an error message is shown above the map.
 
-<!-- FIGURE: Interpolation tab, Kriging selected, Model Results tab with the variogram plot and the cross-validation table -->
+::: {style="text-align: center"}
+![Fig. S8.4.2 - Kriging of MUD (envi_araca), Model Results tab: fitted exponential variogram and cross-validation statistics (ME −0.45, MSE 89.32, MSNE 0.42, COP 0.90, CPR 0.21, R² 0.81).](images/interpolation-kriging-model-results.png)
+:::
 
 ### Autocorrelation {#spatial-autocorrelation}
 
@@ -2575,7 +2592,7 @@ Positive autocorrelation means that nearby observations have similar values, so 
 :::
 
 ::: {style="text-align: center"}
-![Fig. S8.4.2 - Moran's I, computed with the functions of the Autocorrelation tab. (a) The same 225 values in three arrangements: I is positive when similar values are close together, close to its expectation when they are arranged at random, and negative when neighbours differ. (b) The correlogram of the clustered map: I falls to about zero at the approximate size of the patches.](images/moran-concepts.png){#fig_moran width="820"}
+![Fig. S8.4.3 - Moran's I, computed with the functions of the Autocorrelation tab. (a) The same 225 values in three arrangements: I is positive when similar values are close together, close to its expectation when they are arranged at random, and negative when neighbours differ. (b) The correlogram of the clustered map: I falls to about zero at the approximate size of the patches.](images/moran-concepts.png){#fig_moran width="820"}
 :::
 
 | Option | Description |
@@ -2622,7 +2639,9 @@ The **LISA map** shows the clusters, with the number of observations per cluster
 With many observations, some local tests are significant by chance alone. Use an adjustment such as **FDR (Benjamini-Hochberg)** before interpreting isolated clusters.
 :::
 
-<!-- FIGURE: Autocorrelation tab, Local Moran (LISA) sub-tab with the cluster map and the Spatial weights box -->
+::: {style="text-align: center"}
+![Fig. S8.4.4 - Local Moran (LISA) of MUD with k = 4 nearest-neighbour weights: cluster map (9 High-High, 1 Low-High, 27 not significant among 37 locations) and the Spatial weights box.](images/autocorrelation-lisa.png)
+:::
 
 #### Correlogram
 
@@ -2803,7 +2822,9 @@ The **Preview** shows the layout, subtitles and breaks of each panel; the panels
 Keep **Unify breaks** on when the maps are to be compared: with separate breaks, the same colour means a different value in each panel.
 :::
 
-<!-- FIGURE: Grid Maps window with Panels by Time (Season), Subtitles list and Preview -->
+::: {style="text-align: center"}
+![Fig. S8.4.5 - Grid Maps window with panels by time (Season, any year) for analysed_sst of drivers_fza, the editable subtitles of the four panels, and the layout Preview.](images/grid-maps-time-season.png){width="903"}
+:::
 
 ## ![](images/side5_unsup.png){style="max-width: 54px; max-height: 30px" width="40"} Unsupervised Algorithms
 
@@ -3214,6 +3235,8 @@ See [Choosing the number of clusters](#choosing-number-of-clusters).
 
 ### ![](images/side_dbscan.png){style="max-width: 54px; max-height: 30px" width="40"} Density-based clustering (DBSCAN / HDBSCAN) {#density-based-clustering}
 
+![Video 10 - Density-based clustering tutorial](images/module06b-density-based-clustering.mp4){style="width: 600px;height: auto" width="400"}
+
 Density-based methods find groups of observations separated by regions of low density. They do not need the number of clusters in advance, can find clusters of any shape, and leave isolated observations as **noise** instead of forcing them into a cluster. The module (menu **Density-based (DBSCAN)**) offers two methods, implemented in iMESc:
 
 -   **DBSCAN** (Ester et al., 1996): an observation is a *core point* when at least **minPts** observations (itself included) lie within distance **eps**. Core points within eps of each other are joined into the same cluster; non-core points within eps of a core point are *border* points of its cluster; the remaining points are noise (Fig. S8.5.4.1a). One eps is used for the whole data set, so clusters of very different densities are hard to separate (Fig. S8.5.4.1c).
@@ -3297,7 +3320,9 @@ The plot has three views:
 
 **Plot options** set the palette, point size, base size and title. **Mark GLOSH outliers** (HDBSCAN on the Numeric-Attribute) circles the observations whose GLOSH score is above the **GLOSH quantile:** (default 0.9). **Download** saves the figure.
 
-<!-- FIGURE: Density-based clustering, 2. Results with the Condensed tree view -->
+::: {style="text-align: center"}
+![Fig. S8.5.4.2 - HDBSCAN results (envi_araca with kNN imputation, 9 scaled variables, minPts = min cluster size = 14): 2 clusters, 31.2% noise, DBCV 0.378, and the condensed tree with the two selected clusters.](images/dbscan-condensed-tree.png)
+:::
 
 ##### DBCV {#dbscan-dbcv .unnumbered}
 
@@ -3328,7 +3353,7 @@ The **Predictions** box shows the number and percentage of observations per clus
 
 ## ![](images/side9_sup.png){style="max-width: 54px; max-height: 30px" width="40"} Supervised Algorithms
 
-![Video 10 - Supervised Algorithms tutorial](images/module08-supervised-algorithms.mp4){style="width: 600px;height: auto" width="400"}
+![Video 11 - Supervised Algorithms tutorial](images/module08-supervised-algorithms.mp4){style="width: 600px;height: auto" width="400"}
 
 The Supervised Algorithms module trains models that predict a response (Y) from a set of predictors (X). A model is a regression when Y is a numeric variable of the Numeric-Attribute, and a classification when Y is a factor of the Factor-Attribute. Training, hyperparameter tuning and resampling are done with the `caret` package (Kuhn, 2008); details of each algorithm are in the caret documentation (<https://topepo.github.io/caret/>).
 
@@ -3457,6 +3482,8 @@ Use this box to check the current choice before training. It shows:
 -   the caret tags of the model.
 
 ### Validation {#validation}
+
+![Video 12 - Validation schemes tutorial: random, spatial, temporal and spatiotemporal cross-validation](images/module08b-supervised-validation.mp4){style="width: 600px;height: auto" width="400"}
 
 The **Validation** box sets how the performance of each tuning combination is estimated. Part of the training data is held out in turn, the model is fitted on the rest and evaluated on the held-out part, so the estimate reflects data not used to fit the model. **Method:** offers the methods below.
 
@@ -3744,7 +3771,9 @@ A side menu gives four views:
 -   **By Fold**: how the performance varies among validation folds, in the sub-tabs **2.2.1 Summary** (metrics per fold, e.g. RMSE, R², MAE, bias and the 90th percentile of the absolute error for regression; accuracy, kappa, error rate and balanced accuracy for classification), **2.2.2 Fold predictions**, **2.2.3 Performance**, **2.2.4 Prediction** (observed against predicted by fold), **2.2.5 Error** (absolute error and bias) or **2.2.5 Classes** (confusion matrix and class error by fold), **2.2.6 Response** (distribution of the observed response in each fold), **2.2.7 Stability** (metric by fold and repetition) and, when the Training Datalist has coordinates, **2.2.8 Spatial** (map of the errors, or of correct and incorrect predictions, by fold). Large differences between folds indicate that the performance depends on which part of the data is tested.
 -   [**By Horizon**]{#performance-by-horizon}: models trained with prequential temporal or spatiotemporal CV and **Horizon blocks** set. Plots a chosen **Metric:** against the forecast horizon. **Window:** **Exact (t+h)** uses only the test block $t+h$ (how the error grows with the horizon); **Cumulative (t+1...t+h)** uses all test blocks up to $t+h$. **Show +/- SD across folds** adds the variation among folds, and **Show pooled** adds the metric computed with all predictions together. Horizons beyond the leakage-free horizon are drawn in red and marked in the table. Recursive models show the exact window by default.
 
-<!-- FIGURE: Performance > By Horizon with the horizon curve and leaky horizons in red -->
+::: {style="text-align: center"}
+![Fig. S8.6.7 - By Horizon of a random forest for CHL (chl_lags_noNA) with prequential temporal CV (10 blocks, initial 4, Horizon blocks = 1, 2, 3, 4 origins): cumulative RMSE ± SD by horizon, with t+2 and t+3 drawn in red because the 6- and 12-month CHL lags leak beyond t+1.](images/performance-by-horizon.png)
+:::
 
 #### 2.3. Confusion matrix {.unnumbered}
 
@@ -3860,11 +3889,13 @@ Shows the predictions through time, using **Time column:** from the Temporal-Att
 
 : Temporal tab
 
-<!-- FIGURE: Predict > Temporal tab, Residuals (Hovmoller) sub-tab -->
+::: {style="text-align: center"}
+![Fig. S8.6.8 - Residuals (Hovmöller) sub-tab of 3.3. Temporal: predicted − observed CHL for each location (ordered by y coordinate) against time, with the Options box (time column, ordering, fill and colours).](images/predict-temporal-hovmoller.png)
+:::
 
 ## ![](images/side15_comp.png){style="max-width: 54px; max-height: 30px" width="40"} Compare Models
 
-![Video 11 - Compare Models tutorial](images/module09-compare-models.mp4){style="width: 600px;height: auto" width="400"}
+![Video 13 - Compare Models tutorial](images/module09-compare-models.mp4){style="width: 600px;height: auto" width="400"}
 
 Compares the resampling performance of supervised models saved in the same Datalist, using `caret::resamples`. Models can only be compared when they were validated in the same way. The folds are the same only when the models were trained with the same **Seed** or with the same fixed folds (see the tip below).
 

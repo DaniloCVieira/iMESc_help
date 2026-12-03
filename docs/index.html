@@ -240,8 +240,9 @@
       <li><a href="#datalist-models" id="toc-datalist-models"><span
       class="toc-section-number">4.3</span> Models and comments</a></li>
       </ul></li>
-      <li><a href="#main-analyses" id="toc-main-analyses"><span
-      class="toc-section-number">5</span> Main Analyses</a></li>
+      <li><a href="#what-can-i-do" id="toc-what-can-i-do"><span
+      class="toc-section-number">5</span> What can I do with
+      iMESc?</a></li>
       <li><a href="#essentials-of-building-a-workflow-in-imesc"
       id="toc-essentials-of-building-a-workflow-in-imesc"><span
       class="toc-section-number">6</span> Essentials of Building a
@@ -330,8 +331,8 @@
       class="toc-section-number">7.2.13</span> SMOTE</a></li>
       <li><a href="#run-script" id="toc-run-script"><span
       class="toc-section-number">7.2.14</span> Run Script</a></li>
-      <li><a href="#classic-statistics"
-      id="toc-classic-statistics"><span
+      <li><a href="#options-classic-statistics"
+      id="toc-options-classic-statistics"><span
       class="toc-section-number">7.2.15</span> Classic
       Statistics</a></li>
       <li><a href="#datalist-manager" id="toc-datalist-manager"><span
@@ -382,6 +383,59 @@
       id="toc-reading-a-savepoint-in-r"><span
       class="toc-section-number">7.10.1</span> Reading a savepoint in
       R</a></li>
+      </ul></li>
+      <li><a href="#classic-statistics"
+      id="toc-classic-statistics"><span
+      class="toc-section-number">7.11</span> Classic Statistics</a>
+      <ul>
+      <li><a href="#setup-and-results" id="toc-setup-and-results"><span
+      class="toc-section-number">7.11.1</span> Setup and
+      results</a></li>
+      <li><a href="#parametric-tests" id="toc-parametric-tests"><span
+      class="toc-section-number">7.11.2</span> Parametric tests</a></li>
+      <li><a href="#parametric-1.-assumptions"
+      id="toc-parametric-1.-assumptions"><span
+      class="toc-section-number">7.11.3</span> Parametric: 1.
+      Assumptions</a></li>
+      <li><a href="#parametric-2.-t-tests"
+      id="toc-parametric-2.-t-tests"><span
+      class="toc-section-number">7.11.4</span> Parametric: 2. t
+      tests</a></li>
+      <li><a href="#parametric-3.-anova"
+      id="toc-parametric-3.-anova"><span
+      class="toc-section-number">7.11.5</span> Parametric: 3.
+      ANOVA</a></li>
+      <li><a href="#parametric-4.-correlation"
+      id="toc-parametric-4.-correlation"><span
+      class="toc-section-number">7.11.6</span> Parametric: 4.
+      Correlation</a></li>
+      <li><a href="#parametric-5.-regression"
+      id="toc-parametric-5.-regression"><span
+      class="toc-section-number">7.11.7</span> Parametric: 5.
+      Regression</a></li>
+      <li><a href="#parametric-6.-glm" id="toc-parametric-6.-glm"><span
+      class="toc-section-number">7.11.8</span> Parametric: 6.
+      GLM</a></li>
+      <li><a href="#non-parametric-tests"
+      id="toc-non-parametric-tests"><span
+      class="toc-section-number">7.11.9</span> Non-parametric
+      tests</a></li>
+      <li><a href="#multivariate-tests"
+      id="toc-multivariate-tests"><span
+      class="toc-section-number">7.11.10</span> Multivariate
+      tests</a></li>
+      <li><a href="#multivariate-1.-permanova"
+      id="toc-multivariate-1.-permanova"><span
+      class="toc-section-number">7.11.11</span> Multivariate: 1.
+      PERMANOVA</a></li>
+      <li><a href="#multivariate-2.-anosim"
+      id="toc-multivariate-2.-anosim"><span
+      class="toc-section-number">7.11.12</span> Multivariate: 2.
+      ANOSIM</a></li>
+      <li><a href="#multivariate-3.-mantel"
+      id="toc-multivariate-3.-mantel"><span
+      class="toc-section-number">7.11.13</span> Multivariate: 3.
+      Mantel</a></li>
       </ul></li>
       </ul></li>
       <li><a href="#sidebar-menu" id="toc-sidebar-menu"><span
@@ -556,102 +610,103 @@
       style="max-width: 54px; max-height: 30px" width="40" /> Compare
       Models</a></li>
       </ul></li>
+      <li><a href="#main-analyses" id="toc-main-analyses"><span
+      class="toc-section-number">9</span> Main Analyses</a></li>
       <li><a href="#packages-functions"
       id="toc-packages-functions"><span
-      class="toc-section-number">9</span> Packages &amp; functions</a>
+      class="toc-section-number">10</span> Packages &amp; functions</a>
       <ul>
       <li><a href="#table-1-packages-and-functions-for-analytical-tasks"
       id="toc-table-1-packages-and-functions-for-analytical-tasks"><span
-      class="toc-section-number">9.1</span> Table 1: Packages and
+      class="toc-section-number">10.1</span> Table 1: Packages and
       Functions for Analytical Tasks</a></li>
-      <li><a
-      href="#table-2-packages-and-functions-used-throughout-the-app"
-      id="toc-table-2-packages-and-functions-used-throughout-the-app"><span
-      class="toc-section-number">9.2</span> Table 2: Packages and
-      Functions Used Throughout the App</a></li>
+      <li><a href="#table-2-packages-used-throughout-the-app"
+      id="toc-table-2-packages-used-throughout-the-app"><span
+      class="toc-section-number">10.2</span> Table 2: Packages Used
+      Throughout the App</a></li>
       </ul></li>
       <li><a href="#model-specific-tuning"
       id="toc-model-specific-tuning"><span
-      class="toc-section-number">10</span> Model-specific tuning
+      class="toc-section-number">11</span> Model-specific tuning
       (Supervised algorithms)</a>
       <ul>
       <li><a href="#rf---random-forest"
       id="toc-rf---random-forest"><span
-      class="toc-section-number">10.1</span> rf - Random Forest</a></li>
+      class="toc-section-number">11.1</span> rf - Random Forest</a></li>
       <li><a href="#nb---naive-bayes" id="toc-nb---naive-bayes"><span
-      class="toc-section-number">10.2</span> nb - Naive Bayes</a></li>
+      class="toc-section-number">11.2</span> nb - Naive Bayes</a></li>
       <li><a href="#knn---k-nearest-neighbors"
       id="toc-knn---k-nearest-neighbors"><span
-      class="toc-section-number">10.3</span> knn - k-Nearest
+      class="toc-section-number">11.3</span> knn - k-Nearest
       Neighbors</a></li>
       <li><a href="#gbm---stochastic-gradient-boosting"
       id="toc-gbm---stochastic-gradient-boosting"><span
-      class="toc-section-number">10.4</span> gbm - Stochastic Gradient
+      class="toc-section-number">11.4</span> gbm - Stochastic Gradient
       Boosting</a></li>
       <li><a href="#self-organizing-maps-1"
       id="toc-self-organizing-maps-1"><span
-      class="toc-section-number">10.5</span> xyf - Self-Organizing
+      class="toc-section-number">11.5</span> xyf - Self-Organizing
       Maps</a></li>
       <li><a href="#glm---generalized-linear-model"
       id="toc-glm---generalized-linear-model"><span
-      class="toc-section-number">10.6</span> glm - Generalized Linear
+      class="toc-section-number">11.6</span> glm - Generalized Linear
       Model</a></li>
       <li><a href="#dnn---stacked-autoencoder-deep-neural-network"
       id="toc-dnn---stacked-autoencoder-deep-neural-network"><span
-      class="toc-section-number">10.7</span> dnn - Stacked AutoEncoder
+      class="toc-section-number">11.7</span> dnn - Stacked AutoEncoder
       Deep Neural Network</a></li>
       <li><a href="#cforest---conditional-inference-random-forest"
       id="toc-cforest---conditional-inference-random-forest"><span
-      class="toc-section-number">10.8</span> cforest - Conditional
+      class="toc-section-number">11.8</span> cforest - Conditional
       Inference Random Forest</a></li>
       <li><a
       href="#gaussprradial---gaussian-process-with-radial-basis-function-kernel"
       id="toc-gaussprradial---gaussian-process-with-radial-basis-function-kernel"><span
-      class="toc-section-number">10.9</span> gaussprRadial - Gaussian
+      class="toc-section-number">11.9</span> gaussprRadial - Gaussian
       Process with Radial Basis Function Kernel</a></li>
       <li><a href="#model-svmlinear" id="toc-model-svmlinear"><span
-      class="toc-section-number">10.10</span> svmLinear - Support Vector
+      class="toc-section-number">11.10</span> svmLinear - Support Vector
       Machines with Linear Kernel</a></li>
       <li><a
       href="#svmradial---support-vector-machines-with-radial-basis-function-kernel"
       id="toc-svmradial---support-vector-machines-with-radial-basis-function-kernel"><span
-      class="toc-section-number">10.11</span> svmRadial - Support Vector
+      class="toc-section-number">11.11</span> svmRadial - Support Vector
       Machines with Radial Basis Function Kernel</a></li>
       <li><a
       href="#svmradialcost---support-vector-machines-with-radial-basis-function-kernel"
       id="toc-svmradialcost---support-vector-machines-with-radial-basis-function-kernel"><span
-      class="toc-section-number">10.12</span> svmRadialCost - Support
+      class="toc-section-number">11.12</span> svmRadialCost - Support
       Vector Machines with Radial Basis Function Kernel</a></li>
       <li><a href="#avnnet---model-averaged-neural-network"
       id="toc-avnnet---model-averaged-neural-network"><span
-      class="toc-section-number">10.13</span> avNNet - Model Averaged
+      class="toc-section-number">11.13</span> avNNet - Model Averaged
       Neural Network</a></li>
       <li><a href="#nnet---neural-network"
       id="toc-nnet---neural-network"><span
-      class="toc-section-number">10.14</span> nnet - Neural
+      class="toc-section-number">11.14</span> nnet - Neural
       Network</a></li>
       <li><a href="#pcannet---neural-networks-with-feature-extraction"
       id="toc-pcannet---neural-networks-with-feature-extraction"><span
-      class="toc-section-number">10.15</span> pcaNNet - Neural Networks
+      class="toc-section-number">11.15</span> pcaNNet - Neural Networks
       with Feature Extraction</a></li>
       <li><a href="#rpart---cart" id="toc-rpart---cart"><span
-      class="toc-section-number">10.16</span> rpart - CART</a></li>
+      class="toc-section-number">11.16</span> rpart - CART</a></li>
       <li><a
       href="#monmlp---monotone-multi-layer-perceptron-neural-network"
       id="toc-monmlp---monotone-multi-layer-perceptron-neural-network"><span
-      class="toc-section-number">10.17</span> monmlp - Monotone
+      class="toc-section-number">11.17</span> monmlp - Monotone
       Multi-Layer Perceptron Neural Network</a></li>
       <li><a href="#mlpml---multi-layer-perceptron-with-multiple-layers"
       id="toc-mlpml---multi-layer-perceptron-with-multiple-layers"><span
-      class="toc-section-number">10.18</span> mlpML - Multi-Layer
+      class="toc-section-number">11.18</span> mlpML - Multi-Layer
       Perceptron, with multiple layers</a></li>
       <li><a href="#evtree---tree-models-from-genetic-algorithms"
       id="toc-evtree---tree-models-from-genetic-algorithms"><span
-      class="toc-section-number">10.19</span> evtree - Tree Models from
+      class="toc-section-number">11.19</span> evtree - Tree Models from
       Genetic Algorithms</a></li>
       </ul></li>
       <li><a href="#references" id="toc-references"><span
-      class="toc-section-number">11</span> References</a></li>
+      class="toc-section-number">12</span> References</a></li>
       </ul>
     </div>
     <div id="postamble" data-toggle="wy-nav-shift" class="status">
@@ -695,9 +750,9 @@ dropdowns and checkboxes.</p></li>
 <li><p><a href="#datalist"><strong>Datalist</strong></a>: the core data
 structure of <span class="imesc">iMESc</span> and its
 attributes.</p></li>
-<li><p><a href="#main-analyses"><strong>Main Analyses</strong></a>: a
-quick reference to the analyses available, where to find them in the app
-and the packages behind them.</p></li>
+<li><p><a href="#what-can-i-do"><strong>What can I do with
+iMESc?</strong></a>: from common questions to the tools that answer
+them.</p></li>
 <li><p><a
 href="#essentials-of-building-a-workflow-in-imesc"><strong>Essentials of
 Building a Workflow in iMESc</strong></a>: the generic steps of a
@@ -707,6 +762,9 @@ Tools</strong></a>: the tools to create, edit and transform
 Datalists.</p></li>
 <li><p><a href="#sidebar-menu"><strong>Sidebar menu</strong></a>: the
 analysis modules, their parameters and results.</p></li>
+<li><p><a href="#main-analyses"><strong>Main Analyses</strong></a>:
+reference tables of the methods available, with their R packages and
+references.</p></li>
 <li><p><a href="#packages-functions"><strong>Packages &amp;
 Functions</strong></a>: the main R packages and functions used in <span
 class="imesc">iMESc</span>.</p></li>
@@ -1065,7 +1123,25 @@ exclusive options</td>
 </tr>
 </tbody>
 </table>
-<p>Two other elements appear in all modules:</p>
+<p>Other controls that appear often:</p>
+<ul>
+<li><strong>Button groups</strong>: a row of joined buttons
+(e.g. <strong>Copy</strong> | <strong>Move</strong>, or
+<strong>Classification</strong> | <strong>Regression</strong>). They
+work like radio buttons: the highlighted button is the selected
+option.</li>
+<li><strong>Switches</strong>: on/off toggles, equivalent to a
+checkbox.</li>
+<li><strong>Drag-and-drop lists</strong>: blocks that are dragged to set
+an order, e.g. the levels of a new factor in <a
+href="#exchange-attributes">Exchange Attributes</a> or the order of the
+operations in <a href="#transformations">Transformations</a>.</li>
+<li><strong>Colour fields</strong> and palette pickers: click to choose
+a colour or a palette; new palettes are made with <a
+href="#create-palette">Create Palette</a>.</li>
+<li><strong>Sliders</strong>: drag to set a number within a range.</li>
+</ul>
+<p>The interface follows a few conventions:</p>
 <ul>
 <li><strong>Boxes</strong>: the controls and results are grouped in
 titled boxes. The <strong>-</strong> button at the left of a box title
@@ -1073,6 +1149,20 @@ collapses the box and <strong>+</strong> expands it again.</li>
 <li><strong>Help icons</strong> (question mark): hovering shows a short
 explanation of the control; some icons, when clicked, open a window with
 details, formulas and references.</li>
+<li><strong>RUN</strong> buttons: analyses that take time are computed
+only when <strong>RUN</strong> (or <strong>RUN &gt;&gt;</strong>) is
+clicked. After a setting changes, click it again to update the
+result.</li>
+<li><strong>Links starting with +</strong> (e.g. <strong>+ select
+columns</strong>, <strong>+ Train multiple models</strong>, <strong>+
+Palette</strong>) show extra options that are hidden by default.</li>
+<li><strong>Save</strong> (floppy disk) and <strong>delete</strong>
+(trash) buttons next to a result store it in the Datalist or remove it;
+saving opens a dialog to name it (<a
+href="#save-changes-and-models">Save changes and models</a>).</li>
+<li><strong>Download</strong> buttons save figures and tables (<a
+href="#downloading-figures-and-tables">Downloading figures and
+tables</a>).</li>
 </ul>
 </div>
 <div id="datalist" class="section level1" number="4">
@@ -1273,743 +1363,99 @@ href="#create-a-datalist">Create a Datalist</a> for the file
 formats.</p>
 </div>
 </div>
-<div id="main-analyses" class="section level1" number="5">
-<h1><span class="header-section-number">5</span> Main Analyses</h1>
-<p>The tables below list the main analyses available in iMESc by sidebar
-menu (and by pre-processing tool), with their abbreviations, the R
-packages that perform them and a reference. “iMESc” in the Package
-column means that the method is written in the iMESc code. For details,
-see the section of each module.</p>
+<div id="what-can-i-do" class="section level1" number="5">
+<h1><span class="header-section-number">5</span> What can I do with
+iMESc?</h1>
+<p>A one-screen map from common questions to the tools that answer them.
+The complete list of methods, with their R packages and references, is
+in <a href="#main-analyses">Main Analyses</a>.</p>
 <table>
-<caption>Table S5.1 - Descriptive tools</caption>
 <colgroup>
-<col width="10%" />
-<col width="20%" />
-<col width="28%" />
-<col width="18%" />
-<col width="22%" />
+<col width="50%" />
+<col width="50%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th>Tab</th>
-<th>Analysis</th>
-<th>Abbreviation</th>
-<th>Package</th>
-<th>Reference</th>
+<th>I want to…</th>
+<th>Go to</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>1. Summaries</td>
-<td>Summaries of the Datalist attributes</td>
-<td>-</td>
-<td>base R</td>
-<td>-</td>
+<td>Load my data, or try iMESc with example data</td>
+<td><a href="#create-a-datalist">Create a Datalist</a></td>
 </tr>
 <tr class="even">
-<td>2. Boxplot</td>
-<td>Box and violin plots</td>
-<td>-</td>
-<td>ggplot2</td>
-<td>-</td>
+<td>Check, clean and prepare the data</td>
+<td><a href="#filter-observations">Filter observations</a>, <a
+href="#filter-variables">Filter variables</a>, <a
+href="#outlier-handling">Outlier Handling</a>, <a
+href="#data-imputation">Data imputation</a>, <a
+href="#transformations">Transformations</a>, <a
+href="#aggregate">Aggregate</a></td>
 </tr>
 <tr class="odd">
-<td>3. Ridges</td>
-<td>Ridgeline density plots</td>
-<td>-</td>
-<td>ggridges</td>
-<td>-</td>
+<td>Summarize and explore the variables</td>
+<td><a href="#desc-summaries">Summaries</a>, <a
+href="#desc-boxplot">Boxplot</a>, <a
+href="#desc-histogram">Histogram</a>, <a
+href="#desc-correlation-plot">Correlation plot</a></td>
 </tr>
 <tr class="even">
-<td>4. Pair plot</td>
-<td>Scatterplot matrix with correlations</td>
-<td>-</td>
-<td>GGally</td>
-<td>-</td>
+<td>See the main gradients and how the observations are arranged along
+them</td>
+<td><a href="#desc-pca">PCA</a>, <a href="#desc-mds">MDS</a></td>
 </tr>
 <tr class="odd">
-<td>5. Correlation plot</td>
-<td>Pearson’s correlation</td>
-<td>-</td>
-<td>stats, corrplot</td>
-<td>Pearson (1895)</td>
+<td>Relate a set of variables (e.g. species) to another
+(e.g. environment)</td>
+<td><a href="#desc-rda">RDA</a>; breaks along a gradient: <a
+href="#desc-segrda">segRDA</a></td>
 </tr>
 <tr class="even">
-<td></td>
-<td>Kendall’s correlation</td>
-<td>-</td>
-<td>stats, corrplot</td>
-<td>Kendall (1938)</td>
+<td>Explore time series: trend, seasonality, autocorrelation</td>
+<td><a href="#desc-temporal-descriptives">Temporal Descriptives</a></td>
 </tr>
 <tr class="odd">
-<td></td>
-<td>Spearman’s correlation</td>
-<td>-</td>
-<td>stats, corrplot</td>
-<td>Spearman (1904)</td>
+<td>Compute diversity, find indicator or characteristic species</td>
+<td><a href="#biodiversity-tools">Biodiversity Tools</a></td>
 </tr>
 <tr class="even">
-<td>6. MDS</td>
-<td>Nonmetric Multidimensional Scaling</td>
-<td>MDS</td>
-<td>vegan</td>
-<td>Shepard (1962)</td>
+<td>Test whether groups differ or variables are related</td>
+<td><a href="#classic-statistics">Classic Statistics</a></td>
 </tr>
 <tr class="odd">
-<td>7. PCA</td>
-<td>Principal Component Analysis</td>
-<td>PCA</td>
-<td>stats</td>
-<td>Pearson (1901)</td>
+<td>Map variables, interpolate between sampling points, measure spatial
+autocorrelation</td>
+<td><a href="#spatial-tools">Spatial Tools</a></td>
 </tr>
 <tr class="even">
-<td>8. RDA</td>
-<td>Redundancy Analysis</td>
-<td>RDA</td>
-<td>vegan</td>
-<td>Legendre &amp; Legendre (2012)</td>
+<td>Find groups of similar observations</td>
+<td><a href="#unsupervised-algorithms">Unsupervised Algorithms</a> (SOM,
+hierarchical clustering, k-means, DBSCAN)</td>
 </tr>
 <tr class="odd">
-<td>9. segRDA</td>
-<td>Split Moving Window analysis, piecewise Redundancy Analysis</td>
-<td>SMW, pwRDA</td>
-<td>segRDA</td>
-<td>Vieira et al. (2019)</td>
+<td>Create predictors from time or from the neighbourhood</td>
+<td><a href="#temporal-features">Temporal Features</a>, <a
+href="#spatio-temporal-features">Spatio-temporal Features</a></td>
 </tr>
 <tr class="even">
-<td>10. Temporal Descriptives</td>
-<td>Time series, period summaries, autocorrelation function</td>
-<td>ACF</td>
-<td>stats</td>
-<td>-</td>
+<td>Predict a variable or a class from other variables</td>
+<td><a href="#supervised-algorithms">Supervised Algorithms</a>, then <a
+href="#reading-model-performance">Reading model performance</a></td>
 </tr>
 <tr class="odd">
-<td></td>
-<td>Trend: linear regression, Mann-Kendall test and Sen’s slope</td>
-<td>MK</td>
-<td>stats, iMESc</td>
-<td>Mann (1945); Sen (1968)</td>
+<td>Choose the best subset of predictors</td>
+<td><a href="#feature-selection-with-rfga">Feature selection with
+rfGA</a></td>
 </tr>
 <tr class="even">
-<td></td>
-<td>Seasonal-trend decomposition by loess</td>
-<td>STL</td>
-<td>stats</td>
-<td>Cleveland et al. (1990)</td>
+<td>Compare several trained models</td>
+<td><a href="#compare-models">Compare Models</a></td>
 </tr>
 <tr class="odd">
-<td>11. Scatter plot</td>
-<td>Linear, polynomial, logarithmic, exponential, power, logistic,
-Gompertz, Michaelis-Menten, asymptotic and loess fits</td>
-<td>-</td>
-<td>stats</td>
-<td>-</td>
-</tr>
-<tr class="even">
-<td>12. Histogram</td>
-<td>Histograms, density and normal curves, Shapiro-Wilk test</td>
-<td>-</td>
-<td>ggplot2, stats</td>
-<td>-</td>
-</tr>
-</tbody>
-</table>
-<table>
-<caption>Table S5.2 - Biodiversity tools</caption>
-<colgroup>
-<col width="10%" />
-<col width="20%" />
-<col width="28%" />
-<col width="18%" />
-<col width="22%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Tab</th>
-<th>Analysis</th>
-<th>Abbreviation</th>
-<th>Package</th>
-<th>Reference</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1. Diversity indices</td>
-<td>N, S, Margalef, Simpson, InvSimpson, Shannon, Hlog2, Hlog10, J’,
-Dom_rel, Skewness, Chao1, Fisher, BP</td>
-<td>-</td>
-<td>vegan</td>
-<td>-</td>
-</tr>
-<tr class="even">
-<td>2. Niche Analysis</td>
-<td>Outlying Mean Index</td>
-<td>OMI</td>
-<td>ade4</td>
-<td>Dolédec et al. (2000)</td>
-</tr>
-<tr class="odd">
-<td>3. Simper Analysis</td>
-<td>Similarity percentages</td>
-<td>SIMPER</td>
-<td>vegan</td>
-<td>Clarke (1993)</td>
-</tr>
-<tr class="even">
-<td>4. Indicator species analysis</td>
-<td>Indicator value and correlation indices</td>
-<td>IndVal</td>
-<td>indicspecies</td>
-<td>Dufrêne &amp; Legendre (1997)</td>
-</tr>
-</tbody>
-</table>
-<table>
-<caption>Table S5.3 - Spatial Tools</caption>
-<colgroup>
-<col width="10%" />
-<col width="20%" />
-<col width="28%" />
-<col width="18%" />
-<col width="22%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Tab</th>
-<th>Analysis</th>
-<th>Abbreviation</th>
-<th>Package</th>
-<th>Reference</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Circles, Pies, Scatter3D, Raster</td>
-<td>Maps of point values, factor proportions, 3D scatter and raster
-grids</td>
-<td>-</td>
-<td>ggplot2, leaflet, plotly, sf, scatterpie, leaflet.minicharts,
-raster</td>
-<td>-</td>
-</tr>
-<tr class="even">
-<td>Interpolation</td>
-<td>Ordinary kriging</td>
-<td>-</td>
-<td>gstat, automap</td>
-<td>-</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Inverse Distance Weighting</td>
-<td>IDW</td>
-<td>gstat</td>
-<td>Shepard (1968)</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>k-Nearest Neighbors</td>
-<td>knn</td>
-<td>caret</td>
-<td>Fix &amp; Hodges (1951)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Support Vector Machine with Radial Basis Function Kernel</td>
-<td>svmRadial</td>
-<td>kernlab</td>
-<td>Karatzoglou et al. (2004)</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Gaussian Process with Radial Basis Function Kernel</td>
-<td>gaussprRadial</td>
-<td>kernlab</td>
-<td>Karatzoglou et al. (2004)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Support Vector Machine with Radial Basis Function Kernel and Cost
-Parameter Optimization</td>
-<td>svmRadialCost</td>
-<td>kernlab</td>
-<td>Karatzoglou et al. (2004)</td>
-</tr>
-<tr class="even">
-<td>Autocorrelation</td>
-<td>Global Moran’s I and Geary’s C</td>
-<td>-</td>
-<td>iMESc, geodist</td>
-<td>Moran (1950); Geary (1954)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Local Moran (Local Indicators of Spatial Association)</td>
-<td>LISA</td>
-<td>iMESc, geodist</td>
-<td>Anselin (1995)</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Correlogram</td>
-<td>-</td>
-<td>iMESc, geodist</td>
-<td>-</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Semivariogram</td>
-<td>-</td>
-<td>gstat</td>
-<td>-</td>
-</tr>
-<tr class="even">
-<td>Surface (3D), Stack (3D)</td>
-<td>3D surfaces and stacked layers</td>
-<td>-</td>
-<td>plot3D, plotly</td>
-<td>-</td>
-</tr>
-</tbody>
-</table>
-<table>
-<caption>Table S5.4 - Unsupervised Algorithms</caption>
-<colgroup>
-<col width="12%" />
-<col width="20%" />
-<col width="28%" />
-<col width="18%" />
-<col width="22%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Menu</th>
-<th>Analysis</th>
-<th>Abbreviation</th>
-<th>Package</th>
-<th>Reference</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Self-Organizing Maps</td>
-<td>Self-Organizing Maps (one or several layers)</td>
-<td>SOM</td>
-<td>kohonen</td>
-<td>Kohonen (1982)</td>
-</tr>
-<tr class="even">
-<td>Hierarchical Clustering</td>
-<td>Hierarchical clustering (<code>hclust</code>, <code>agnes</code>,
-<code>diana</code>)</td>
-<td>HC</td>
-<td>factoextra, stats, cluster</td>
-<td>Sneath (1957)</td>
-</tr>
-<tr class="odd">
-<td>K-means</td>
-<td>k-means clustering (Hartigan-Wong, Forgy/Lloyd, MacQueen)</td>
-<td>-</td>
-<td>stats</td>
-<td>MacQueen (1967)</td>
-</tr>
-<tr class="even">
-<td>Density-based (DBSCAN)</td>
-<td>Density-Based Spatial Clustering of Applications with Noise</td>
-<td>DBSCAN</td>
-<td>iMESc, RANN</td>
-<td>Ester et al. (1996)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Hierarchical DBSCAN</td>
-<td>HDBSCAN</td>
-<td>iMESc, RANN</td>
-<td>Campello et al. (2013)</td>
-</tr>
-</tbody>
-</table>
-<p>The supervised models are trained with the <code>caret</code> package
-(Kuhn, 2008), which calls the package of each model. They are listed as
-grouped in the <strong>Model</strong> picker of the <a
-href="#supervised-algorithms">Supervised Algorithms</a>.</p>
-<table>
-<caption>Table S5.5 - Supervised Algorithms: models</caption>
-<colgroup>
-<col width="14%" />
-<col width="14%" />
-<col width="29%" />
-<col width="18%" />
-<col width="22%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Group</th>
-<th>Model</th>
-<th>Abbreviation</th>
-<th>Package</th>
-<th>Reference</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Tree-based</td>
-<td>Random Forest</td>
-<td>rf</td>
-<td>randomForest</td>
-<td>Breiman (2001)</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Stochastic Gradient Boosting</td>
-<td>gbm</td>
-<td>gbm</td>
-<td>Friedman (2001)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Conditional Inference Random Forest</td>
-<td>cforest</td>
-<td>party</td>
-<td>Hothorn et al. (2006)</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Classification and Regression Trees</td>
-<td>rpart</td>
-<td>rpart</td>
-<td>Breiman et al. (1984)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Tree Models from Genetic Algorithms</td>
-<td>evtree</td>
-<td>evtree</td>
-<td>Grubinger et al. (2014)</td>
-</tr>
-<tr class="even">
-<td>Miscellaneous Methods</td>
-<td>Naive Bayes</td>
-<td>nb</td>
-<td>klaR</td>
-<td>Duda et al. (2012)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>k-Nearest Neighbors</td>
-<td>knn</td>
-<td>caret</td>
-<td>Fix &amp; Hodges (1951)</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Supervised Self-Organizing Maps</td>
-<td>xyf</td>
-<td>kohonen</td>
-<td>Melssen et al. (2006)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Generalized Linear Model</td>
-<td>glm</td>
-<td>stats</td>
-<td>Nelder &amp; Wedderburn (1972)</td>
-</tr>
-<tr class="even">
-<td>Kernel</td>
-<td>Gaussian Process with Radial Basis Function Kernel</td>
-<td>gaussprRadial</td>
-<td>kernlab</td>
-<td>Karatzoglou et al. (2004)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Support Vector Machine with Linear Kernel</td>
-<td>svmLinear</td>
-<td>kernlab</td>
-<td>Karatzoglou et al. (2004)</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Support Vector Machine with Radial Basis Function Kernel</td>
-<td>svmRadial</td>
-<td>kernlab</td>
-<td>Karatzoglou et al. (2004)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Support Vector Machine with Radial Basis Function Kernel and Cost
-Parameter Optimization</td>
-<td>svmRadialCost</td>
-<td>kernlab</td>
-<td>Karatzoglou et al. (2004)</td>
-</tr>
-<tr class="even">
-<td>Neural network</td>
-<td>Stacked AutoEncoder Deep Neural Network</td>
-<td>dnn</td>
-<td>deepnet</td>
-<td>Vincent et al. (2010)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Model Averaged Neural Network</td>
-<td>avNNet</td>
-<td>nnet</td>
-<td>Ripley (1996)</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Neural Network</td>
-<td>nnet</td>
-<td>nnet</td>
-<td>Ripley (1996)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Neural Networks with Feature Extraction</td>
-<td>pcaNNet</td>
-<td>nnet</td>
-<td>Ripley (1996)</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Monotone Multi-Layer Perceptron Neural Network</td>
-<td>monmlp</td>
-<td>monmlp</td>
-<td>Lang (2005)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Multi-Layer Perceptron, with multiple layers</td>
-<td>mlpML</td>
-<td>RSNNS</td>
-<td>Bergmeir &amp; Benítez (2012)</td>
-</tr>
-<tr class="even">
-<td>Feature selection</td>
-<td>Feature Selection using randomForest Genetic Algorithm</td>
-<td>rfGA</td>
-<td>caret, randomForest</td>
-<td>Kuhn (2008)</td>
-</tr>
-</tbody>
-</table>
-<table>
-<caption>Table S5.6 - Supervised Algorithms: validation and
-interpretation, and Compare Models</caption>
-<colgroup>
-<col width="12%" />
-<col width="20%" />
-<col width="28%" />
-<col width="18%" />
-<col width="22%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Menu</th>
-<th>Analysis</th>
-<th>Abbreviation</th>
-<th>Package</th>
-<th>Reference</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Supervised Algorithms (validation)</td>
-<td>Repeated k-fold cross-validation, bootstrap, leave-one-out,
-leave-group-out and adaptive cross-validation</td>
-<td>CV, LOOCV, LGOCV</td>
-<td>caret</td>
-<td>Kuhn (2008)</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Spatial block cross-validation</td>
-<td>-</td>
-<td>iMESc, sf</td>
-<td>-</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Temporal block cross-validation (leave-one-block-out and
-prequential)</td>
-<td>-</td>
-<td>iMESc</td>
-<td>-</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Spatiotemporal block cross-validation</td>
-<td>-</td>
-<td>iMESc, sf</td>
-<td>-</td>
-</tr>
-<tr class="odd">
-<td>Supervised Algorithms (results)</td>
-<td>Variable importance</td>
-<td>-</td>
-<td>caret</td>
-<td>Kuhn (2008)</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Permutation feature importance</td>
-<td>-</td>
-<td>iMESc</td>
-<td>-</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Partial dependence</td>
-<td>-</td>
-<td>pdp</td>
-<td>-</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Random forest explainer (minimal depth, interactions)</td>
-<td>-</td>
-<td>randomForestExplainer</td>
-<td>-</td>
-</tr>
-<tr class="odd">
-<td>Compare Models</td>
-<td>Comparison of resampling results (summary, box, density, dot and
-pair plots, pairwise differences)</td>
-<td>-</td>
-<td>caret</td>
-<td>Kuhn (2008)</td>
-</tr>
-</tbody>
-</table>
-<table>
-<caption>Table S5.7 - Pre-processing tools</caption>
-<colgroup>
-<col width="12%" />
-<col width="20%" />
-<col width="28%" />
-<col width="18%" />
-<col width="22%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Tool</th>
-<th>Analysis</th>
-<th>Abbreviation</th>
-<th>Package</th>
-<th>Reference</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Transformations</td>
-<td>Transformations and standardizations (e.g. log, Hellinger)</td>
-<td>-</td>
-<td>vegan, base R</td>
-<td>-</td>
-</tr>
-<tr class="even">
-<td>Data imputation</td>
-<td><code>knn</code>, <code>bagImpute</code>,
-<code>medianImpute</code></td>
-<td>-</td>
-<td>caret</td>
-<td>Kuhn (2008)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td><code>pmm</code>, <code>rf</code>, <code>cart</code></td>
-<td>-</td>
-<td>mice</td>
-<td>-</td>
-</tr>
-<tr class="even">
-<td>Data partition</td>
-<td>Random or balanced (by class) partition into training and test
-sets</td>
-<td>-</td>
-<td>caret</td>
-<td>Kuhn (2008)</td>
-</tr>
-<tr class="odd">
-<td>Options &gt; Temporal Features</td>
-<td>Lags, leads, moving-window statistics, changes, anomalies,
-cumulative values and seasonal terms</td>
-<td>-</td>
-<td>iMESc</td>
-<td>-</td>
-</tr>
-<tr class="even">
-<td>Options &gt; Spatio-temporal Features</td>
-<td>Nearest-neighbour values, spatial context, local anomalies,
-space-time lags and distances</td>
-<td>-</td>
-<td>iMESc</td>
-<td>-</td>
-</tr>
-<tr class="odd">
-<td>Options &gt; Outlier Handling</td>
-<td>Robust z (MAD), IQR (Tukey fences), z-score, percentiles,
-generalized ESD, Hampel filter, Mahalanobis distance (classical and
-robust)</td>
-<td>-</td>
-<td>iMESc</td>
-<td>Tukey (1977); Iglewicz &amp; Hoaglin (1993); Rosner (1983)</td>
-</tr>
-<tr class="even">
-<td>Options &gt; SMOTE</td>
-<td>Synthetic Minority Over-sampling Technique (classic and
-Borderline-SMOTE)</td>
-<td>SMOTE</td>
-<td>iMESc</td>
-<td>Chawla et al. (2002); Han et al. (2005)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>SMOTE for regression</td>
-<td>SMOTER</td>
-<td>iMESc</td>
-<td>Torgo et al. (2013)</td>
-</tr>
-<tr class="even">
-<td>Options &gt; Classic Statistics</td>
-<td>Assumption tests (Shapiro-Wilk, Levene, Bartlett, Fligner-Killeen),
-t tests, ANOVA with fixed and random factors, correlation, linear
-regression, GLM</td>
-<td>ANOVA, GLM</td>
-<td>stats, MASS, iMESc</td>
-<td>Underwood (1997)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Mann-Whitney, Wilcoxon, Kruskal-Wallis, Friedman, rank correlations,
-chi-square and Fisher tests</td>
-<td>-</td>
-<td>stats</td>
-<td>-</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Permutational multivariate analysis of variance and test of
-multivariate dispersions</td>
-<td>PERMANOVA, PERMDISP</td>
-<td>iMESc, vegan</td>
-<td>Anderson (2001, 2006)</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td>Analysis of similarities</td>
-<td>ANOSIM</td>
-<td>vegan</td>
-<td>Clarke (1993)</td>
-</tr>
-<tr class="even">
-<td></td>
-<td>Mantel and partial Mantel tests</td>
-<td>-</td>
-<td>vegan</td>
-<td>Mantel (1967)</td>
+<td>Save the work and continue later, or share it</td>
+<td><a href="#savepoint">Savepoint</a></td>
 </tr>
 </tbody>
 </table>
@@ -2228,18 +1674,9 @@ style="float: right;" width="400" /></p>
 workspace: the Datalists with their attributes, saved models and
 comments, and the created palettes, among other contents. It allows you
 to stop and continue an analysis later, on the same or on another
-computer, and to share the data and results of a workflow.</p>
-<ul>
-<li><strong>Download</strong>: click the <a
-href="#savepoint">Savepoint</a> button of the pre-processing tools and,
-in <strong>Create a savepoint:</strong>, click
-<strong>Download</strong>. The file
-<code>Savepoint_&lt;date&gt;.rds</code> is downloaded.</li>
-<li><strong>Restore</strong>: in <strong>Load a savepoint:</strong>,
-click <strong>Browse…</strong>, select one or more savepoint files, read
-the warning and click <strong>Proceed</strong>.</li>
-</ul>
-<p>The <a href="#savepoint">Savepoint</a> section lists everything a
+computer, and to share the data and results of a workflow. It is
+downloaded and loaded with the <a href="#savepoint">Savepoint</a> button
+of the pre-processing tools; that section also lists everything a
 savepoint stores and shows how to read it in R without iMESc.</p>
 </div>
 <div class="callout-important">
@@ -2870,6 +2307,158 @@ description, and clicking an item opens the tool. Items 16 and 17, which
 delete data, are shown in brown. The sub-sections below follow the order
 of the menu.</p>
 </div>
+<div style="clear: both;">
+
+</div>
+<table>
+<caption>Table S7.2.1 - Options tools. <strong>Changes the
+Datalist</strong>: the change is applied to the existing Datalist when
+confirmed; create a <a href="#savepoint">Savepoint</a> first if you may
+want to go back. <strong>Save changes</strong>: the result is saved as a
+new Datalist or replaces the current one, as chosen in the <a
+href="#saving-pre-processing-results">Save Changes</a> dialog.</caption>
+<colgroup>
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Tool</th>
+<th>Group</th>
+<th>What it does</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><a href="#rename-datalist">Rename Datalist</a></td>
+<td>Manage Datalists</td>
+<td>Renames and reorders Datalists.</td>
+<td>Changes the Datalists</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><a href="#merge-datalists">Merge Datalists</a></td>
+<td>Manage Datalists</td>
+<td>Joins Datalists by columns or by rows.</td>
+<td>New Datalist</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><a href="#exchange-attributes">Exchange Attributes</a></td>
+<td>Edit attributes</td>
+<td>Copies or moves columns between attributes, converting factors and
+numbers.</td>
+<td>Changes the Datalist</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><a href="#replace-attributes">Replace Attributes</a></td>
+<td>Edit attributes</td>
+<td>Replaces an attribute with a new file.</td>
+<td>Changes the Datalist</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><a href="#edit-datalist-columns">Edit Datalist columns</a></td>
+<td>Edit attributes</td>
+<td>Removes or renames columns; joins factors.</td>
+<td>Changes the Datalist</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><a href="#edit-model-names">Edit model names</a></td>
+<td>Manage Datalists</td>
+<td>Renames saved models.</td>
+<td>Changes the Datalist</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><a href="#transpose-datalist">Transpose Datalist</a></td>
+<td>Edit attributes</td>
+<td>Swaps rows and columns.</td>
+<td>New Datalist</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><a href="#shp-toolbox">SHP toolbox</a></td>
+<td>Maps</td>
+<td>Creates Base-, Layer- and Extra-Shapes from shapefiles.</td>
+<td>Changes the Datalist</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><a href="#edit-temporal-attribute">Edit Temporal-Attribute</a></td>
+<td>Time and space</td>
+<td>Adds a temporal column at another resolution (month, season…).</td>
+<td>Save changes</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td><a href="#temporal-features">Temporal Features</a></td>
+<td>Time and space</td>
+<td>Lags, rolling summaries, anomalies and seasonal terms as
+predictors.</td>
+<td>Save changes</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td><a href="#spatio-temporal-features">Spatio-temporal
+Features</a></td>
+<td>Time and space</td>
+<td>Neighbourhood values and space-time lags as predictors.</td>
+<td>Save changes</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td><a href="#outlier-handling">Outlier Handling</a></td>
+<td>Data quality</td>
+<td>Detects and treats extreme values.</td>
+<td>Save changes</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td><a href="#smote">SMOTE</a></td>
+<td>Data quality</td>
+<td>Creates synthetic rows of rare classes or values (training data
+only).</td>
+<td>Save changes</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td><a href="#run-script">Run Script</a></td>
+<td>Advanced</td>
+<td>Runs R code on the Datalists.</td>
+<td>Depends on the code</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td><a href="#classic-statistics">Classic Statistics</a></td>
+<td>Analysis</td>
+<td>Hypothesis tests.</td>
+<td>Results only</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td><a href="#datalist-manager">Datalist manager</a></td>
+<td>Manage Datalists</td>
+<td>Tree of Datalists, attributes and models; deletes items.</td>
+<td>Changes the Datalists</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td><a href="#delete-datalist">Delete Datalist</a></td>
+<td>Manage Datalists</td>
+<td>Deletes Datalists.</td>
+<td>Deletes</td>
+</tr>
+</tbody>
+</table>
 <div id="rename-datalist" class="section level3" number="7.2.1">
 <h3><span class="header-section-number">7.2.1</span> Rename
 Datalist</h3>
@@ -4047,7 +3636,8 @@ module uses this record in the temporal validation to flag predictors
 and horizons with leakage, and to recompute the derived predictors from
 its own predictions in the recursive horizon evaluation.</p>
 </div>
-<div id="save-changes-dialog" class="section level4" number="7.2.10.7">
+<div id="temporal-features-output" class="section level4"
+number="7.2.10.7">
 <h4><span class="header-section-number">7.2.10.7</span> Output and
 saving</h4>
 <table>
@@ -4089,17 +3679,14 @@ selected Datalist is kept).</td>
 </tr>
 </tbody>
 </table>
-<p>The <strong>Save Changes</strong> dialog is used by Temporal
-Features, Spatio-temporal Features, Outlier Handling and SMOTE. It shows
-a summary of the new Datalist and two options: <strong>Create</strong>
-saves it as a new Datalist under the name typed in the box (the box is
-filled with a name not used by any Datalist; a name that already exists
-is refused with an error message), and <strong>Replace</strong>
-overwrites the Datalist chosen in the list. Click
-<strong>confirm</strong> to save. With <strong>Create</strong> the
-original Datalist is not modified. The result keeps the Factor-, Coords-
-and Temporal-Attributes and the shapes of the source Datalist, for the
-rows it contains.</p>
+<p><strong>Create</strong> opens the <a
+href="#saving-pre-processing-results">Save changes</a> dialog, the same
+used by the other pre-processing tools (and by Spatio-temporal Features,
+Outlier Handling and SMOTE): <strong>Create</strong> saves a new
+Datalist, leaving the original unchanged, and <strong>Replace</strong>
+overwrites the Datalist chosen in the list. The result keeps the
+Factor-, Coords- and Temporal-Attributes and the shapes of the source
+Datalist, for the rows it contains.</p>
 </div>
 </div>
 <div id="spatio-temporal-features" class="section level3"
@@ -4299,7 +3886,7 @@ prediction time.</p>
 datalist</strong>), <strong>New name</strong> (default
 <code>spatiotemporal_features</code>), <strong>Preview</strong> (first
 10 rows), <strong>Create</strong> (opens the <a
-href="#save-changes-dialog">Save Changes</a> dialog) and the
+href="#saving-pre-processing-results">Save Changes</a> dialog) and the
 <strong>Recipe</strong> with <strong>clear</strong>.</p>
 </div>
 </div>
@@ -4576,9 +4163,10 @@ flagged observation) and <strong>Remove the observations</strong>.
 <strong>Preview</strong> shows boxplots of the original and treated
 values and a table of N, mean and SD before and after, and the minimum
 and maximum after. <strong>Create Datalist</strong> opens the <a
-href="#save-changes-dialog">Save Changes</a> dialog with a proposed name
-(<code>&lt;Datalist&gt;_outliers_NA</code>, <code>_capped</code>,
-<code>_outliers_median</code> or <code>_no_outliers</code>).</p>
+href="#saving-pre-processing-results">Save Changes</a> dialog with a
+proposed name (<code>&lt;Datalist&gt;_outliers_NA</code>,
+<code>_capped</code>, <code>_outliers_median</code> or
+<code>_no_outliers</code>).</p>
 </div>
 </div>
 <div id="smote" class="section level3" number="7.2.13">
@@ -4815,9 +4403,9 @@ in the original units. Checked by default.</td>
 box: number of synthetic rows, variables used, a table of the size of
 each group (<strong>Before</strong>, <strong>After</strong>,
 <strong>Added</strong>), and how each attribute was handled. <strong>Run
-SMOTE</strong> opens the <a href="#save-changes-dialog">Save Changes</a>
-dialog (proposed name <code>&lt;Datalist X&gt;_smote</code> or
-<code>_smoter</code>). The new Datalist contains:</p>
+SMOTE</strong> opens the <a href="#saving-pre-processing-results">Save
+Changes</a> dialog (proposed name <code>&lt;Datalist X&gt;_smote</code>
+or <code>_smoter</code>). The new Datalist contains:</p>
 <ul>
 <li><strong>Numeric-Attribute</strong>: the selected predictors (and the
 response, in regression) of the observations without missing values in
@@ -4861,795 +4449,15 @@ Datalist (<code>"factors"</code>, <code>"coords"</code>,
 Datalists.</p>
 </div>
 </div>
-<div id="classic-statistics" class="section level3" number="7.2.15">
+<div id="options-classic-statistics" class="section level3"
+number="7.2.15">
 <h3><span class="header-section-number">7.2.15</span> Classic
 Statistics</h3>
-<p>Classic Statistics runs standard hypothesis tests on the variables of
-a Datalist. The tests answer questions such as: do the groups of a
-sampling design differ (e.g. zones and seasons)? Are two variables
-related? How does a response depend on a set of predictors? Use them to
-test hypotheses planned with the sampling design, or to check patterns
-found with the descriptive and machine-learning tools. Results are not
-saved in the Datalist, so download the tables and plots you need.</p>
-<p>A p-value is the probability of a result at least as extreme as the
-one observed if the null hypothesis (no difference, no association) were
-true. It is not the probability that the hypothesis is true, and it does
-not measure the size of an effect: with large samples, trivial
-differences become significant. Read the p-value together with the
-effect size and the confidence interval that each test reports.</p>
-<div class="callout-important">
-<p>Three points apply to every tab:</p>
-<ul>
-<li><strong>Independence.</strong> All tests assume independent
-observations, except where the design accounts for the dependence
-(pairs, blocks, random or nested factors). Repeated samples from the
-same station, or samples close in space or time, are not independent
-replicates. Analysing them as if they were makes the p-values too small.
-Declare the structure in the design whenever the tab allows it.</li>
-<li><strong>Multiple tests.</strong> The tabs that accept several
-variables run one test per variable, with no correction across
-variables. With 20 variables tested at alpha = 0.05, about one is
-expected to be significant by chance. Corrections are applied only
-within a test: to the pairs of variables in the two correlation tabs,
-and to the pairwise comparisons after Welch’s ANOVA, Kruskal-Wallis,
-Friedman and ANOSIM.</li>
-<li><strong>Missing values.</strong> Each test uses only the
-observations without missing values in the variables and factors
-involved, so N can differ between tests.</li>
-</ul>
-</div>
-<div id="setup-and-results" class="section level4" number="7.2.15.1">
-<h4><span class="header-section-number">7.2.15.1</span> Setup and
-results</h4>
-<p><strong>Setup</strong> selects the <strong>Datalist</strong> (only
-Datalists with numeric variables are listed) and the
-<strong>Significance level</strong> (alpha, default 0.05) used to
-interpret the p-values. It also shows the number of observations,
-numeric variables and factors. The tests are in three groups of tabs:
-<strong>Parametric</strong>, <strong>Non-parametric</strong> and
-<strong>Multivariate</strong>. Within each group, the tabs follow the
-usual order of an analysis: check assumptions, compare groups, relate
-variables, then fit models. Each tab has:</p>
-<ul>
-<li>a <strong>Parameters</strong> box with the options and the
-<strong>RUN</strong> button;</li>
-<li>a <strong>Results</strong> box with <strong>Tables</strong> /
-<strong>Plots</strong>, a <strong>Table</strong> or
-<strong>Plot</strong> selector, the <strong>Variables</strong> (or
-<strong>Terms</strong>) to show, <strong>Base size</strong>, and the
-<strong>Download table</strong> / <strong>Download plot</strong> links.
-A green box above the results gives a short interpretation, with notes
-on anything that could not be computed.</li>
-</ul>
-<p>Results are cleared when another Datalist is selected. The
-<strong>?</strong> next to the title opens a summary of every tab, with
-references.</p>
-</div>
-<div id="parametric-tests" class="section level4" number="7.2.15.2">
-<h4><span class="header-section-number">7.2.15.2</span> Parametric
-tests</h4>
-<p>Parametric tests assume a distribution for the data, usually normal
-residuals with equal variances among groups, and test means or model
-coefficients. When these assumptions hold, they are more powerful than
-rank-based tests. With moderate, balanced samples, t tests and ANOVA
-tolerate moderate non-normality. Unequal variances are a more serious
-problem, especially when the group sizes also differ. Start with
-<strong>1. Assumptions</strong>. If the assumptions fail, try a
-transformation, Welch’s versions of the tests, or the non-parametric
-tests.</p>
-<table>
-<colgroup>
-<col width="33%" />
-<col width="33%" />
-<col width="33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Tab</th>
-<th>Purpose</th>
-<th>Main assumptions</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>1. Assumptions</strong></td>
-<td>Normality and homogeneity of variances</td>
-<td>—</td>
-</tr>
-<tr class="even">
-<td><strong>2. t tests</strong></td>
-<td>Compare two groups</td>
-<td>Normal values (or large samples); independence</td>
-</tr>
-<tr class="odd">
-<td><strong>3. ANOVA</strong></td>
-<td>Compare groups in designs with one or more factors</td>
-<td>Normal residuals, equal variances (except Welch)</td>
-</tr>
-<tr class="even">
-<td><strong>4. Correlation</strong></td>
-<td>Linear association between pairs of variables</td>
-<td>Linear relationship, approximately normal variables</td>
-</tr>
-<tr class="odd">
-<td><strong>5. Regression</strong></td>
-<td>Linear model of a response</td>
-<td>Linear effects, normal residuals with constant variance</td>
-</tr>
-<tr class="even">
-<td><strong>6. GLM</strong></td>
-<td>Generalized linear model</td>
-<td>Distribution and link chosen for the response</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div id="parametric-1.-assumptions" class="section level4"
-number="7.2.15.3">
-<h4><span class="header-section-number">7.2.15.3</span> Parametric: 1.
-Assumptions</h4>
-<p>Checks normality within groups and equality of variances among groups
-before a t test or ANOVA, and shows whether a transformation helps. For
-ANOVA and regression, the assumptions apply to the residuals, not to the
-raw values. <strong>3. ANOVA</strong> and <strong>5. Regression</strong>
-check their own residuals, so use those checks for the final model.</p>
-<table>
-<colgroup>
-<col width="50%" />
-<col width="50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Parameter</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Variables</strong></td>
-<td>Numeric-Attribute variables to check.</td>
-</tr>
-<tr class="even">
-<td><strong>Groups</strong></td>
-<td>Optional factor: normality is tested within each level, and the
-homogeneity of variances among the levels.</td>
-</tr>
-<tr class="odd">
-<td><strong>Transformation</strong></td>
-<td><strong>Original values</strong>, <strong>log10</strong>,
-<strong>log(x+1)</strong>, <strong>Square root</strong>: check the
-assumptions on transformed values.</td>
-</tr>
-</tbody>
-</table>
-<p>Tables:</p>
-<ul>
-<li><strong>Normality (Shapiro-Wilk)</strong>: N, mean, SD, skewness, W
-and p for each variable and group. Tested only for 3 to 5000
-values.</li>
-<li><strong>Homogeneity of variances</strong>: three tests. Levene’s
-test centred on the median (Brown &amp; Forsythe, 1974) is robust and is
-the one used in the interpretation. Bartlett’s test is more powerful but
-also reacts to non-normality. The Fligner-Killeen test is
-rank-based.</li>
-</ul>
-<p>Plots: <strong>Q-Q plot</strong>, <strong>Histogram</strong>,
-<strong>Boxplot</strong>. Formal tests depend on sample size. With few
-observations they rarely detect real departures, and with many
-observations they flag departures too small to matter. Judge mainly from
-the Q-Q plot: points close to the line are consistent with normality,
-and curved ends indicate skewness or heavy tails.</p>
-</div>
-<div id="parametric-2.-t-tests" class="section level4"
-number="7.2.15.4">
-<h4><span class="header-section-number">7.2.15.4</span> Parametric: 2. t
-tests</h4>
-<p>Compares the mean of a variable between two groups, e.g. two zones or
-two seasons. <strong>Welch’s t test</strong> is the default because it
-remains valid when the variances differ and loses little power when they
-are equal. Use the <strong>Paired t test</strong> when the same units
-are measured in both groups, e.g. the same stations in two seasons.
-Pairing removes the variation among units, and analysing paired data as
-independent groups violates the independence assumption.</p>
-<table>
-<colgroup>
-<col width="50%" />
-<col width="50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Parameter</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Variables</strong></td>
-<td>One test per variable.</td>
-</tr>
-<tr class="even">
-<td><strong>Groups</strong>, <strong>Group 1</strong>, <strong>Group
-2</strong></td>
-<td>Factor and the two levels compared.</td>
-</tr>
-<tr class="odd">
-<td><strong>Test</strong></td>
-<td><strong>Welch’s t test</strong> (default, unequal variances
-allowed), <strong>Student’s t test</strong> (equal variances),
-<strong>Paired t test</strong> (the same units in both groups).</td>
-</tr>
-<tr class="even">
-<td><strong>Pairs</strong></td>
-<td>Paired test: factor identifying the pairs (e.g. station); each pair
-needs one observation in each group.</td>
-</tr>
-<tr class="odd">
-<td><strong>Alternative</strong></td>
-<td><strong>Two-sided</strong>, <strong>Group 1 greater</strong>,
-<strong>Group 1 less</strong>.</td>
-</tr>
-<tr class="even">
-<td><strong>Confidence level</strong></td>
-<td>Of the interval of the difference (0.95).</td>
-</tr>
-</tbody>
-</table>
-<p>Tables: <strong>Test results</strong> and
-<strong>Descriptives</strong>. <strong>Test results</strong> gives the
-means, the difference with its confidence interval, the statistic, df, p
-and an effect size. For independent groups, the effect size is Cohen’s
-d: the difference between the means in units of the pooled SD. For
-paired data, it is Cohen’s <span class="math inline">\(d_z\)</span>: the
-mean difference divided by the SD of the differences. By convention,
-values of about 0.2, 0.5 and 0.8 are small, medium and large. Plots:
-<strong>Boxplot</strong>, <strong>Mean and CI</strong>, <strong>Paired
-lines</strong> (paired test).</p>
-</div>
-<div id="parametric-3.-anova" class="section level4" number="7.2.15.5">
-<h4><span class="header-section-number">7.2.15.5</span> Parametric: 3.
-ANOVA</h4>
-<p>ANOVA tests whether the mean of a response differs among the levels
-of one or more factors. It splits the total variation among the terms of
-the design (factors, their interactions and nested terms) and tests each
-term against the appropriate error term. Enter the design exactly as it
-was sampled, e.g. sites nested in zones, all sampled in several seasons.
-The fixed/random and crossed/nested structure determines the denominator
-of each F. If a random or nested factor is left out, or entered as
-fixed, the terms above it are tested against the residual and look more
-significant than they are (pseudoreplication).</p>
-<table>
-<colgroup>
-<col width="50%" />
-<col width="50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Parameter</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Variables</strong></td>
-<td>Response variables (one analysis per variable).</td>
-</tr>
-<tr class="even">
-<td><strong>Method</strong></td>
-<td><strong>ANOVA</strong> or <strong>Welch’s ANOVA</strong> (one
-factor, the first of the design; unequal variances).</td>
-</tr>
-<tr class="odd">
-<td><strong>Design</strong></td>
-<td>Up to 4 factors, each <strong>Fixed</strong> (levels chosen on
-purpose: treatments, zones, seasons) or <strong>Random</strong> (levels
-representing a population: sites, blocks), and <strong>Not
-nested</strong> or nested <strong>in</strong> another factor (e.g. Site
-nested in Zone; a nested factor is treated as random). Crossed factors
-generate interactions.</td>
-</tr>
-<tr class="even">
-<td><strong>Exclude terms</strong></td>
-<td>Interaction or nested terms removed from the model; their variation
-is pooled with the residual (Underwood, 1997, usually for p &gt; 0.25).
-Needed when the design has no replication.</td>
-</tr>
-<tr class="odd">
-<td><strong>Sums of squares</strong></td>
-<td><strong>Type I (sequential)</strong> (default), <strong>Type
-II</strong>, <strong>Type III (partial)</strong>; equal in balanced
-designs.</td>
-</tr>
-<tr class="even">
-<td><strong>Fixed effects sum to zero</strong></td>
-<td>Rules of Cornfield &amp; Tukey (1956) for the expected mean squares
-of mixed models, as Underwood (1997) and the GAD R package (checked).
-Uncheck for the expected mean squares of SPSS and SAS proc GLM.</td>
-</tr>
-<tr class="odd">
-<td><strong>Post-hoc test</strong>, <strong>Post-hoc for</strong>,
-<strong>Within levels of</strong></td>
-<td><strong>Tukey HSD</strong> (Tukey-Kramer for unequal n),
-<strong>Student-Newman-Keuls (SNK)</strong> or <strong>None</strong>,
-for a fixed factor, optionally within each level of another factor (when
-the interaction is significant). The standard error comes from the mean
-square of the denominator of the term. Tukey HSD keeps the chance of any
-false positive among all the comparisons at alpha. SNK is more powerful
-but does not fully control that chance.</td>
-</tr>
-<tr class="even">
-<td><strong>Post-hoc correction</strong></td>
-<td>Welch’s ANOVA: correction of the pairwise Welch t tests
-(<strong>Holm</strong>, <strong>Benjamini-Hochberg (FDR)</strong>,
-<strong>Bonferroni</strong>, <strong>None</strong>).</td>
-</tr>
-</tbody>
-</table>
-<p>The F of each term uses the denominator given by its expected mean
-squares (EMS): e.g. a fixed factor crossed with a random factor is
-tested over their interaction, and a factor over the random factor
-nested in it. When no single mean square matches, a linear combination
-is used, with Satterthwaite degrees of freedom. With fixed factors only,
-every F is over the residual (classical ANOVA).</p>
-<p>Tables:</p>
-<ul>
-<li><strong>ANOVA table</strong>: df, sums of squares, mean squares, F,
-the denominator and its df, p, and partial eta squared (the sum of
-squares of the term divided by the sum of that term and the
-residual).</li>
-<li><strong>Expected mean squares</strong>.</li>
-<li><strong>Components of variation</strong>: how much each term
-contributes to the variability, e.g. to compare variation among sites
-with variation among zones.</li>
-<li><strong>Post-hoc comparisons</strong>.</li>
-<li><strong>Residual checks</strong>: Shapiro-Wilk on the residuals;
-Levene and Cochran’s C among the cells of the design, or among the
-levels of the largest term with replication. Cochran’s C assumes equal
-sample sizes.</li>
-<li><strong>Descriptives</strong>.</li>
-</ul>
-<p>Plots: <strong>Boxplot</strong>, <strong>Mean and CI</strong> (an
-interaction plot with two or more factors), <strong>Residuals vs
-fitted</strong>, <strong>Residual Q-Q</strong>.</p>
-<p>Read the table from the interactions down. A significant interaction
-means that the effect of one factor depends on the level of the other,
-so the main effects cannot be interpreted alone. In that case, compare
-the levels of one factor within each level of the other (<strong>Within
-levels of</strong>).</p>
-</div>
-<div id="parametric-4.-correlation" class="section level4"
-number="7.2.15.6">
-<h4><span class="header-section-number">7.2.15.6</span> Parametric: 4.
-Correlation</h4>
-<p>Pearson’s r measures the strength and direction of a linear
-relationship, from −1 to 1. <span class="math inline">\(r^2\)</span> is
-the proportion of variance shared by the two variables. The test is run
-for every pair of the selected <strong>Variables</strong>, and the
-p-values are adjusted for the number of pairs (<strong>p-value
-correction</strong>). Always look at the scatter plot. One outlier can
-create or hide a correlation, and a strong curved relationship can give
-r near 0. For monotonic but non-linear relationships, or data with
-outliers, use <strong>3. Rank correlation</strong> (Non-parametric). A
-correlation does not imply cause: both variables may depend on a third
-one (e.g. depth).</p>
-<p>Tables: <strong>Correlation tests</strong> (N, r, confidence
-interval, statistic, p, adjusted p; pairs with fewer than 4 complete
-observations are not tested) and <strong>Correlation matrix</strong>.
-Plots: <strong>Heatmap</strong> (* adjusted p &lt; alpha) and
-<strong>Scatter plot</strong> with the least-squares line.</p>
-</div>
-<div id="parametric-5.-regression" class="section level4"
-number="7.2.15.7">
-<h4><span class="header-section-number">7.2.15.7</span> Parametric: 5.
-Regression</h4>
-<p>Fits a linear model of a numeric response on numeric and factor
-predictors. Each coefficient is the expected change in the response for
-one unit of its predictor, with the other predictors held constant. For
-a factor, each coefficient is the difference from the first level. R²
-measures the fit to the same data. It is not an estimate of the error on
-new observations; for prediction, use the <a
-href="#supervised-algorithms">Supervised Algorithms</a>, which estimate
-that error by resampling.</p>
-<table>
-<colgroup>
-<col width="50%" />
-<col width="50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Parameter</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Response</strong></td>
-<td>Numeric-Attribute variable.</td>
-</tr>
-<tr class="even">
-<td><strong>Numeric predictors</strong>, <strong>Factor
-predictors</strong></td>
-<td>At least one predictor; factors are coded as contrasts with the
-first level.</td>
-</tr>
-<tr class="odd">
-<td><strong>Standardize numeric predictors</strong></td>
-<td>Mean 0 and SD 1, so that the coefficients are comparable (change of
-the response per SD of each predictor).</td>
-</tr>
-</tbody>
-</table>
-<p>Tables: <strong>Coefficients</strong> (estimate, SE, t, p, confidence
-interval), <strong>Model fit</strong> (N, observations excluded, R²,
-adjusted R², residual SE, F test, AIC), <strong>ANOVA
-(sequential)</strong>, <strong>Residual checks</strong> (Shapiro-Wilk;
-Breusch-Pagan for constant variance) and <strong>Collinearity
-(VIF)</strong> with 2 or more numeric predictors (&gt; 5 moderate, &gt;
-10 high). Plots: <strong>Fitted line</strong> (one numeric predictor),
-<strong>Observed vs fitted</strong>, <strong>Residuals vs
-fitted</strong>, <strong>Residual Q-Q</strong>, <strong>Cook’s
-distance</strong> (reference line at 4/n).</p>
-<p>Common problems:</p>
-<ul>
-<li>Correlated predictors (high VIF) make the coefficients unstable and
-their signs unreliable.</li>
-<li><strong>ANOVA (sequential)</strong> tests each term after the terms
-listed before it (numeric predictors first, then factors, in the order
-selected). When predictors are correlated, its results depend on that
-order.</li>
-<li>Observations with a large Cook’s distance strongly influence the
-fit. Check them before trusting the coefficients.</li>
-<li>The model describes the relationship only within the range of the
-observed predictors.</li>
-</ul>
-</div>
-<div id="parametric-6.-glm" class="section level4" number="7.2.15.8">
-<h4><span class="header-section-number">7.2.15.8</span> Parametric: 6.
-GLM</h4>
-<p>A generalized linear model extends the linear model to responses that
-are not normal and whose variance changes with the mean: counts,
-presence/absence, proportions and positive skewed values. The
-<strong>Family</strong> sets the distribution of the response (default
-<strong>Poisson</strong>). The <strong>Link</strong> relates the mean of
-the response to the linear combination of predictors; for example, a log
-link keeps predicted counts positive. Coefficients are on the scale of
-the link.</p>
-<table>
-<colgroup>
-<col width="33%" />
-<col width="33%" />
-<col width="33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Family</strong></th>
-<th>Response</th>
-<th><strong>Link</strong> (first = default)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Gaussian (normal)</strong></td>
-<td>Any continuous value</td>
-<td>identity, log, inverse</td>
-</tr>
-<tr class="even">
-<td><strong>Poisson (counts)</strong></td>
-<td>Counts (variance = mean)</td>
-<td>log, identity, sqrt</td>
-</tr>
-<tr class="odd">
-<td><strong>Quasi-Poisson (overdispersed counts)</strong></td>
-<td>Counts with variance &gt; mean</td>
-<td>log, identity, sqrt</td>
-</tr>
-<tr class="even">
-<td><strong>Negative binomial (overdispersed counts)</strong></td>
-<td>Counts with variance &gt; mean (<code>MASS::glm.nb</code>)</td>
-<td>log, identity, sqrt</td>
-</tr>
-<tr class="odd">
-<td><strong>Binomial (presence/absence, proportions)</strong></td>
-<td>Values between 0 and 1</td>
-<td>logit, probit, cloglog, log</td>
-</tr>
-<tr class="even">
-<td><strong>Quasi-binomial (overdispersed proportions)</strong></td>
-<td>Values between 0 and 1</td>
-<td>logit, probit, cloglog, log</td>
-</tr>
-<tr class="odd">
-<td><strong>Gamma (positive continuous)</strong></td>
-<td>Positive, right-skewed (biomass, concentrations)</td>
-<td>inverse, log, identity</td>
-</tr>
-<tr class="even">
-<td><strong>Inverse Gaussian (positive continuous)</strong></td>
-<td>Positive, right-skewed</td>
-<td>1/mu^2, inverse, log, identity</td>
-</tr>
-</tbody>
-</table>
-<p>The other options are <strong>Response</strong>, <strong>Numeric
-predictors</strong>, <strong>Factor predictors</strong>,
-<strong>Offset</strong> (a sampling effort such as area, volume or time,
-entered as log(offset), to model densities from counts) and
-<strong>Standardize numeric predictors</strong>. The response is checked
-against the family (e.g. non-negative integers for counts).</p>
-<p>Tables:</p>
-<ul>
-<li><strong>Coefficients</strong>: z or t tests and Wald confidence
-intervals. With log and logit links, exp(Estimate) gives rate ratios or
-odds ratios.</li>
-<li><strong>Model fit</strong>: null and residual deviance, deviance
-explained, Pearson dispersion and AIC, plus theta for the negative
-binomial.</li>
-<li>Tests of each term, made by dropping it from the full model:
-likelihood-ratio tests, or F tests for the families with an estimated
-dispersion.</li>
-</ul>
-<p>Plots: <strong>Fitted curve</strong> (one numeric predictor),
-<strong>Observed vs fitted</strong>, <strong>Residuals vs
-fitted</strong>, <strong>Residual Q-Q</strong>, <strong>Cook’s
-distance</strong>.</p>
-<p>Common problems:</p>
-<ul>
-<li><strong>Overdispersion.</strong> Abundance counts usually vary more
-than a Poisson distribution allows. The p-values are then too small. A
-Pearson dispersion above 1.5 in a Poisson or binomial model is reported
-as overdispersion; switch to quasi-Poisson or negative binomial for
-counts, or quasi-binomial for proportions.</li>
-<li><strong>Proportions.</strong> Proportions are fitted without the
-number of trials, so each observation counts as one trial and the
-binomial standard errors are not reliable. Prefer quasi-binomial, which
-estimates the dispersion from the data.</li>
-<li><strong>Unequal effort.</strong> When sampling effort differs among
-observations, use <strong>Offset</strong> instead of dividing the counts
-by the effort.</li>
-</ul>
-</div>
-<div id="non-parametric-tests" class="section level4" number="7.2.15.9">
-<h4><span class="header-section-number">7.2.15.9</span> Non-parametric
-tests</h4>
-<p>Rank-based tests replace the values by their ranks. They do not
-assume normality, are robust to outliers, and also work for ordinal
-values. The group tests check whether values in one group tend to be
-larger than in another. They compare medians only when the distributions
-have the same shape. They still assume independent observations, and
-with very small samples they have little power.</p>
-<table>
-<colgroup>
-<col width="33%" />
-<col width="33%" />
-<col width="33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Tab</th>
-<th>Tests</th>
-<th>Outputs</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>1. Two groups</strong></td>
-<td><strong>Mann-Whitney U (Wilcoxon rank-sum)</strong> for independent
-groups; <strong>Wilcoxon signed-rank (paired)</strong> with a
-<strong>Pairs</strong> factor. Options as in t tests.</td>
-<td>Medians, location difference and confidence interval, statistic, p,
-effect size <span class="math inline">\(r = \lvert
-Z\rvert/\sqrt{N}\)</span>; Boxplot, Mean and CI, Paired lines.</td>
-</tr>
-<tr class="even">
-<td><strong>2. Several groups</strong></td>
-<td><strong>Kruskal-Wallis</strong> (independent groups) or
-<strong>Friedman (blocks)</strong> (groups within
-<strong>Blocks</strong>, e.g. the same stations in each season;
-replicates in a block are averaged and blocks without every group are
-left out); <strong>Post-hoc correction</strong>.</td>
-<td>Kruskal-Wallis: H, df, p, epsilon squared (<span
-class="math inline">\(H/(n-1)\)</span>), pairwise Wilcoxon rank-sum
-tests. Friedman: chi-squared, p, Kendall’s W, pairwise Wilcoxon
-signed-rank tests paired by block. Boxplot, Mean and CI / Block
-lines.</td>
-</tr>
-<tr class="odd">
-<td><strong>3. Rank correlation</strong></td>
-<td><strong>Spearman</strong> or <strong>Kendall</strong> (preferred
-with many ties or small samples) for every pair, with <strong>p-value
-correction</strong>.</td>
-<td>As in 4. Correlation (the scatter plot has no fitted line).</td>
-</tr>
-<tr class="even">
-<td><strong>4. Contingency tables</strong></td>
-<td><strong>Chi-square</strong> (expected counts should be 5 or more;
-Yates correction for 2 × 2 tables) or <strong>Fisher’s exact
-test</strong>, between <strong>Factor 1</strong> and <strong>Factor
-2</strong>; <strong>Simulated p-value</strong> (Monte Carlo, 2000
-simulations).</td>
-<td>Test with Cramér’s V and the percentage of cells with expected
-counts below 5; observed and expected counts, standardized residuals,
-row percentages; plots of <strong>Proportions</strong> and
-<strong>Standardized residuals</strong> (|residual| &gt; 2: more or
-fewer observations than expected).</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div id="multivariate-tests" class="section level4" number="7.2.15.10">
-<h4><span class="header-section-number">7.2.15.10</span> Multivariate
-tests</h4>
-<p>These tests analyse many response variables at once, e.g. the
-abundances of all species, by comparing the distances between
-observations. The distance matrix is computed from the selected
-Numeric-Attribute variables, after an optional
-<strong>Transformation</strong> (<strong>None</strong>, <strong>Square
-root</strong>, <strong>Fourth root</strong>, <strong>log(x+1)</strong>,
-<strong>Presence/absence</strong>, <strong>Hellinger</strong>,
-<strong>Standardize (z-scores)</strong>), with a chosen
-<strong>Distance</strong> (<strong>Bray-Curtis</strong>,
-<strong>Euclidean</strong>, <strong>Jaccard (presence/absence)</strong>,
-<strong>Manhattan</strong>, <strong>Gower</strong>,
-<strong>Canberra</strong>, <strong>Kulczynski</strong>).</p>
-<p>The transformation and the distance define what “different” means,
-and the results can change with them. For example:</p>
-<ul>
-<li>Bray-Curtis on raw abundances is dominated by the most abundant
-species.</li>
-<li>Square-root and fourth-root transformations give more weight to the
-less abundant species.</li>
-<li>Presence/absence and Jaccard consider only which species occur.</li>
-<li>Euclidean distance suits standardized environmental variables. It is
-a poor choice for species abundances, because two samples that share
-many absences appear similar.</li>
-</ul>
-<p>P-values are obtained by permutation (<strong>Permutations</strong>,
-999 by default; <strong>Seed</strong> for reproducibility). The tests
-assume that observations are exchangeable under the null hypothesis, not
-that they are normal.</p>
-</div>
-<div id="multivariate-1.-permanova" class="section level4"
-number="7.2.15.11">
-<h4><span class="header-section-number">7.2.15.11</span> Multivariate:
-1. PERMANOVA</h4>
-<p>Permutational multivariate analysis of variance (Anderson, 2001), as
-implemented in PERMANOVA+ (Anderson et al., 2008), is the multivariate
-counterpart of <strong>3. ANOVA</strong>. It splits the variation among
-samples, measured in the chosen distance, among the terms of the design,
-and tests whether the group centroids differ. It accepts the same kinds
-of designs as ANOVA, and the same advice applies: enter the design as it
-was sampled.</p>
-<table>
-<colgroup>
-<col width="50%" />
-<col width="50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Parameter</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Design</strong>, <strong>Exclude terms</strong>,
-<strong>Fixed effects sum to zero</strong></td>
-<td>As in 3. ANOVA (up to 4 fixed or random factors, crossed or
-nested).</td>
-</tr>
-<tr class="even">
-<td><strong>Sums of squares</strong></td>
-<td><strong>Type III (partial)</strong> (default), <strong>Type I
-(sequential)</strong>, <strong>Type II</strong>.</td>
-</tr>
-<tr class="odd">
-<td><strong>Permutation</strong></td>
-<td><strong>Residuals, reduced model</strong> (default; best power in
-multi-factor designs), <strong>Raw data</strong> (exact for one-way
-designs; recommended with fewer than 4 replicates per cell),
-<strong>Residuals, full model</strong>. The units permuted for each test
-are the cells of its denominator term.</td>
-</tr>
-<tr class="even">
-<td><strong>Monte Carlo p-values</strong></td>
-<td>P(MC) from the asymptotic permutation distribution (Anderson &amp;
-Robinson, 2003), for tests with few unique permutations (&lt; 100).</td>
-</tr>
-<tr class="odd">
-<td><strong>Covariates</strong></td>
-<td>Optional numeric covariates from a Datalist with the same
-observations, fitted before the factors (use Type I).</td>
-</tr>
-<tr class="even">
-<td><strong>Pair-wise tests</strong>, <strong>Within levels
-of</strong></td>
-<td>Pseudo-t tests between every pair of levels of a factor, optionally
-within the levels of another factor; no correction for multiple tests
-(as in PERMANOVA+).</td>
-</tr>
-<tr class="odd">
-<td><strong>PERMDISP</strong>, <strong>Deviations from</strong></td>
-<td>Test of the homogeneity of multivariate dispersions among the levels
-of a factor (Anderson, 2006), from the <strong>Centroid</strong> or the
-<strong>Spatial median</strong>.</td>
-</tr>
-<tr class="even">
-<td><strong>Pseudo-F2 (heterogeneous dispersions)</strong></td>
-<td>Test of the centroids allowing different dispersions (Anderson et
-al., 2017); one fixed factor, no covariates.</td>
-</tr>
-</tbody>
-</table>
-<p>Tables: <strong>PERMANOVA table</strong> (df, SS, MS, pseudo-F, p
-(perm), number of unique permutations, p (MC)), <strong>Expected mean
-squares</strong>, <strong>Components of variation</strong> (S() for
-fixed and V() for random terms, and their square roots in distance
-units), <strong>Pair-wise tests</strong> and <strong>Average
-dissimilarity within groups</strong>, <strong>PERMDISP</strong> (with
-group means and pair-wise tests) and <strong>Pseudo-F2</strong>. Plots:
-<strong>PCO of the samples</strong>, <strong>Distances among
-centroids</strong>, <strong>Residual PCO (effects removed)</strong>
-(after removing the selected <strong>Terms</strong>), <strong>Components
-of variation</strong>, <strong>PERMDISP distances</strong>.</p>
-<div class="callout-note">
-<p>PERMANOVA is sensitive to differences in dispersion, especially in
-unbalanced designs. When PERMDISP is significant, a significant
-PERMANOVA term may reflect differences in dispersion and/or in
-location.</p>
-</div>
-</div>
-<div id="multivariate-2.-anosim" class="section level4"
-number="7.2.15.12">
-<h4><span class="header-section-number">7.2.15.12</span> Multivariate:
-2. ANOSIM</h4>
-<p>Analysis of similarities (Clarke, 1993) tests whether observations
-are more similar within the levels of a <strong>Groups</strong> factor
-than between them. It compares the ranks of the dissimilarities between
-groups with the ranks within groups. It handles one factor only; use
-PERMANOVA for designs with several factors. Pairwise ANOSIM tests
-compare every pair of groups, with a <strong>Pairwise
-correction</strong>.</p>
-<p>R ranges from −1 to 1. Near 1, the groups are well separated; near 0,
-there is no separation. Following Clarke &amp; Gorley (2001), the
-interpretation describes R &gt; 0.75 as well separated, R &gt; 0.5 as
-separated with some overlap, R &gt; 0.25 as overlapping but
-distinguishable, and lower values as barely separable. With many
-observations, a small R can be significant, so interpret R and not only
-p. Like PERMANOVA, ANOSIM also responds to differences in dispersion
-among groups.</p>
-<p>Tables: <strong>Global test</strong> and <strong>Pairwise
-tests</strong>. Plot: <strong>Ranked dissimilarities</strong> within and
-between groups.</p>
-</div>
-<div id="multivariate-3.-mantel" class="section level4"
-number="7.2.15.13">
-<h4><span class="header-section-number">7.2.15.13</span> Multivariate:
-3. Mantel</h4>
-<p>The Mantel test (Mantel, 1967) asks whether two distance matrices are
-correlated: are observations that are far apart in one matrix (e.g. in
-species composition) also far apart in the other (e.g. in environment or
-in space)? It suits questions that are naturally about distances, such
-as whether community dissimilarity increases with geographic distance.
-The Mantel r is a correlation between distances, not between the
-original variables, and it is usually small even for clear
-relationships.</p>
-<p>Matrix X comes from the selected variables of the Datalist.
-<strong>Matrix Y</strong> comes from the <strong>Geographic
-distance</strong> between the observations (Coords-Attribute) or from
-<strong>Another Datalist</strong> (<strong>Datalist Y</strong>, all its
-numeric variables, with its own <strong>Transformation</strong> and
-<strong>Distance</strong>; <strong>Standardize</strong> and
-<strong>Euclidean</strong> by default). <strong>Control (partial
-Mantel)</strong> adds a third matrix (geographic distance or
-<strong>Datalist Z</strong>) whose effect is removed, e.g. community ×
-environment controlling for distance. <strong>Correlation</strong>:
-<strong>Pearson</strong> or <strong>Spearman</strong>.</p>
-<p>The geographic distance is the great-circle distance in km when the
-first two coordinate columns look like longitude and latitude in
-degrees, and the Euclidean distance otherwise. Observations are matched
-by ID across the matrices (at least 5 in common). Table: <strong>Mantel
-test</strong> (r, p (perm), N). Plot: <strong>Distance
-scatter</strong>.</p>
-</div>
+<p>Hypothesis tests on the variables of a Datalist: assumptions, t
+tests, ANOVA, correlation, regression, GLM, non-parametric tests,
+PERMANOVA, ANOSIM and Mantel. The tool is opened from this menu and is
+described in its own section, <a href="#classic-statistics">Classic
+Statistics</a>.</p>
 </div>
 <div id="datalist-manager" class="section level3" number="7.2.16">
 <h3><span class="header-section-number">7.2.16</span> Datalist
@@ -6528,6 +5336,797 @@ other components are R attributes of it:</p>
 <p>Replace the file name in <code>readRDS</code> with the path of your
 savepoint, and “datalist_name” and “model_name” with the names of a
 saved Datalist and model.</p>
+</div>
+</div>
+<div id="classic-statistics" class="section level2" number="7.11">
+<h2><span class="header-section-number">7.11</span> Classic
+Statistics</h2>
+<p><em>Opened from</em> <strong><em>Options</em></strong> <em>(item 15
+of the cog menu).</em></p>
+<p>Classic Statistics runs standard hypothesis tests on the variables of
+a Datalist. The tests answer questions such as: do the groups of a
+sampling design differ (e.g. zones and seasons)? Are two variables
+related? How does a response depend on a set of predictors? Use them to
+test hypotheses planned with the sampling design, or to check patterns
+found with the descriptive and machine-learning tools. Results are not
+saved in the Datalist, so download the tables and plots you need.</p>
+<p>A p-value is the probability of a result at least as extreme as the
+one observed if the null hypothesis (no difference, no association) were
+true. It is not the probability that the hypothesis is true, and it does
+not measure the size of an effect: with large samples, trivial
+differences become significant. Read the p-value together with the
+effect size and the confidence interval that each test reports.</p>
+<div class="callout-important">
+<p>Three points apply to every tab:</p>
+<ul>
+<li><strong>Independence.</strong> All tests assume independent
+observations, except where the design accounts for the dependence
+(pairs, blocks, random or nested factors). Repeated samples from the
+same station, or samples close in space or time, are not independent
+replicates. Analysing them as if they were makes the p-values too small.
+Declare the structure in the design whenever the tab allows it.</li>
+<li><strong>Multiple tests.</strong> The tabs that accept several
+variables run one test per variable, with no correction across
+variables. With 20 variables tested at alpha = 0.05, about one is
+expected to be significant by chance. Corrections are applied only
+within a test: to the pairs of variables in the two correlation tabs,
+and to the pairwise comparisons after Welch’s ANOVA, Kruskal-Wallis,
+Friedman and ANOSIM.</li>
+<li><strong>Missing values.</strong> Each test uses only the
+observations without missing values in the variables and factors
+involved, so N can differ between tests.</li>
+</ul>
+</div>
+<div id="setup-and-results" class="section level3" number="7.11.1">
+<h3><span class="header-section-number">7.11.1</span> Setup and
+results</h3>
+<p><strong>Setup</strong> selects the <strong>Datalist</strong> (only
+Datalists with numeric variables are listed) and the
+<strong>Significance level</strong> (alpha, default 0.05) used to
+interpret the p-values. It also shows the number of observations,
+numeric variables and factors. The tests are in three groups of tabs:
+<strong>Parametric</strong>, <strong>Non-parametric</strong> and
+<strong>Multivariate</strong>. Within each group, the tabs follow the
+usual order of an analysis: check assumptions, compare groups, relate
+variables, then fit models. Each tab has:</p>
+<ul>
+<li>a <strong>Parameters</strong> box with the options and the
+<strong>RUN</strong> button;</li>
+<li>a <strong>Results</strong> box with <strong>Tables</strong> /
+<strong>Plots</strong>, a <strong>Table</strong> or
+<strong>Plot</strong> selector, the <strong>Variables</strong> (or
+<strong>Terms</strong>) to show, <strong>Base size</strong>, and the
+<strong>Download table</strong> / <strong>Download plot</strong> links.
+A green box above the results gives a short interpretation, with notes
+on anything that could not be computed.</li>
+</ul>
+<p>Results are cleared when another Datalist is selected. The
+<strong>?</strong> next to the title opens a summary of every tab, with
+references.</p>
+</div>
+<div id="parametric-tests" class="section level3" number="7.11.2">
+<h3><span class="header-section-number">7.11.2</span> Parametric
+tests</h3>
+<p>Parametric tests assume a distribution for the data, usually normal
+residuals with equal variances among groups, and test means or model
+coefficients. When these assumptions hold, they are more powerful than
+rank-based tests. With moderate, balanced samples, t tests and ANOVA
+tolerate moderate non-normality. Unequal variances are a more serious
+problem, especially when the group sizes also differ. Start with
+<strong>1. Assumptions</strong>. If the assumptions fail, try a
+transformation, Welch’s versions of the tests, or the non-parametric
+tests.</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tab</th>
+<th>Purpose</th>
+<th>Main assumptions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Assumptions</strong></td>
+<td>Normality and homogeneity of variances</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><strong>2. t tests</strong></td>
+<td>Compare two groups</td>
+<td>Normal values (or large samples); independence</td>
+</tr>
+<tr class="odd">
+<td><strong>3. ANOVA</strong></td>
+<td>Compare groups in designs with one or more factors</td>
+<td>Normal residuals, equal variances (except Welch)</td>
+</tr>
+<tr class="even">
+<td><strong>4. Correlation</strong></td>
+<td>Linear association between pairs of variables</td>
+<td>Linear relationship, approximately normal variables</td>
+</tr>
+<tr class="odd">
+<td><strong>5. Regression</strong></td>
+<td>Linear model of a response</td>
+<td>Linear effects, normal residuals with constant variance</td>
+</tr>
+<tr class="even">
+<td><strong>6. GLM</strong></td>
+<td>Generalized linear model</td>
+<td>Distribution and link chosen for the response</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="parametric-1.-assumptions" class="section level3"
+number="7.11.3">
+<h3><span class="header-section-number">7.11.3</span> Parametric: 1.
+Assumptions</h3>
+<p>Checks normality within groups and equality of variances among groups
+before a t test or ANOVA, and shows whether a transformation helps. For
+ANOVA and regression, the assumptions apply to the residuals, not to the
+raw values. <strong>3. ANOVA</strong> and <strong>5. Regression</strong>
+check their own residuals, so use those checks for the final model.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Variables</strong></td>
+<td>Numeric-Attribute variables to check.</td>
+</tr>
+<tr class="even">
+<td><strong>Groups</strong></td>
+<td>Optional factor: normality is tested within each level, and the
+homogeneity of variances among the levels.</td>
+</tr>
+<tr class="odd">
+<td><strong>Transformation</strong></td>
+<td><strong>Original values</strong>, <strong>log10</strong>,
+<strong>log(x+1)</strong>, <strong>Square root</strong>: check the
+assumptions on transformed values.</td>
+</tr>
+</tbody>
+</table>
+<p>Tables:</p>
+<ul>
+<li><strong>Normality (Shapiro-Wilk)</strong>: N, mean, SD, skewness, W
+and p for each variable and group. Tested only for 3 to 5000
+values.</li>
+<li><strong>Homogeneity of variances</strong>: three tests. Levene’s
+test centred on the median (Brown &amp; Forsythe, 1974) is robust and is
+the one used in the interpretation. Bartlett’s test is more powerful but
+also reacts to non-normality. The Fligner-Killeen test is
+rank-based.</li>
+</ul>
+<p>Plots: <strong>Q-Q plot</strong>, <strong>Histogram</strong>,
+<strong>Boxplot</strong>. Formal tests depend on sample size. With few
+observations they rarely detect real departures, and with many
+observations they flag departures too small to matter. Judge mainly from
+the Q-Q plot: points close to the line are consistent with normality,
+and curved ends indicate skewness or heavy tails.</p>
+</div>
+<div id="parametric-2.-t-tests" class="section level3" number="7.11.4">
+<h3><span class="header-section-number">7.11.4</span> Parametric: 2. t
+tests</h3>
+<p>Compares the mean of a variable between two groups, e.g. two zones or
+two seasons. <strong>Welch’s t test</strong> is the default because it
+remains valid when the variances differ and loses little power when they
+are equal. Use the <strong>Paired t test</strong> when the same units
+are measured in both groups, e.g. the same stations in two seasons.
+Pairing removes the variation among units, and analysing paired data as
+independent groups violates the independence assumption.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Variables</strong></td>
+<td>One test per variable.</td>
+</tr>
+<tr class="even">
+<td><strong>Groups</strong>, <strong>Group 1</strong>, <strong>Group
+2</strong></td>
+<td>Factor and the two levels compared.</td>
+</tr>
+<tr class="odd">
+<td><strong>Test</strong></td>
+<td><strong>Welch’s t test</strong> (default, unequal variances
+allowed), <strong>Student’s t test</strong> (equal variances),
+<strong>Paired t test</strong> (the same units in both groups).</td>
+</tr>
+<tr class="even">
+<td><strong>Pairs</strong></td>
+<td>Paired test: factor identifying the pairs (e.g. station); each pair
+needs one observation in each group.</td>
+</tr>
+<tr class="odd">
+<td><strong>Alternative</strong></td>
+<td><strong>Two-sided</strong>, <strong>Group 1 greater</strong>,
+<strong>Group 1 less</strong>.</td>
+</tr>
+<tr class="even">
+<td><strong>Confidence level</strong></td>
+<td>Of the interval of the difference (0.95).</td>
+</tr>
+</tbody>
+</table>
+<p>Tables: <strong>Test results</strong> and
+<strong>Descriptives</strong>. <strong>Test results</strong> gives the
+means, the difference with its confidence interval, the statistic, df, p
+and an effect size. For independent groups, the effect size is Cohen’s
+d: the difference between the means in units of the pooled SD. For
+paired data, it is Cohen’s <span class="math inline">\(d_z\)</span>: the
+mean difference divided by the SD of the differences. By convention,
+values of about 0.2, 0.5 and 0.8 are small, medium and large. Plots:
+<strong>Boxplot</strong>, <strong>Mean and CI</strong>, <strong>Paired
+lines</strong> (paired test).</p>
+</div>
+<div id="parametric-3.-anova" class="section level3" number="7.11.5">
+<h3><span class="header-section-number">7.11.5</span> Parametric: 3.
+ANOVA</h3>
+<p>ANOVA tests whether the mean of a response differs among the levels
+of one or more factors. It splits the total variation among the terms of
+the design (factors, their interactions and nested terms) and tests each
+term against the appropriate error term. Enter the design exactly as it
+was sampled, e.g. sites nested in zones, all sampled in several seasons.
+The fixed/random and crossed/nested structure determines the denominator
+of each F. If a random or nested factor is left out, or entered as
+fixed, the terms above it are tested against the residual and look more
+significant than they are (pseudoreplication).</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Variables</strong></td>
+<td>Response variables (one analysis per variable).</td>
+</tr>
+<tr class="even">
+<td><strong>Method</strong></td>
+<td><strong>ANOVA</strong> or <strong>Welch’s ANOVA</strong> (one
+factor, the first of the design; unequal variances).</td>
+</tr>
+<tr class="odd">
+<td><strong>Design</strong></td>
+<td>Up to 4 factors, each <strong>Fixed</strong> (levels chosen on
+purpose: treatments, zones, seasons) or <strong>Random</strong> (levels
+representing a population: sites, blocks), and <strong>Not
+nested</strong> or nested <strong>in</strong> another factor (e.g. Site
+nested in Zone; a nested factor is treated as random). Crossed factors
+generate interactions.</td>
+</tr>
+<tr class="even">
+<td><strong>Exclude terms</strong></td>
+<td>Interaction or nested terms removed from the model; their variation
+is pooled with the residual (Underwood, 1997, usually for p &gt; 0.25).
+Needed when the design has no replication.</td>
+</tr>
+<tr class="odd">
+<td><strong>Sums of squares</strong></td>
+<td><strong>Type I (sequential)</strong> (default), <strong>Type
+II</strong>, <strong>Type III (partial)</strong>; equal in balanced
+designs.</td>
+</tr>
+<tr class="even">
+<td><strong>Fixed effects sum to zero</strong></td>
+<td>Rules of Cornfield &amp; Tukey (1956) for the expected mean squares
+of mixed models, as Underwood (1997) and the GAD R package (checked).
+Uncheck for the expected mean squares of SPSS and SAS proc GLM.</td>
+</tr>
+<tr class="odd">
+<td><strong>Post-hoc test</strong>, <strong>Post-hoc for</strong>,
+<strong>Within levels of</strong></td>
+<td><strong>Tukey HSD</strong> (Tukey-Kramer for unequal n),
+<strong>Student-Newman-Keuls (SNK)</strong> or <strong>None</strong>,
+for a fixed factor, optionally within each level of another factor (when
+the interaction is significant). The standard error comes from the mean
+square of the denominator of the term. Tukey HSD keeps the chance of any
+false positive among all the comparisons at alpha. SNK is more powerful
+but does not fully control that chance.</td>
+</tr>
+<tr class="even">
+<td><strong>Post-hoc correction</strong></td>
+<td>Welch’s ANOVA: correction of the pairwise Welch t tests
+(<strong>Holm</strong>, <strong>Benjamini-Hochberg (FDR)</strong>,
+<strong>Bonferroni</strong>, <strong>None</strong>).</td>
+</tr>
+</tbody>
+</table>
+<p>The F of each term uses the denominator given by its expected mean
+squares (EMS): e.g. a fixed factor crossed with a random factor is
+tested over their interaction, and a factor over the random factor
+nested in it. When no single mean square matches, a linear combination
+is used, with Satterthwaite degrees of freedom. With fixed factors only,
+every F is over the residual (classical ANOVA).</p>
+<p>Tables:</p>
+<ul>
+<li><strong>ANOVA table</strong>: df, sums of squares, mean squares, F,
+the denominator and its df, p, and partial eta squared (the sum of
+squares of the term divided by the sum of that term and the
+residual).</li>
+<li><strong>Expected mean squares</strong>.</li>
+<li><strong>Components of variation</strong>: how much each term
+contributes to the variability, e.g. to compare variation among sites
+with variation among zones.</li>
+<li><strong>Post-hoc comparisons</strong>.</li>
+<li><strong>Residual checks</strong>: Shapiro-Wilk on the residuals;
+Levene and Cochran’s C among the cells of the design, or among the
+levels of the largest term with replication. Cochran’s C assumes equal
+sample sizes.</li>
+<li><strong>Descriptives</strong>.</li>
+</ul>
+<p>Plots: <strong>Boxplot</strong>, <strong>Mean and CI</strong> (an
+interaction plot with two or more factors), <strong>Residuals vs
+fitted</strong>, <strong>Residual Q-Q</strong>.</p>
+<p>Read the table from the interactions down. A significant interaction
+means that the effect of one factor depends on the level of the other,
+so the main effects cannot be interpreted alone. In that case, compare
+the levels of one factor within each level of the other (<strong>Within
+levels of</strong>).</p>
+</div>
+<div id="parametric-4.-correlation" class="section level3"
+number="7.11.6">
+<h3><span class="header-section-number">7.11.6</span> Parametric: 4.
+Correlation</h3>
+<p>Pearson’s r measures the strength and direction of a linear
+relationship, from −1 to 1. <span class="math inline">\(r^2\)</span> is
+the proportion of variance shared by the two variables. The test is run
+for every pair of the selected <strong>Variables</strong>, and the
+p-values are adjusted for the number of pairs (<strong>p-value
+correction</strong>). Always look at the scatter plot. One outlier can
+create or hide a correlation, and a strong curved relationship can give
+r near 0. For monotonic but non-linear relationships, or data with
+outliers, use <strong>3. Rank correlation</strong> (Non-parametric). A
+correlation does not imply cause: both variables may depend on a third
+one (e.g. depth).</p>
+<p>Tables: <strong>Correlation tests</strong> (N, r, confidence
+interval, statistic, p, adjusted p; pairs with fewer than 4 complete
+observations are not tested) and <strong>Correlation matrix</strong>.
+Plots: <strong>Heatmap</strong> (* adjusted p &lt; alpha) and
+<strong>Scatter plot</strong> with the least-squares line.</p>
+</div>
+<div id="parametric-5.-regression" class="section level3"
+number="7.11.7">
+<h3><span class="header-section-number">7.11.7</span> Parametric: 5.
+Regression</h3>
+<p>Fits a linear model of a numeric response on numeric and factor
+predictors. Each coefficient is the expected change in the response for
+one unit of its predictor, with the other predictors held constant. For
+a factor, each coefficient is the difference from the first level. R²
+measures the fit to the same data. It is not an estimate of the error on
+new observations; for prediction, use the <a
+href="#supervised-algorithms">Supervised Algorithms</a>, which estimate
+that error by resampling.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Response</strong></td>
+<td>Numeric-Attribute variable.</td>
+</tr>
+<tr class="even">
+<td><strong>Numeric predictors</strong>, <strong>Factor
+predictors</strong></td>
+<td>At least one predictor; factors are coded as contrasts with the
+first level.</td>
+</tr>
+<tr class="odd">
+<td><strong>Standardize numeric predictors</strong></td>
+<td>Mean 0 and SD 1, so that the coefficients are comparable (change of
+the response per SD of each predictor).</td>
+</tr>
+</tbody>
+</table>
+<p>Tables: <strong>Coefficients</strong> (estimate, SE, t, p, confidence
+interval), <strong>Model fit</strong> (N, observations excluded, R²,
+adjusted R², residual SE, F test, AIC), <strong>ANOVA
+(sequential)</strong>, <strong>Residual checks</strong> (Shapiro-Wilk;
+Breusch-Pagan for constant variance) and <strong>Collinearity
+(VIF)</strong> with 2 or more numeric predictors (&gt; 5 moderate, &gt;
+10 high). Plots: <strong>Fitted line</strong> (one numeric predictor),
+<strong>Observed vs fitted</strong>, <strong>Residuals vs
+fitted</strong>, <strong>Residual Q-Q</strong>, <strong>Cook’s
+distance</strong> (reference line at 4/n).</p>
+<p>Common problems:</p>
+<ul>
+<li>Correlated predictors (high VIF) make the coefficients unstable and
+their signs unreliable.</li>
+<li><strong>ANOVA (sequential)</strong> tests each term after the terms
+listed before it (numeric predictors first, then factors, in the order
+selected). When predictors are correlated, its results depend on that
+order.</li>
+<li>Observations with a large Cook’s distance strongly influence the
+fit. Check them before trusting the coefficients.</li>
+<li>The model describes the relationship only within the range of the
+observed predictors.</li>
+</ul>
+</div>
+<div id="parametric-6.-glm" class="section level3" number="7.11.8">
+<h3><span class="header-section-number">7.11.8</span> Parametric: 6.
+GLM</h3>
+<p>A generalized linear model extends the linear model to responses that
+are not normal and whose variance changes with the mean: counts,
+presence/absence, proportions and positive skewed values. The
+<strong>Family</strong> sets the distribution of the response (default
+<strong>Poisson</strong>). The <strong>Link</strong> relates the mean of
+the response to the linear combination of predictors; for example, a log
+link keeps predicted counts positive. Coefficients are on the scale of
+the link.</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Family</strong></th>
+<th>Response</th>
+<th><strong>Link</strong> (first = default)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Gaussian (normal)</strong></td>
+<td>Any continuous value</td>
+<td>identity, log, inverse</td>
+</tr>
+<tr class="even">
+<td><strong>Poisson (counts)</strong></td>
+<td>Counts (variance = mean)</td>
+<td>log, identity, sqrt</td>
+</tr>
+<tr class="odd">
+<td><strong>Quasi-Poisson (overdispersed counts)</strong></td>
+<td>Counts with variance &gt; mean</td>
+<td>log, identity, sqrt</td>
+</tr>
+<tr class="even">
+<td><strong>Negative binomial (overdispersed counts)</strong></td>
+<td>Counts with variance &gt; mean (<code>MASS::glm.nb</code>)</td>
+<td>log, identity, sqrt</td>
+</tr>
+<tr class="odd">
+<td><strong>Binomial (presence/absence, proportions)</strong></td>
+<td>Values between 0 and 1</td>
+<td>logit, probit, cloglog, log</td>
+</tr>
+<tr class="even">
+<td><strong>Quasi-binomial (overdispersed proportions)</strong></td>
+<td>Values between 0 and 1</td>
+<td>logit, probit, cloglog, log</td>
+</tr>
+<tr class="odd">
+<td><strong>Gamma (positive continuous)</strong></td>
+<td>Positive, right-skewed (biomass, concentrations)</td>
+<td>inverse, log, identity</td>
+</tr>
+<tr class="even">
+<td><strong>Inverse Gaussian (positive continuous)</strong></td>
+<td>Positive, right-skewed</td>
+<td>1/mu^2, inverse, log, identity</td>
+</tr>
+</tbody>
+</table>
+<p>The other options are <strong>Response</strong>, <strong>Numeric
+predictors</strong>, <strong>Factor predictors</strong>,
+<strong>Offset</strong> (a sampling effort such as area, volume or time,
+entered as log(offset), to model densities from counts) and
+<strong>Standardize numeric predictors</strong>. The response is checked
+against the family (e.g. non-negative integers for counts).</p>
+<p>Tables:</p>
+<ul>
+<li><strong>Coefficients</strong>: z or t tests and Wald confidence
+intervals. With log and logit links, exp(Estimate) gives rate ratios or
+odds ratios.</li>
+<li><strong>Model fit</strong>: null and residual deviance, deviance
+explained, Pearson dispersion and AIC, plus theta for the negative
+binomial.</li>
+<li>Tests of each term, made by dropping it from the full model:
+likelihood-ratio tests, or F tests for the families with an estimated
+dispersion.</li>
+</ul>
+<p>Plots: <strong>Fitted curve</strong> (one numeric predictor),
+<strong>Observed vs fitted</strong>, <strong>Residuals vs
+fitted</strong>, <strong>Residual Q-Q</strong>, <strong>Cook’s
+distance</strong>.</p>
+<p>Common problems:</p>
+<ul>
+<li><strong>Overdispersion.</strong> Abundance counts usually vary more
+than a Poisson distribution allows. The p-values are then too small. A
+Pearson dispersion above 1.5 in a Poisson or binomial model is reported
+as overdispersion; switch to quasi-Poisson or negative binomial for
+counts, or quasi-binomial for proportions.</li>
+<li><strong>Proportions.</strong> Proportions are fitted without the
+number of trials, so each observation counts as one trial and the
+binomial standard errors are not reliable. Prefer quasi-binomial, which
+estimates the dispersion from the data.</li>
+<li><strong>Unequal effort.</strong> When sampling effort differs among
+observations, use <strong>Offset</strong> instead of dividing the counts
+by the effort.</li>
+</ul>
+</div>
+<div id="non-parametric-tests" class="section level3" number="7.11.9">
+<h3><span class="header-section-number">7.11.9</span> Non-parametric
+tests</h3>
+<p>Rank-based tests replace the values by their ranks. They do not
+assume normality, are robust to outliers, and also work for ordinal
+values. The group tests check whether values in one group tend to be
+larger than in another. They compare medians only when the distributions
+have the same shape. They still assume independent observations, and
+with very small samples they have little power.</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tab</th>
+<th>Tests</th>
+<th>Outputs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1. Two groups</strong></td>
+<td><strong>Mann-Whitney U (Wilcoxon rank-sum)</strong> for independent
+groups; <strong>Wilcoxon signed-rank (paired)</strong> with a
+<strong>Pairs</strong> factor. Options as in t tests.</td>
+<td>Medians, location difference and confidence interval, statistic, p,
+effect size <span class="math inline">\(r = \lvert
+Z\rvert/\sqrt{N}\)</span>; Boxplot, Mean and CI, Paired lines.</td>
+</tr>
+<tr class="even">
+<td><strong>2. Several groups</strong></td>
+<td><strong>Kruskal-Wallis</strong> (independent groups) or
+<strong>Friedman (blocks)</strong> (groups within
+<strong>Blocks</strong>, e.g. the same stations in each season;
+replicates in a block are averaged and blocks without every group are
+left out); <strong>Post-hoc correction</strong>.</td>
+<td>Kruskal-Wallis: H, df, p, epsilon squared (<span
+class="math inline">\(H/(n-1)\)</span>), pairwise Wilcoxon rank-sum
+tests. Friedman: chi-squared, p, Kendall’s W, pairwise Wilcoxon
+signed-rank tests paired by block. Boxplot, Mean and CI / Block
+lines.</td>
+</tr>
+<tr class="odd">
+<td><strong>3. Rank correlation</strong></td>
+<td><strong>Spearman</strong> or <strong>Kendall</strong> (preferred
+with many ties or small samples) for every pair, with <strong>p-value
+correction</strong>.</td>
+<td>As in 4. Correlation (the scatter plot has no fitted line).</td>
+</tr>
+<tr class="even">
+<td><strong>4. Contingency tables</strong></td>
+<td><strong>Chi-square</strong> (expected counts should be 5 or more;
+Yates correction for 2 × 2 tables) or <strong>Fisher’s exact
+test</strong>, between <strong>Factor 1</strong> and <strong>Factor
+2</strong>; <strong>Simulated p-value</strong> (Monte Carlo, 2000
+simulations).</td>
+<td>Test with Cramér’s V and the percentage of cells with expected
+counts below 5; observed and expected counts, standardized residuals,
+row percentages; plots of <strong>Proportions</strong> and
+<strong>Standardized residuals</strong> (|residual| &gt; 2: more or
+fewer observations than expected).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="multivariate-tests" class="section level3" number="7.11.10">
+<h3><span class="header-section-number">7.11.10</span> Multivariate
+tests</h3>
+<p>These tests analyse many response variables at once, e.g. the
+abundances of all species, by comparing the distances between
+observations. The distance matrix is computed from the selected
+Numeric-Attribute variables, after an optional
+<strong>Transformation</strong> (<strong>None</strong>, <strong>Square
+root</strong>, <strong>Fourth root</strong>, <strong>log(x+1)</strong>,
+<strong>Presence/absence</strong>, <strong>Hellinger</strong>,
+<strong>Standardize (z-scores)</strong>), with a chosen
+<strong>Distance</strong> (<strong>Bray-Curtis</strong>,
+<strong>Euclidean</strong>, <strong>Jaccard (presence/absence)</strong>,
+<strong>Manhattan</strong>, <strong>Gower</strong>,
+<strong>Canberra</strong>, <strong>Kulczynski</strong>).</p>
+<p>The transformation and the distance define what “different” means,
+and the results can change with them. For example:</p>
+<ul>
+<li>Bray-Curtis on raw abundances is dominated by the most abundant
+species.</li>
+<li>Square-root and fourth-root transformations give more weight to the
+less abundant species.</li>
+<li>Presence/absence and Jaccard consider only which species occur.</li>
+<li>Euclidean distance suits standardized environmental variables. It is
+a poor choice for species abundances, because two samples that share
+many absences appear similar.</li>
+</ul>
+<p>P-values are obtained by permutation (<strong>Permutations</strong>,
+999 by default; <strong>Seed</strong> for reproducibility). The tests
+assume that observations are exchangeable under the null hypothesis, not
+that they are normal.</p>
+</div>
+<div id="multivariate-1.-permanova" class="section level3"
+number="7.11.11">
+<h3><span class="header-section-number">7.11.11</span> Multivariate: 1.
+PERMANOVA</h3>
+<p>Permutational multivariate analysis of variance (Anderson, 2001), as
+implemented in PERMANOVA+ (Anderson et al., 2008), is the multivariate
+counterpart of <strong>3. ANOVA</strong>. It splits the variation among
+samples, measured in the chosen distance, among the terms of the design,
+and tests whether the group centroids differ. It accepts the same kinds
+of designs as ANOVA, and the same advice applies: enter the design as it
+was sampled.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Design</strong>, <strong>Exclude terms</strong>,
+<strong>Fixed effects sum to zero</strong></td>
+<td>As in 3. ANOVA (up to 4 fixed or random factors, crossed or
+nested).</td>
+</tr>
+<tr class="even">
+<td><strong>Sums of squares</strong></td>
+<td><strong>Type III (partial)</strong> (default), <strong>Type I
+(sequential)</strong>, <strong>Type II</strong>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Permutation</strong></td>
+<td><strong>Residuals, reduced model</strong> (default; best power in
+multi-factor designs), <strong>Raw data</strong> (exact for one-way
+designs; recommended with fewer than 4 replicates per cell),
+<strong>Residuals, full model</strong>. The units permuted for each test
+are the cells of its denominator term.</td>
+</tr>
+<tr class="even">
+<td><strong>Monte Carlo p-values</strong></td>
+<td>P(MC) from the asymptotic permutation distribution (Anderson &amp;
+Robinson, 2003), for tests with few unique permutations (&lt; 100).</td>
+</tr>
+<tr class="odd">
+<td><strong>Covariates</strong></td>
+<td>Optional numeric covariates from a Datalist with the same
+observations, fitted before the factors (use Type I).</td>
+</tr>
+<tr class="even">
+<td><strong>Pair-wise tests</strong>, <strong>Within levels
+of</strong></td>
+<td>Pseudo-t tests between every pair of levels of a factor, optionally
+within the levels of another factor; no correction for multiple tests
+(as in PERMANOVA+).</td>
+</tr>
+<tr class="odd">
+<td><strong>PERMDISP</strong>, <strong>Deviations from</strong></td>
+<td>Test of the homogeneity of multivariate dispersions among the levels
+of a factor (Anderson, 2006), from the <strong>Centroid</strong> or the
+<strong>Spatial median</strong>.</td>
+</tr>
+<tr class="even">
+<td><strong>Pseudo-F2 (heterogeneous dispersions)</strong></td>
+<td>Test of the centroids allowing different dispersions (Anderson et
+al., 2017); one fixed factor, no covariates.</td>
+</tr>
+</tbody>
+</table>
+<p>Tables: <strong>PERMANOVA table</strong> (df, SS, MS, pseudo-F, p
+(perm), number of unique permutations, p (MC)), <strong>Expected mean
+squares</strong>, <strong>Components of variation</strong> (S() for
+fixed and V() for random terms, and their square roots in distance
+units), <strong>Pair-wise tests</strong> and <strong>Average
+dissimilarity within groups</strong>, <strong>PERMDISP</strong> (with
+group means and pair-wise tests) and <strong>Pseudo-F2</strong>. Plots:
+<strong>PCO of the samples</strong>, <strong>Distances among
+centroids</strong>, <strong>Residual PCO (effects removed)</strong>
+(after removing the selected <strong>Terms</strong>), <strong>Components
+of variation</strong>, <strong>PERMDISP distances</strong>.</p>
+<div class="callout-note">
+<p>PERMANOVA is sensitive to differences in dispersion, especially in
+unbalanced designs. When PERMDISP is significant, a significant
+PERMANOVA term may reflect differences in dispersion and/or in
+location.</p>
+</div>
+</div>
+<div id="multivariate-2.-anosim" class="section level3"
+number="7.11.12">
+<h3><span class="header-section-number">7.11.12</span> Multivariate: 2.
+ANOSIM</h3>
+<p>Analysis of similarities (Clarke, 1993) tests whether observations
+are more similar within the levels of a <strong>Groups</strong> factor
+than between them. It compares the ranks of the dissimilarities between
+groups with the ranks within groups. It handles one factor only; use
+PERMANOVA for designs with several factors. Pairwise ANOSIM tests
+compare every pair of groups, with a <strong>Pairwise
+correction</strong>.</p>
+<p>R ranges from −1 to 1. Near 1, the groups are well separated; near 0,
+there is no separation. Following Clarke &amp; Gorley (2001), the
+interpretation describes R &gt; 0.75 as well separated, R &gt; 0.5 as
+separated with some overlap, R &gt; 0.25 as overlapping but
+distinguishable, and lower values as barely separable. With many
+observations, a small R can be significant, so interpret R and not only
+p. Like PERMANOVA, ANOSIM also responds to differences in dispersion
+among groups.</p>
+<p>Tables: <strong>Global test</strong> and <strong>Pairwise
+tests</strong>. Plot: <strong>Ranked dissimilarities</strong> within and
+between groups.</p>
+</div>
+<div id="multivariate-3.-mantel" class="section level3"
+number="7.11.13">
+<h3><span class="header-section-number">7.11.13</span> Multivariate: 3.
+Mantel</h3>
+<p>The Mantel test (Mantel, 1967) asks whether two distance matrices are
+correlated: are observations that are far apart in one matrix (e.g. in
+species composition) also far apart in the other (e.g. in environment or
+in space)? It suits questions that are naturally about distances, such
+as whether community dissimilarity increases with geographic distance.
+The Mantel r is a correlation between distances, not between the
+original variables, and it is usually small even for clear
+relationships.</p>
+<p>Matrix X comes from the selected variables of the Datalist.
+<strong>Matrix Y</strong> comes from the <strong>Geographic
+distance</strong> between the observations (Coords-Attribute) or from
+<strong>Another Datalist</strong> (<strong>Datalist Y</strong>, all its
+numeric variables, with its own <strong>Transformation</strong> and
+<strong>Distance</strong>; <strong>Standardize</strong> and
+<strong>Euclidean</strong> by default). <strong>Control (partial
+Mantel)</strong> adds a third matrix (geographic distance or
+<strong>Datalist Z</strong>) whose effect is removed, e.g. community ×
+environment controlling for distance. <strong>Correlation</strong>:
+<strong>Pearson</strong> or <strong>Spearman</strong>.</p>
+<p>The geographic distance is the great-circle distance in km when the
+first two coordinate columns look like longitude and latitude in
+degrees, and the Euclidean distance otherwise. Observations are matched
+by ID across the matrices (at least 5 in common). Table: <strong>Mantel
+test</strong> (r, p (perm), N). Plot: <strong>Distance
+scatter</strong>.</p>
 </div>
 </div>
 </div>
@@ -9564,7 +9163,14 @@ informative).</p>
 <h4><span class="header-section-number">8.4.5.2</span> Global Moran’s
 I</h4>
 <p>Computes Moran’s I (Moran, 1950) and Geary’s C (Geary, 1954) for the
-whole map:</p>
+whole map. Moran’s I above its expected value under no autocorrelation,
+<span class="math inline">\(-1/(n-1)\)</span>, or Geary’s C below 1,
+indicates positive spatial autocorrelation: nearby observations have
+similar values.</p>
+<details>
+<summary>
+Formulas
+</summary>
 <p><span class="math display">\[I=\frac{n}{S_0}\,\frac{\sum_i\sum_j
 w_{ij}\,z_i z_j}{\sum_i z_i^2}, \qquad C=\frac{(n-1)\sum_i\sum_j
 w_{ij}\,(x_i-x_j)^2}{2\,S_0\sum_i z_i^2}\]</span></p>
@@ -9573,9 +9179,8 @@ class="math inline">\(z_i = x_i - \bar{x}\)</span>, <span
 class="math inline">\(w_{ij}\)</span> are the spatial weights and <span
 class="math inline">\(S_0=\sum_i\sum_j w_{ij}\)</span>. Under no
 autocorrelation, <span class="math inline">\(E(I)=-1/(n-1)\)</span> and
-<span class="math inline">\(E(C)=1\)</span>. Moran’s I above its
-expectation, or Geary’s C below 1, indicates positive spatial
-autocorrelation.</p>
+<span class="math inline">\(E(C)=1\)</span>.</p>
+</details>
 <div class="callout-tip">
 <p><strong>What autocorrelation means in practice</strong></p>
 <p>Positive autocorrelation means that nearby observations have similar
@@ -9649,9 +9254,18 @@ options.</p>
 <div id="local-moran-lisa" class="section level4" number="8.4.5.3">
 <h4><span class="header-section-number">8.4.5.3</span> Local Moran
 (LISA)</h4>
-<p>Computes the local Moran’s I of each observation (Anselin, 1995):</p>
+<p>Computes the local Moran’s I of each observation (Anselin, 1995):
+positive when the observation and its neighbours are both above or both
+below the mean, negative when they differ.</p>
+<details>
+<summary>
+Formula
+</summary>
 <p><span class="math display">\[I_i=\frac{z_i}{m_2}\sum_j w_{ij}\,z_j,
-\qquad m_2=\frac{1}{n}\sum_i z_i^2\]</span></p>
+\qquad m_2=\frac{1}{n}\sum_i z_i^2\]</span> (with <span
+class="math inline">\(z_i = x_i - ar{x}\)</span> and <span
+class="math inline">\(w_{ij}\)</span> the spatial weights)</p>
+</details>
 <p>The p-values use the normal approximation under conditional
 randomisation. Observations with a significant <span
 class="math inline">\(I_i\)</span> are classified by their value and the
@@ -10382,6 +9996,57 @@ noise.</td>
 <p>All four work on distances, so variables in different units must be
 standardized, and community tables transformed (e.g. Hellinger), first
 (<a href="#transformations">Transformations</a>).</p>
+<div id="choosing-number-of-clusters" class="section level4 unnumbered">
+<h4 class="unnumbered">Choosing the number of clusters</h4>
+<p>Hierarchical clustering and k-means need the number of clusters (k);
+DBSCAN and HDBSCAN find it from the density. The diagnostics, described
+in <a href="#hc-dendrogram">Hierarchical clustering</a>, are:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Diagnostic</th>
+<th>Suggests the k where…</th>
+<th>Available in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#hc-elbow-smw">Elbow</a></td>
+<td>adding a cluster no longer reduces the within-cluster sum of squares
+much</td>
+<td>HC, k-means</td>
+</tr>
+<tr class="even">
+<td><a href="#hc-silhouette">Silhouette</a></td>
+<td>the observations are, on average, closest to their own cluster and
+farthest from the others (highest mean width)</td>
+<td>HC, k-means</td>
+</tr>
+<tr class="odd">
+<td><a href="#hc-gap-statistic">Gap statistic</a></td>
+<td>the clustering is most different from data without groups</td>
+<td>HC, k-means</td>
+</tr>
+<tr class="even">
+<td><a href="#hc-vat">VAT</a>, <a href="#hc-stability">Stability</a>, <a
+href="#hc-consensus">Consensus</a></td>
+<td>the groups are visible in the reordered distances, or reappear in
+subsamples</td>
+<td>HC</td>
+</tr>
+</tbody>
+</table>
+<p>No diagnostic gives the “true” k: different ones often disagree, and
+the data may have no clear groups at all. Prefer a k suggested by
+several diagnostics, check that the clusters are not tiny, and that they
+have an ecological interpretation (e.g. map them, or compare their
+environmental conditions).</p>
+</div>
 <div id="unsupervised-model-windows" class="section level4 unnumbered">
 <h4 class="unnumbered">Saving, deleting and renaming models</h4>
 <p>A model that has just been trained is kept as an unsaved model (for
@@ -11218,11 +10883,12 @@ clusters.</li>
 </div>
 <div id="hc-scree-plot" class="section level4 unnumbered">
 <h4 class="unnumbered">2. Scree Plot</h4>
-<p>Six sub-tabs help to choose the number of clusters. Each one has its
-own <strong>k</strong> (largest number of clusters tested), run button,
-help link and download. They give candidate values of k; read them
-together with the dendrogram, the size of the clusters and their
-ecological meaning.</p>
+<p>Six sub-tabs help to choose the number of clusters (see also <a
+href="#choosing-number-of-clusters">Choosing the number of
+clusters</a>). Each one has its own <strong>k</strong> (largest number
+of clusters tested), run button, help link and download. They give
+candidate values of k; read them together with the dendrogram, the size
+of the clusters and their ecological meaning.</p>
 <div class="callout-note">
 <p>Elbow, Silhouette and Gap re-cluster the data with the <strong>HC
 function</strong>, <strong>Method</strong> and <strong>Distance</strong>
@@ -11652,21 +11318,23 @@ uses the <strong>iter.max</strong>, <strong>nstart</strong> and
 <tbody>
 <tr class="odd">
 <td><strong>Elbow</strong></td>
-<td>Total within-cluster sum of squares for each k; look for the k after
-which the curve flattens.</td>
+<td>Total within-cluster sum of squares for each k (<a
+href="#hc-elbow-smw">how to read</a>).</td>
 </tr>
 <tr class="even">
 <td><strong>Silhouette</strong></td>
-<td>Average silhouette width for each k (Rousseeuw, 1987); the highest
-value is marked.</td>
+<td>Average silhouette width for each k, highest value marked (<a
+href="#hc-silhouette">how to read</a>).</td>
 </tr>
 <tr class="odd">
 <td><strong>Gap Statistic</strong></td>
-<td>Gap statistic (Tibshirani et al., 2001) with
-<strong>oc_boot</strong> reference data sets (default 50).</td>
+<td>Gap statistic with <strong>oc_boot</strong> reference data sets,
+default 50 (<a href="#hc-gap-statistic">how to read</a>).</td>
 </tr>
 </tbody>
 </table>
+<p>See <a href="#choosing-number-of-clusters">Choosing the number of
+clusters</a>.</p>
 </div>
 </div>
 <div id="density-based-clustering" class="section level3"
@@ -12046,9 +11714,19 @@ the <strong>GLOSH quantile:</strong> (default 0.9).
 <div id="dbscan-dbcv" class="section level5 unnumbered">
 <h5 class="unnumbered">DBCV</h5>
 <p>DBCV, Density-Based Clustering Validation (Moulavi et al., 2014),
-measures how well the clusters are separated by low-density regions. For
-each cluster <span class="math inline">\(C_i\)</span> it compares its
-density sparseness, <span
+measures how well the clusters are separated by low-density regions:
+each cluster should be denser inside than in the gaps that separate it
+from the others. DBCV ranges from −1 to 1; iMESc rates it as strong
+(above 0.5), moderate (0.2–0.5) or weak (below 0.2). Unlike the
+silhouette, it does not favour round clusters or solutions that drop
+most points as noise. For large data sets it is computed on an even
+subsample of up to 1,500 clustered points.</p>
+<details>
+<summary>
+Formula
+</summary>
+<p>For each cluster <span class="math inline">\(C_i\)</span> it compares
+its density sparseness, <span
 class="math inline">\(\mathrm{DSC}(C_i)\)</span> (the longest edge of
 the minimum spanning tree of the mutual reachability distances among its
 internal points), with its density separation, <span
@@ -12059,11 +11737,8 @@ class="math display">\[V(C_i)=\frac{\mathrm{DSPC}(C_i)-\mathrm{DSC}(C_i)}{\max\{
 \mathrm{DSC}(C_i)\}},\qquad
 \mathrm{DBCV}=\sum_i\frac{|C_i|}{N}\,V(C_i)\]</span></p>
 <p>where <span class="math inline">\(N\)</span> counts all points, noise
-included, so noise lowers the index. DBCV ranges from −1 to 1; iMESc
-rates it as strong (above 0.5), moderate (0.2–0.5) or weak (below 0.2).
-Unlike the silhouette, it does not favour round clusters or solutions
-that drop most points as noise. For large data sets it is computed on an
-even subsample of up to 1,500 clustered points.</p>
+included, so noise lowers the index.</p>
+</details>
 </div>
 <div id="dbscan-glosh" class="section level5 unnumbered">
 <h5 class="unnumbered">GLOSH</h5>
@@ -12414,6 +12089,15 @@ models that accept weights), <strong>Summary</strong> and
 <strong>Current tuning</strong>. Click <strong>Train</strong> to fit the
 model. If training fails, a <strong>Training failed</strong> box shows
 the error message.</p>
+<p>The panel above the boxes shows the selected <strong>Model:</strong>
+and its <strong>Library:</strong> (the R package). The
+<strong>?</strong> next to the library opens the help of the algorithm,
+with two tabs: <strong>About the algorithm</strong> (how it works, a
+schematic, its tuning parameters, strengths, cautions, variable
+importance and, for most models, a figure of the model fitted on the
+same toy data) and <strong>R documentation</strong> (the help page of
+the model function). For rfGA, the <strong>?</strong> is in the title of
+the <strong>Model Parameters</strong> box.</p>
 <div class="callout-note">
 <p>The predictors are passed to <code>caret::train</code> as they are,
 without centring or scaling. Whether this matters depends on the
@@ -13996,8 +13680,749 @@ same folds read from the Factor-Attribute.</p>
 </div>
 </div>
 </div>
-<div id="packages-functions" class="section level1" number="9">
-<h1><span class="header-section-number">9</span> Packages &amp;
+<div id="main-analyses" class="section level1" number="9">
+<h1><span class="header-section-number">9</span> Main Analyses</h1>
+<p>The tables below list the main analyses available in iMESc by sidebar
+menu (and by pre-processing tool), with their abbreviations, the R
+packages that perform them and a reference. “iMESc” in the Package
+column means that the method is written in the iMESc code. For details,
+see the section of each module.</p>
+<table>
+<caption>Table S9.1 - Descriptive tools</caption>
+<colgroup>
+<col width="10%" />
+<col width="20%" />
+<col width="28%" />
+<col width="18%" />
+<col width="22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tab</th>
+<th>Analysis</th>
+<th>Abbreviation</th>
+<th>Package</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Summaries</td>
+<td>Summaries of the Datalist attributes</td>
+<td>-</td>
+<td>base R</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>2. Boxplot</td>
+<td>Box and violin plots</td>
+<td>-</td>
+<td>ggplot2</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>3. Ridges</td>
+<td>Ridgeline density plots</td>
+<td>-</td>
+<td>ggridges</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>4. Pair plot</td>
+<td>Scatterplot matrix with correlations</td>
+<td>-</td>
+<td>GGally</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>5. Correlation plot</td>
+<td>Pearson’s correlation</td>
+<td>-</td>
+<td>stats, corrplot</td>
+<td>Pearson (1895)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Kendall’s correlation</td>
+<td>-</td>
+<td>stats, corrplot</td>
+<td>Kendall (1938)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Spearman’s correlation</td>
+<td>-</td>
+<td>stats, corrplot</td>
+<td>Spearman (1904)</td>
+</tr>
+<tr class="even">
+<td>6. MDS</td>
+<td>Nonmetric Multidimensional Scaling</td>
+<td>MDS</td>
+<td>vegan</td>
+<td>Shepard (1962)</td>
+</tr>
+<tr class="odd">
+<td>7. PCA</td>
+<td>Principal Component Analysis</td>
+<td>PCA</td>
+<td>stats</td>
+<td>Pearson (1901)</td>
+</tr>
+<tr class="even">
+<td>8. RDA</td>
+<td>Redundancy Analysis</td>
+<td>RDA</td>
+<td>vegan</td>
+<td>Legendre &amp; Legendre (2012)</td>
+</tr>
+<tr class="odd">
+<td>9. segRDA</td>
+<td>Split Moving Window analysis, piecewise Redundancy Analysis</td>
+<td>SMW, pwRDA</td>
+<td>segRDA</td>
+<td>Vieira et al. (2019)</td>
+</tr>
+<tr class="even">
+<td>10. Temporal Descriptives</td>
+<td>Time series, period summaries, autocorrelation function</td>
+<td>ACF</td>
+<td>stats</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Trend: linear regression, Mann-Kendall test and Sen’s slope</td>
+<td>MK</td>
+<td>stats, iMESc</td>
+<td>Mann (1945); Sen (1968)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Seasonal-trend decomposition by loess</td>
+<td>STL</td>
+<td>stats</td>
+<td>Cleveland et al. (1990)</td>
+</tr>
+<tr class="odd">
+<td>11. Scatter plot</td>
+<td>Linear, polynomial, logarithmic, exponential, power, logistic,
+Gompertz, Michaelis-Menten, asymptotic and loess fits</td>
+<td>-</td>
+<td>stats</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>12. Histogram</td>
+<td>Histograms, density and normal curves, Shapiro-Wilk test</td>
+<td>-</td>
+<td>ggplot2, stats</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table S9.2 - Biodiversity tools</caption>
+<colgroup>
+<col width="10%" />
+<col width="20%" />
+<col width="28%" />
+<col width="18%" />
+<col width="22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tab</th>
+<th>Analysis</th>
+<th>Abbreviation</th>
+<th>Package</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Diversity indices</td>
+<td>N, S, Margalef, Simpson, InvSimpson, Shannon, Hlog2, Hlog10, J’,
+Dom_rel, Skewness, Chao1, Fisher, BP</td>
+<td>-</td>
+<td>vegan</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>2. Niche Analysis</td>
+<td>Outlying Mean Index</td>
+<td>OMI</td>
+<td>ade4</td>
+<td>Dolédec et al. (2000)</td>
+</tr>
+<tr class="odd">
+<td>3. Simper Analysis</td>
+<td>Similarity percentages</td>
+<td>SIMPER</td>
+<td>vegan</td>
+<td>Clarke (1993)</td>
+</tr>
+<tr class="even">
+<td>4. Indicator species analysis</td>
+<td>Indicator value and correlation indices</td>
+<td>IndVal</td>
+<td>indicspecies</td>
+<td>Dufrêne &amp; Legendre (1997)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table S9.3 - Spatial Tools</caption>
+<colgroup>
+<col width="10%" />
+<col width="20%" />
+<col width="28%" />
+<col width="18%" />
+<col width="22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tab</th>
+<th>Analysis</th>
+<th>Abbreviation</th>
+<th>Package</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Circles, Pies, Scatter3D, Raster</td>
+<td>Maps of point values, factor proportions, 3D scatter and raster
+grids</td>
+<td>-</td>
+<td>ggplot2, leaflet, plotly, sf, scatterpie, leaflet.minicharts,
+raster</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>Interpolation</td>
+<td>Ordinary kriging</td>
+<td>-</td>
+<td>gstat, automap</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Inverse Distance Weighting</td>
+<td>IDW</td>
+<td>gstat</td>
+<td>Shepard (1968)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>k-Nearest Neighbors</td>
+<td>knn</td>
+<td>caret</td>
+<td>Fix &amp; Hodges (1951)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Support Vector Machine with Radial Basis Function Kernel</td>
+<td>svmRadial</td>
+<td>kernlab</td>
+<td>Karatzoglou et al. (2004)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Gaussian Process with Radial Basis Function Kernel</td>
+<td>gaussprRadial</td>
+<td>kernlab</td>
+<td>Karatzoglou et al. (2004)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Support Vector Machine with Radial Basis Function Kernel and Cost
+Parameter Optimization</td>
+<td>svmRadialCost</td>
+<td>kernlab</td>
+<td>Karatzoglou et al. (2004)</td>
+</tr>
+<tr class="even">
+<td>Autocorrelation</td>
+<td>Global Moran’s I and Geary’s C</td>
+<td>-</td>
+<td>iMESc, geodist</td>
+<td>Moran (1950); Geary (1954)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Local Moran (Local Indicators of Spatial Association)</td>
+<td>LISA</td>
+<td>iMESc, geodist</td>
+<td>Anselin (1995)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Correlogram</td>
+<td>-</td>
+<td>iMESc, geodist</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Semivariogram</td>
+<td>-</td>
+<td>gstat</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>Surface (3D), Stack (3D)</td>
+<td>3D surfaces and stacked layers</td>
+<td>-</td>
+<td>plot3D, plotly</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table S9.4 - Unsupervised Algorithms</caption>
+<colgroup>
+<col width="12%" />
+<col width="20%" />
+<col width="28%" />
+<col width="18%" />
+<col width="22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Menu</th>
+<th>Analysis</th>
+<th>Abbreviation</th>
+<th>Package</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Self-Organizing Maps</td>
+<td>Self-Organizing Maps (one or several layers)</td>
+<td>SOM</td>
+<td>kohonen</td>
+<td>Kohonen (1982)</td>
+</tr>
+<tr class="even">
+<td>Hierarchical Clustering</td>
+<td>Hierarchical clustering (<code>hclust</code>, <code>agnes</code>,
+<code>diana</code>)</td>
+<td>HC</td>
+<td>factoextra, stats, cluster</td>
+<td>Sneath (1957)</td>
+</tr>
+<tr class="odd">
+<td>K-means</td>
+<td>k-means clustering (Hartigan-Wong, Forgy/Lloyd, MacQueen)</td>
+<td>-</td>
+<td>stats</td>
+<td>MacQueen (1967)</td>
+</tr>
+<tr class="even">
+<td>Density-based (DBSCAN)</td>
+<td>Density-Based Spatial Clustering of Applications with Noise</td>
+<td>DBSCAN</td>
+<td>iMESc, RANN</td>
+<td>Ester et al. (1996)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Hierarchical DBSCAN</td>
+<td>HDBSCAN</td>
+<td>iMESc, RANN</td>
+<td>Campello et al. (2013)</td>
+</tr>
+</tbody>
+</table>
+<p>The supervised models are trained with the <code>caret</code> package
+(Kuhn, 2008), which calls the package of each model. They are listed as
+grouped in the <strong>Model</strong> picker of the <a
+href="#supervised-algorithms">Supervised Algorithms</a>.</p>
+<table>
+<caption>Table S9.5 - Supervised Algorithms: models</caption>
+<colgroup>
+<col width="14%" />
+<col width="14%" />
+<col width="29%" />
+<col width="18%" />
+<col width="22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Model</th>
+<th>Abbreviation</th>
+<th>Package</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tree-based</td>
+<td>Random Forest</td>
+<td>rf</td>
+<td>randomForest</td>
+<td>Breiman (2001)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Stochastic Gradient Boosting</td>
+<td>gbm</td>
+<td>gbm</td>
+<td>Friedman (2001)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Conditional Inference Random Forest</td>
+<td>cforest</td>
+<td>party</td>
+<td>Hothorn et al. (2006)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Classification and Regression Trees</td>
+<td>rpart</td>
+<td>rpart</td>
+<td>Breiman et al. (1984)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Tree Models from Genetic Algorithms</td>
+<td>evtree</td>
+<td>evtree</td>
+<td>Grubinger et al. (2014)</td>
+</tr>
+<tr class="even">
+<td>Miscellaneous Methods</td>
+<td>Naive Bayes</td>
+<td>nb</td>
+<td>klaR</td>
+<td>Duda et al. (2012)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>k-Nearest Neighbors</td>
+<td>knn</td>
+<td>caret</td>
+<td>Fix &amp; Hodges (1951)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Supervised Self-Organizing Maps</td>
+<td>xyf</td>
+<td>kohonen</td>
+<td>Melssen et al. (2006)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Generalized Linear Model</td>
+<td>glm</td>
+<td>stats</td>
+<td>Nelder &amp; Wedderburn (1972)</td>
+</tr>
+<tr class="even">
+<td>Kernel</td>
+<td>Gaussian Process with Radial Basis Function Kernel</td>
+<td>gaussprRadial</td>
+<td>kernlab</td>
+<td>Karatzoglou et al. (2004)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Support Vector Machine with Linear Kernel</td>
+<td>svmLinear</td>
+<td>kernlab</td>
+<td>Karatzoglou et al. (2004)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Support Vector Machine with Radial Basis Function Kernel</td>
+<td>svmRadial</td>
+<td>kernlab</td>
+<td>Karatzoglou et al. (2004)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Support Vector Machine with Radial Basis Function Kernel and Cost
+Parameter Optimization</td>
+<td>svmRadialCost</td>
+<td>kernlab</td>
+<td>Karatzoglou et al. (2004)</td>
+</tr>
+<tr class="even">
+<td>Neural network</td>
+<td>Stacked AutoEncoder Deep Neural Network</td>
+<td>dnn</td>
+<td>deepnet</td>
+<td>Vincent et al. (2010)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Model Averaged Neural Network</td>
+<td>avNNet</td>
+<td>nnet</td>
+<td>Ripley (1996)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Neural Network</td>
+<td>nnet</td>
+<td>nnet</td>
+<td>Ripley (1996)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Neural Networks with Feature Extraction</td>
+<td>pcaNNet</td>
+<td>nnet</td>
+<td>Ripley (1996)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Monotone Multi-Layer Perceptron Neural Network</td>
+<td>monmlp</td>
+<td>monmlp</td>
+<td>Lang (2005)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Multi-Layer Perceptron, with multiple layers</td>
+<td>mlpML</td>
+<td>RSNNS</td>
+<td>Bergmeir &amp; Benítez (2012)</td>
+</tr>
+<tr class="even">
+<td>Feature selection</td>
+<td>Feature Selection using randomForest Genetic Algorithm</td>
+<td>rfGA</td>
+<td>caret, randomForest</td>
+<td>Kuhn (2008)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table S9.6 - Supervised Algorithms: validation and
+interpretation, and Compare Models</caption>
+<colgroup>
+<col width="12%" />
+<col width="20%" />
+<col width="28%" />
+<col width="18%" />
+<col width="22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Menu</th>
+<th>Analysis</th>
+<th>Abbreviation</th>
+<th>Package</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Supervised Algorithms (validation)</td>
+<td>Repeated k-fold cross-validation, bootstrap, leave-one-out,
+leave-group-out and adaptive cross-validation</td>
+<td>CV, LOOCV, LGOCV</td>
+<td>caret</td>
+<td>Kuhn (2008)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Spatial block cross-validation</td>
+<td>-</td>
+<td>iMESc, sf</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Temporal block cross-validation (leave-one-block-out and
+prequential)</td>
+<td>-</td>
+<td>iMESc</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Spatiotemporal block cross-validation</td>
+<td>-</td>
+<td>iMESc, sf</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>Supervised Algorithms (results)</td>
+<td>Variable importance</td>
+<td>-</td>
+<td>caret</td>
+<td>Kuhn (2008)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Permutation feature importance</td>
+<td>-</td>
+<td>iMESc</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Partial dependence</td>
+<td>-</td>
+<td>pdp</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Random forest explainer (minimal depth, interactions)</td>
+<td>-</td>
+<td>randomForestExplainer</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>Compare Models</td>
+<td>Comparison of resampling results (summary, box, density, dot and
+pair plots, pairwise differences)</td>
+<td>-</td>
+<td>caret</td>
+<td>Kuhn (2008)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<caption>Table S9.7 - Pre-processing tools</caption>
+<colgroup>
+<col width="12%" />
+<col width="20%" />
+<col width="28%" />
+<col width="18%" />
+<col width="22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Analysis</th>
+<th>Abbreviation</th>
+<th>Package</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Transformations</td>
+<td>Transformations and standardizations (e.g. log, Hellinger)</td>
+<td>-</td>
+<td>vegan, base R</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>Data imputation</td>
+<td><code>knn</code>, <code>bagImpute</code>,
+<code>medianImpute</code></td>
+<td>-</td>
+<td>caret</td>
+<td>Kuhn (2008)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><code>pmm</code>, <code>rf</code>, <code>cart</code></td>
+<td>-</td>
+<td>mice</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>Data partition</td>
+<td>Random or balanced (by class) partition into training and test
+sets</td>
+<td>-</td>
+<td>caret</td>
+<td>Kuhn (2008)</td>
+</tr>
+<tr class="odd">
+<td>Options &gt; Temporal Features</td>
+<td>Lags, leads, moving-window statistics, changes, anomalies,
+cumulative values and seasonal terms</td>
+<td>-</td>
+<td>iMESc</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td>Options &gt; Spatio-temporal Features</td>
+<td>Nearest-neighbour values, spatial context, local anomalies,
+space-time lags and distances</td>
+<td>-</td>
+<td>iMESc</td>
+<td>-</td>
+</tr>
+<tr class="odd">
+<td>Options &gt; Outlier Handling</td>
+<td>Robust z (MAD), IQR (Tukey fences), z-score, percentiles,
+generalized ESD, Hampel filter, Mahalanobis distance (classical and
+robust)</td>
+<td>-</td>
+<td>iMESc</td>
+<td>Tukey (1977); Iglewicz &amp; Hoaglin (1993); Rosner (1983)</td>
+</tr>
+<tr class="even">
+<td>Options &gt; SMOTE</td>
+<td>Synthetic Minority Over-sampling Technique (classic and
+Borderline-SMOTE)</td>
+<td>SMOTE</td>
+<td>iMESc</td>
+<td>Chawla et al. (2002); Han et al. (2005)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>SMOTE for regression</td>
+<td>SMOTER</td>
+<td>iMESc</td>
+<td>Torgo et al. (2013)</td>
+</tr>
+<tr class="even">
+<td>Options &gt; Classic Statistics</td>
+<td>Assumption tests (Shapiro-Wilk, Levene, Bartlett, Fligner-Killeen),
+t tests, ANOVA with fixed and random factors, correlation, linear
+regression, GLM</td>
+<td>ANOVA, GLM</td>
+<td>stats, MASS, iMESc</td>
+<td>Underwood (1997)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Mann-Whitney, Wilcoxon, Kruskal-Wallis, Friedman, rank correlations,
+chi-square and Fisher tests</td>
+<td>-</td>
+<td>stats</td>
+<td>-</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Permutational multivariate analysis of variance and test of
+multivariate dispersions</td>
+<td>PERMANOVA, PERMDISP</td>
+<td>iMESc, vegan</td>
+<td>Anderson (2001, 2006)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Analysis of similarities</td>
+<td>ANOSIM</td>
+<td>vegan</td>
+<td>Clarke (1993)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Mantel and partial Mantel tests</td>
+<td>-</td>
+<td>vegan</td>
+<td>Mantel (1967)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="packages-functions" class="section level1" number="10">
+<h1><span class="header-section-number">10</span> Packages &amp;
 functions</h1>
 <p>This section lists the main R packages used by iMESc and the
 functions taken from them. The lists are not exhaustive. The version is
@@ -14005,9 +14430,9 @@ the minimum version installed by the iMESc installer
 (<code>install_imesc</code>); <code>MASS</code>, <code>cluster</code>
 and <code>stats</code> are distributed with R.</p>
 <div id="table-1-packages-and-functions-for-analytical-tasks"
-class="section level2" number="9.1">
-<h2><span class="header-section-number">9.1</span> Table 1: Packages and
-Functions for Analytical Tasks</h2>
+class="section level2" number="10.1">
+<h2><span class="header-section-number">10.1</span> Table 1: Packages
+and Functions for Analytical Tasks</h2>
 <table>
 <caption>Packages and functions for analytical tasks</caption>
 <colgroup>
@@ -14388,248 +14813,31 @@ Statistics</td>
 </tbody>
 </table>
 </div>
-<div id="table-2-packages-and-functions-used-throughout-the-app"
-class="section level2" number="9.2">
-<h2><span class="header-section-number">9.2</span> Table 2: Packages and
-Functions Used Throughout the App</h2>
-<table>
-<caption>Packages and functions used throughout the app</caption>
-<colgroup>
-<col width="33%" />
-<col width="33%" />
-<col width="33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Package</th>
-<th>Version</th>
-<th>Functions</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>base64enc</code></td>
-<td>0.1.3</td>
-<td><code>dataURI</code></td>
-</tr>
-<tr class="even">
-<td><code>beepr</code></td>
-<td>2.0</td>
-<td><code>beep</code></td>
-</tr>
-<tr class="odd">
-<td><code>colorRamps</code></td>
-<td>2.3.4</td>
-<td><code>matlab.like2</code></td>
-</tr>
-<tr class="even">
-<td><code>colorspace</code></td>
-<td>2.1-3</td>
-<td><code>lighten</code>, <code>darken</code></td>
-</tr>
-<tr class="odd">
-<td><code>colourpicker</code></td>
-<td>1.3.0</td>
-<td><code>colourInput</code></td>
-</tr>
-<tr class="even">
-<td><code>data.table</code></td>
-<td>1.16.2</td>
-<td><code>fread</code>, <code>rbindlist</code></td>
-</tr>
-<tr class="odd">
-<td><code>dplyr</code></td>
-<td>1.1.4</td>
-<td><code>group_by</code>, <code>summarise</code>, <code>mutate</code>,
-<code>filter</code>, <code>left_join</code>, <code>bind_rows</code></td>
-</tr>
-<tr class="even">
-<td><code>DT</code></td>
-<td>0.33</td>
-<td><code>datatable</code>, <code>DTOutput</code>,
-<code>renderDT</code>, <code>formatStyle</code>,
-<code>formatRound</code></td>
-</tr>
-<tr class="odd">
-<td><code>gbRd</code></td>
-<td>0.4.12</td>
-<td><code>Rd_fun</code></td>
-</tr>
-<tr class="even">
-<td><code>ggnewscale</code></td>
-<td>0.5.0</td>
-<td><code>new_scale</code>, <code>new_scale_color</code>,
-<code>new_scale_fill</code></td>
-</tr>
-<tr class="odd">
-<td><code>ggplot2</code></td>
-<td>3.5.1</td>
-<td><code>ggplot</code>, <code>aes</code>, <code>geom_point</code>,
-<code>geom_line</code>, <code>geom_boxplot</code>,
-<code>geom_tile</code>, <code>geom_sf</code>, <code>facet_wrap</code>,
-<code>labs</code>, <code>theme</code></td>
-</tr>
-<tr class="even">
-<td><code>ggrepel</code></td>
-<td>0.9.6</td>
-<td><code>geom_label_repel</code>, <code>geom_text_repel</code></td>
-</tr>
-<tr class="odd">
-<td><code>gridExtra</code></td>
-<td>2.3</td>
-<td><code>grid.arrange</code></td>
-</tr>
-<tr class="even">
-<td><code>htmlwidgets</code></td>
-<td>1.6.4</td>
-<td><code>saveWidget</code></td>
-</tr>
-<tr class="odd">
-<td><code>httr</code></td>
-<td>1.4.7</td>
-<td><code>GET</code>, <code>content</code>,
-<code>status_code</code></td>
-</tr>
-<tr class="even">
-<td><code>igraph</code></td>
-<td>2.1.1</td>
-<td><code>graph_from_data_frame</code>, <code>delete_vertices</code>,
-<code>V</code></td>
-</tr>
-<tr class="odd">
-<td><code>jsonlite</code></td>
-<td>1.8.9</td>
-<td><code>fromJSON</code></td>
-</tr>
-<tr class="even">
-<td><code>plyr</code></td>
-<td>1.8.9</td>
-<td><code>rbind.fill</code></td>
-</tr>
-<tr class="odd">
-<td><code>RColorBrewer</code></td>
-<td>1.1.3</td>
-<td><code>brewer.pal</code></td>
-</tr>
-<tr class="even">
-<td><code>readr</code></td>
-<td>2.1.5</td>
-<td><code>read_file</code></td>
-</tr>
-<tr class="odd">
-<td><code>readxl</code></td>
-<td>1.4.3</td>
-<td><code>read_excel</code>, <code>excel_sheets</code>,
-<code>cell_cols</code></td>
-</tr>
-<tr class="even">
-<td><code>reshape</code></td>
-<td>0.8.9</td>
-<td><code>melt</code></td>
-</tr>
-<tr class="odd">
-<td><code>reshape2</code></td>
-<td>1.4.4</td>
-<td><code>melt</code></td>
-</tr>
-<tr class="even">
-<td><code>scales</code></td>
-<td>1.3.0</td>
-<td><code>rescale</code>, <code>label_number</code>,
-<code>breaks_extended</code>, <code>number_format</code>,
-<code>percent_format</code></td>
-</tr>
-<tr class="odd">
-<td><code>shiny</code></td>
-<td>1.9.1</td>
-<td><code>moduleServer</code>, <code>NS</code>, <code>reactive</code>,
-<code>observeEvent</code>, <code>renderUI</code>, <code>uiOutput</code>,
-<code>showModal</code>, <code>modalDialog</code>,
-<code>insertTab</code>, <code>withProgress</code>,
-<code>showNotification</code></td>
-</tr>
-<tr class="even">
-<td><code>shinyBS</code></td>
-<td>0.61.1</td>
-<td><code>addPopover</code>, <code>bsButton</code>, <code>popify</code>,
-<code>tipify</code></td>
-</tr>
-<tr class="odd">
-<td><code>shinybusy</code></td>
-<td>0.3.3</td>
-<td><code>add_busy_spinner</code></td>
-</tr>
-<tr class="even">
-<td><code>shinycssloaders</code></td>
-<td>1.1.0</td>
-<td><code>withSpinner</code></td>
-</tr>
-<tr class="odd">
-<td><code>shinydashboard</code></td>
-<td>0.7.2</td>
-<td><code>sidebarMenu</code>, <code>menuItem</code>,
-<code>menuSubItem</code>, <code>tabItems</code>, <code>tabItem</code>,
-<code>dashboardBody</code></td>
-</tr>
-<tr class="even">
-<td><code>shinydashboardPlus</code></td>
-<td>2.0.5</td>
-<td><code>dashboardPage</code>, <code>dashboardHeader</code>,
-<code>dashboardSidebar</code>, <code>dashboardFooter</code></td>
-</tr>
-<tr class="odd">
-<td><code>shinyjs</code></td>
-<td>2.1.0</td>
-<td><code>useShinyjs</code>, <code>hidden</code>, <code>show</code>,
-<code>hide</code>, <code>toggle</code>, <code>enable</code>,
-<code>disable</code>, <code>addClass</code>, <code>removeClass</code>,
-<code>runjs</code></td>
-</tr>
-<tr class="even">
-<td><code>shinyTree</code></td>
-<td>0.3.1</td>
-<td><code>shinyTree</code>, <code>renderTree</code>,
-<code>get_selected</code></td>
-</tr>
-<tr class="odd">
-<td><code>shinyWidgets</code></td>
-<td>0.8.7</td>
-<td><code>pickerInput</code>, <code>pickerOptions</code>,
-<code>virtualSelectInput</code>, <code>updateVirtualSelect</code>,
-<code>dropMenu</code>, <code>radioGroupButtons</code></td>
-</tr>
-<tr class="even">
-<td><code>sortable</code></td>
-<td>0.5.0</td>
-<td><code>rank_list</code>, <code>sortable_options</code></td>
-</tr>
-<tr class="odd">
-<td><code>tibble</code></td>
-<td>3.2.1</td>
-<td><code>rownames_to_column</code></td>
-</tr>
-<tr class="even">
-<td><code>viridis</code></td>
-<td>0.6.5</td>
-<td><code>viridis</code>, <code>turbo</code>, <code>inferno</code>,
-<code>plasma</code></td>
-</tr>
-<tr class="odd">
-<td><code>wesanderson</code></td>
-<td>0.3.7</td>
-<td><code>wes_palette</code></td>
-</tr>
-<tr class="even">
-<td><code>writexl</code></td>
-<td>1.5.1</td>
-<td><code>write_xlsx</code></td>
-</tr>
-</tbody>
-</table>
+<div id="table-2-packages-used-throughout-the-app"
+class="section level2" number="10.2">
+<h2><span class="header-section-number">10.2</span> Table 2: Packages
+Used Throughout the App</h2>
+<p>The interface, data input and output, and graphics also rely on the
+following packages (their minimum versions are checked when iMESc
+starts): <code>base64enc</code>, <code>beepr</code>,
+<code>colorRamps</code>, <code>colorspace</code>,
+<code>colourpicker</code>, <code>data.table</code>, <code>dplyr</code>,
+<code>DT</code>, <code>gbRd</code>, <code>ggnewscale</code>,
+<code>ggplot2</code>, <code>ggrepel</code>, <code>gridExtra</code>,
+<code>htmlwidgets</code>, <code>httr</code>, <code>igraph</code>,
+<code>jsonlite</code>, <code>plyr</code>, <code>RColorBrewer</code>,
+<code>readr</code>, <code>readxl</code>, <code>reshape</code>,
+<code>reshape2</code>, <code>scales</code>, <code>shiny</code>,
+<code>shinyBS</code>, <code>shinybusy</code>,
+<code>shinycssloaders</code>, <code>shinydashboard</code>,
+<code>shinydashboardPlus</code>, <code>shinyjs</code>,
+<code>shinyTree</code>, <code>shinyWidgets</code>,
+<code>sortable</code>, <code>tibble</code>, <code>viridis</code>,
+<code>wesanderson</code>, <code>writexl</code>.</p>
 </div>
 </div>
-<div id="model-specific-tuning" class="section level1" number="10">
-<h1><span class="header-section-number">10</span> Model-specific tuning
+<div id="model-specific-tuning" class="section level1" number="11">
+<h1><span class="header-section-number">11</span> Model-specific tuning
 (Supervised algorithms)</h1>
 <p>For each model, <strong>Tuning parameters</strong> are the
 hyperparameters searched by the <strong>Tuning</strong> box (grid,
@@ -14639,8 +14847,15 @@ parameters</strong> are the fixed arguments shown in the <strong>Model
 parameters</strong> box, with their default values. Arguments whose
 default is a text value (e.g. the activation function of some networks)
 are not shown in the box and keep the default of the model function.</p>
-<div id="rf---random-forest" class="section level2" number="10.1">
-<h2><span class="header-section-number">10.1</span> rf - Random
+<p>This appendix lists only the parameters and their defaults. How each
+algorithm works, with a schematic, its strengths and cautions and a
+figure on example data, is shown in the app: click the
+<strong>?</strong> next to <strong>Library</strong> in the <strong>1.
+Training</strong> tab of <a href="#supervised-algorithms">Supervised
+Algorithms</a>. The models, their R packages and references are listed
+in <a href="#main-analyses">Table S9.5</a>.</p>
+<div id="rf---random-forest" class="section level2" number="11.1">
+<h2><span class="header-section-number">11.1</span> rf - Random
 Forest</h2>
 <table>
 <colgroup>
@@ -14712,8 +14927,8 @@ importance (regression only).</td>
 </tbody>
 </table>
 </div>
-<div id="nb---naive-bayes" class="section level2" number="10.2">
-<h2><span class="header-section-number">10.2</span> nb - Naive
+<div id="nb---naive-bayes" class="section level2" number="11.2">
+<h2><span class="header-section-number">11.2</span> nb - Naive
 Bayes</h2>
 <table>
 <colgroup>
@@ -14768,8 +14983,8 @@ distribution (FALSE).</td>
 </table>
 </div>
 <div id="knn---k-nearest-neighbors" class="section level2"
-number="10.3">
-<h2><span class="header-section-number">10.3</span> knn - k-Nearest
+number="11.3">
+<h2><span class="header-section-number">11.3</span> knn - k-Nearest
 Neighbors</h2>
 <table>
 <thead>
@@ -14814,8 +15029,8 @@ the k-th largest are included.</td>
 </table>
 </div>
 <div id="gbm---stochastic-gradient-boosting" class="section level2"
-number="10.4">
-<h2><span class="header-section-number">10.4</span> gbm - Stochastic
+number="11.4">
+<h2><span class="header-section-number">11.4</span> gbm - Stochastic
 Gradient Boosting</h2>
 <table>
 <colgroup>
@@ -14870,8 +15085,8 @@ tree.</td>
 </tbody>
 </table>
 </div>
-<div id="self-organizing-maps-1" class="section level2" number="10.5">
-<h2><span class="header-section-number">10.5</span> xyf -
+<div id="self-organizing-maps-1" class="section level2" number="11.5">
+<h2><span class="header-section-number">11.5</span> xyf -
 Self-Organizing Maps</h2>
 <table>
 <thead>
@@ -14952,8 +15167,8 @@ layer weights.</td>
 </table>
 </div>
 <div id="glm---generalized-linear-model" class="section level2"
-number="10.6">
-<h2><span class="header-section-number">10.6</span> glm - Generalized
+number="11.6">
+<h2><span class="header-section-number">11.6</span> glm - Generalized
 Linear Model</h2>
 <p>No tuning parameters (only <strong>grid</strong> and
 <strong>random</strong> search are offered). For classification, the
@@ -14986,8 +15201,8 @@ response must have two classes.</p>
 </table>
 </div>
 <div id="dnn---stacked-autoencoder-deep-neural-network"
-class="section level2" number="10.7">
-<h2><span class="header-section-number">10.7</span> dnn - Stacked
+class="section level2" number="11.7">
+<h2><span class="header-section-number">11.7</span> dnn - Stacked
 AutoEncoder Deep Neural Network</h2>
 <table>
 <colgroup>
@@ -15059,8 +15274,8 @@ dropped).</td>
 </table>
 </div>
 <div id="cforest---conditional-inference-random-forest"
-class="section level2" number="10.8">
-<h2><span class="header-section-number">10.8</span> cforest -
+class="section level2" number="11.8">
+<h2><span class="header-section-number">11.8</span> cforest -
 Conditional Inference Random Forest</h2>
 <table>
 <colgroup>
@@ -15139,8 +15354,8 @@ to split.</td>
 </div>
 <div
 id="gaussprradial---gaussian-process-with-radial-basis-function-kernel"
-class="section level2" number="10.9">
-<h2><span class="header-section-number">10.9</span> gaussprRadial -
+class="section level2" number="11.9">
+<h2><span class="header-section-number">11.9</span> gaussprRadial -
 Gaussian Process with Radial Basis Function Kernel</h2>
 <table>
 <thead>
@@ -15188,8 +15403,8 @@ Gaussian Process with Radial Basis Function Kernel</h2>
 </tbody>
 </table>
 </div>
-<div id="model-svmlinear" class="section level2" number="10.10">
-<h2><span class="header-section-number">10.10</span> svmLinear - Support
+<div id="model-svmlinear" class="section level2" number="11.10">
+<h2><span class="header-section-number">11.10</span> svmLinear - Support
 Vector Machines with Linear Kernel</h2>
 <table>
 <thead>
@@ -15255,8 +15470,8 @@ is computed.</td>
 </div>
 <div
 id="svmradial---support-vector-machines-with-radial-basis-function-kernel"
-class="section level2" number="10.11">
-<h2><span class="header-section-number">10.11</span> svmRadial - Support
+class="section level2" number="11.11">
+<h2><span class="header-section-number">11.11</span> svmRadial - Support
 Vector Machines with Radial Basis Function Kernel</h2>
 <table>
 <thead>
@@ -15280,8 +15495,8 @@ Vector Machines with Radial Basis Function Kernel</h2>
 </div>
 <div
 id="svmradialcost---support-vector-machines-with-radial-basis-function-kernel"
-class="section level2" number="10.12">
-<h2><span class="header-section-number">10.12</span> svmRadialCost -
+class="section level2" number="11.12">
+<h2><span class="header-section-number">11.12</span> svmRadialCost -
 Support Vector Machines with Radial Basis Function Kernel</h2>
 <table>
 <colgroup>
@@ -15305,8 +15520,8 @@ estimated from the data with <code>kernlab::sigest</code>.</td>
 <p>Model parameters: as in <a href="#model-svmlinear">svmLinear</a>.</p>
 </div>
 <div id="avnnet---model-averaged-neural-network" class="section level2"
-number="10.13">
-<h2><span class="header-section-number">10.13</span> avNNet - Model
+number="11.13">
+<h2><span class="header-section-number">11.13</span> avNNet - Model
 Averaged Neural Network</h2>
 <table>
 <thead>
@@ -15332,8 +15547,8 @@ Averaged Neural Network</h2>
 </table>
 <p>No model parameters are shown.</p>
 </div>
-<div id="nnet---neural-network" class="section level2" number="10.14">
-<h2><span class="header-section-number">10.14</span> nnet - Neural
+<div id="nnet---neural-network" class="section level2" number="11.14">
+<h2><span class="header-section-number">11.14</span> nnet - Neural
 Network</h2>
 <table>
 <thead>
@@ -15431,8 +15646,8 @@ the predictions are limited to the range 0 to 1.</p>
 </div>
 </div>
 <div id="pcannet---neural-networks-with-feature-extraction"
-class="section level2" number="10.15">
-<h2><span class="header-section-number">10.15</span> pcaNNet - Neural
+class="section level2" number="11.15">
+<h2><span class="header-section-number">11.15</span> pcaNNet - Neural
 Networks with Feature Extraction</h2>
 <table>
 <thead>
@@ -15454,8 +15669,8 @@ Networks with Feature Extraction</h2>
 </table>
 <p>No model parameters are shown.</p>
 </div>
-<div id="rpart---cart" class="section level2" number="10.16">
-<h2><span class="header-section-number">10.16</span> rpart - CART</h2>
+<div id="rpart---cart" class="section level2" number="11.16">
+<h2><span class="header-section-number">11.16</span> rpart - CART</h2>
 <table>
 <colgroup>
 <col width="50%" />
@@ -15539,8 +15754,8 @@ classifications, 1 = percent correct over non-missing values).</td>
 </table>
 </div>
 <div id="monmlp---monotone-multi-layer-perceptron-neural-network"
-class="section level2" number="10.17">
-<h2><span class="header-section-number">10.17</span> monmlp - Monotone
+class="section level2" number="11.17">
+<h2><span class="header-section-number">11.17</span> monmlp - Monotone
 Multi-Layer Perceptron Neural Network</h2>
 <table>
 <thead>
@@ -15605,8 +15820,8 @@ stops with an error.</td>
 </table>
 </div>
 <div id="mlpml---multi-layer-perceptron-with-multiple-layers"
-class="section level2" number="10.18">
-<h2><span class="header-section-number">10.18</span> mlpML - Multi-Layer
+class="section level2" number="11.18">
+<h2><span class="header-section-number">11.18</span> mlpML - Multi-Layer
 Perceptron, with multiple layers</h2>
 <table>
 <colgroup>
@@ -15670,8 +15885,8 @@ dropped).</td>
 </table>
 </div>
 <div id="evtree---tree-models-from-genetic-algorithms"
-class="section level2" number="10.19">
-<h2><span class="header-section-number">10.19</span> evtree - Tree
+class="section level2" number="11.19">
+<h2><span class="header-section-number">11.19</span> evtree - Tree
 Models from Genetic Algorithms</h2>
 <table>
 <colgroup>
@@ -15737,8 +15952,8 @@ weights) in a terminal node.</td>
 <code>evtree::evtree.control</code>.</p>
 </div>
 </div>
-<div id="references" class="section level1" number="11">
-<h1><span class="header-section-number">11</span> References</h1>
+<div id="references" class="section level1" number="12">
+<h1><span class="header-section-number">12</span> References</h1>
 <p>Anderson, M. J. (2001). A new method for non-parametric multivariate
 analysis of variance. <em>Austral Ecology</em>, <em>26</em>(1), 32–46.
 <a href="https://doi.org/10.1111/j.1442-9993.2001.01070.pp.x"

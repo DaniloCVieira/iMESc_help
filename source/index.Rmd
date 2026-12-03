@@ -45,7 +45,7 @@ This guide is organized into the following sections:
 
 4.  [**Datalist**](#datalist): the core data structure of [iMESc]{.imesc} and its attributes.
 
-5.  [**Main Analyses**](#main-analyses): a quick reference to the analyses available, where to find them in the app and the packages behind them.
+5.  [**What can I do with iMESc?**](#what-can-i-do): from common questions to the tools that answer them.
 
 6.  [**Essentials of Building a Workflow in iMESc**](#essentials-of-building-a-workflow-in-imesc): the generic steps of a typical workflow.
 
@@ -53,9 +53,11 @@ This guide is organized into the following sections:
 
 8.  [**Sidebar menu**](#sidebar-menu): the analysis modules, their parameters and results.
 
-9.  [**Packages & Functions**](#packages-functions): the main R packages and functions used in [iMESc]{.imesc}.
+9.  [**Main Analyses**](#main-analyses): reference tables of the methods available, with their R packages and references.
 
-10. [**Model-specific tuning**](#model-specific-tuning): the tuning parameters of each supervised algorithm.
+10. [**Packages & Functions**](#packages-functions): the main R packages and functions used in [iMESc]{.imesc}.
+
+11. [**Model-specific tuning**](#model-specific-tuning): the tuning parameters of each supervised algorithm.
 :::
 
 <img id="intro_fig" src="images/intro.jpg" alt="iMESc: clustering, spatial layers, 3D surfaces, self-organizing maps and regression around a globe">
@@ -223,10 +225,22 @@ The app is built using widgets: web elements that users interact with. The stand
 
 : Table S3.1 - iMESc widgets
 
-Two other elements appear in all modules:
+Other controls that appear often:
+
+-   **Button groups**: a row of joined buttons (e.g. **Copy** \| **Move**, or **Classification** \| **Regression**). They work like radio buttons: the highlighted button is the selected option.
+-   **Switches**: on/off toggles, equivalent to a checkbox.
+-   **Drag-and-drop lists**: blocks that are dragged to set an order, e.g. the levels of a new factor in [Exchange Attributes](#exchange-attributes) or the order of the operations in [Transformations](#transformations).
+-   **Colour fields** and palette pickers: click to choose a colour or a palette; new palettes are made with [Create Palette](#create-palette).
+-   **Sliders**: drag to set a number within a range.
+
+The interface follows a few conventions:
 
 -   **Boxes**: the controls and results are grouped in titled boxes. The **-** button at the left of a box title collapses the box and **+** expands it again.
 -   **Help icons** (question mark): hovering shows a short explanation of the control; some icons, when clicked, open a window with details, formulas and references.
+-   **RUN** buttons: analyses that take time are computed only when **RUN** (or **RUN >>**) is clicked. After a setting changes, click it again to update the result.
+-   **Links starting with +** (e.g. **+ select columns**, **+ Train multiple models**, **+ Palette**) show extra options that are hidden by default.
+-   **Save** (floppy disk) and **delete** (trash) buttons next to a result store it in the Datalist or remove it; saving opens a dialog to name it ([Save changes and models](#save-changes-and-models)).
+-   **Download** buttons save figures and tables ([Downloading figures and tables](#downloading-figures-and-tables)).
 
 # Datalist
 
@@ -297,126 +311,27 @@ A Datalist also stores the models trained in iMESc (SOM, k-means, hierarchical c
 
 To access the analyses you need at least one Datalist, created by [uploading](#upload) your own data or by using the [example data](#use-example-data). See [Create a Datalist](#create-a-datalist) for the file formats.
 
-# Main Analyses
+# What can I do with iMESc? {#what-can-i-do}
 
-The tables below list the main analyses available in iMESc by sidebar menu (and by pre-processing tool), with their abbreviations, the R packages that perform them and a reference. "iMESc" in the Package column means that the method is written in the iMESc code. For details, see the section of each module.
+A one-screen map from common questions to the tools that answer them. The complete list of methods, with their R packages and references, is in [Main Analyses](#main-analyses).
 
-| Tab | Analysis | Abbreviation | Package | Reference |
-|-----|----------|--------------|---------|-----------|
-| 1. Summaries | Summaries of the Datalist attributes | \- | base R | \- |
-| 2. Boxplot | Box and violin plots | \- | ggplot2 | \- |
-| 3. Ridges | Ridgeline density plots | \- | ggridges | \- |
-| 4. Pair plot | Scatterplot matrix with correlations | \- | GGally | \- |
-| 5. Correlation plot | Pearson's correlation | \- | stats, corrplot | Pearson (1895) |
-| | Kendall's correlation | \- | stats, corrplot | Kendall (1938) |
-| | Spearman's correlation | \- | stats, corrplot | Spearman (1904) |
-| 6. MDS | Nonmetric Multidimensional Scaling | MDS | vegan | Shepard (1962) |
-| 7. PCA | Principal Component Analysis | PCA | stats | Pearson (1901) |
-| 8. RDA | Redundancy Analysis | RDA | vegan | Legendre & Legendre (2012) |
-| 9. segRDA | Split Moving Window analysis, piecewise Redundancy Analysis | SMW, pwRDA | segRDA | Vieira et al. (2019) |
-| 10. Temporal Descriptives | Time series, period summaries, autocorrelation function | ACF | stats | \- |
-| | Trend: linear regression, Mann-Kendall test and Sen's slope | MK | stats, iMESc | Mann (1945); Sen (1968) |
-| | Seasonal-trend decomposition by loess | STL | stats | Cleveland et al. (1990) |
-| 11. Scatter plot | Linear, polynomial, logarithmic, exponential, power, logistic, Gompertz, Michaelis-Menten, asymptotic and loess fits | \- | stats | \- |
-| 12. Histogram | Histograms, density and normal curves, Shapiro-Wilk test | \- | ggplot2, stats | \- |
-
-: Table S5.1 - Descriptive tools
-
-| Tab | Analysis | Abbreviation | Package | Reference |
-|-----|----------|--------------|---------|-----------|
-| 1. Diversity indices | N, S, Margalef, Simpson, InvSimpson, Shannon, Hlog2, Hlog10, J', Dom_rel, Skewness, Chao1, Fisher, BP | \- | vegan | \- |
-| 2. Niche Analysis | Outlying Mean Index | OMI | ade4 | Dolédec et al. (2000) |
-| 3. Simper Analysis | Similarity percentages | SIMPER | vegan | Clarke (1993) |
-| 4. Indicator species analysis | Indicator value and correlation indices | IndVal | indicspecies | Dufrêne & Legendre (1997) |
-
-: Table S5.2 - Biodiversity tools
-
-| Tab | Analysis | Abbreviation | Package | Reference |
-|-----|----------|--------------|---------|-----------|
-| Circles, Pies, Scatter3D, Raster | Maps of point values, factor proportions, 3D scatter and raster grids | \- | ggplot2, leaflet, plotly, sf, scatterpie, leaflet.minicharts, raster | \- |
-| Interpolation | Ordinary kriging | \- | gstat, automap | \- |
-| | Inverse Distance Weighting | IDW | gstat | Shepard (1968) |
-| | k-Nearest Neighbors | knn | caret | Fix & Hodges (1951) |
-| | Support Vector Machine with Radial Basis Function Kernel | svmRadial | kernlab | Karatzoglou et al. (2004) |
-| | Gaussian Process with Radial Basis Function Kernel | gaussprRadial | kernlab | Karatzoglou et al. (2004) |
-| | Support Vector Machine with Radial Basis Function Kernel and Cost Parameter Optimization | svmRadialCost | kernlab | Karatzoglou et al. (2004) |
-| Autocorrelation | Global Moran's I and Geary's C | \- | iMESc, geodist | Moran (1950); Geary (1954) |
-| | Local Moran (Local Indicators of Spatial Association) | LISA | iMESc, geodist | Anselin (1995) |
-| | Correlogram | \- | iMESc, geodist | \- |
-| | Semivariogram | \- | gstat | \- |
-| Surface (3D), Stack (3D) | 3D surfaces and stacked layers | \- | plot3D, plotly | \- |
-
-: Table S5.3 - Spatial Tools
-
-| Menu | Analysis | Abbreviation | Package | Reference |
-|------|----------|--------------|---------|-----------|
-| Self-Organizing Maps | Self-Organizing Maps (one or several layers) | SOM | kohonen | Kohonen (1982) |
-| Hierarchical Clustering | Hierarchical clustering (`hclust`, `agnes`, `diana`) | HC | factoextra, stats, cluster | Sneath (1957) |
-| K-means | k-means clustering (Hartigan-Wong, Forgy/Lloyd, MacQueen) | \- | stats | MacQueen (1967) |
-| Density-based (DBSCAN) | Density-Based Spatial Clustering of Applications with Noise | DBSCAN | iMESc, RANN | Ester et al. (1996) |
-| | Hierarchical DBSCAN | HDBSCAN | iMESc, RANN | Campello et al. (2013) |
-
-: Table S5.4 - Unsupervised Algorithms
-
-The supervised models are trained with the `caret` package (Kuhn, 2008), which calls the package of each model. They are listed as grouped in the **Model** picker of the [Supervised Algorithms](#supervised-algorithms).
-
-| Group | Model | Abbreviation | Package | Reference |
-|-------|-------|--------------|---------|-----------|
-| Tree-based | Random Forest | rf | randomForest | Breiman (2001) |
-| | Stochastic Gradient Boosting | gbm | gbm | Friedman (2001) |
-| | Conditional Inference Random Forest | cforest | party | Hothorn et al. (2006) |
-| | Classification and Regression Trees | rpart | rpart | Breiman et al. (1984) |
-| | Tree Models from Genetic Algorithms | evtree | evtree | Grubinger et al. (2014) |
-| Miscellaneous Methods | Naive Bayes | nb | klaR | Duda et al. (2012) |
-| | k-Nearest Neighbors | knn | caret | Fix & Hodges (1951) |
-| | Supervised Self-Organizing Maps | xyf | kohonen | Melssen et al. (2006) |
-| | Generalized Linear Model | glm | stats | Nelder & Wedderburn (1972) |
-| Kernel | Gaussian Process with Radial Basis Function Kernel | gaussprRadial | kernlab | Karatzoglou et al. (2004) |
-| | Support Vector Machine with Linear Kernel | svmLinear | kernlab | Karatzoglou et al. (2004) |
-| | Support Vector Machine with Radial Basis Function Kernel | svmRadial | kernlab | Karatzoglou et al. (2004) |
-| | Support Vector Machine with Radial Basis Function Kernel and Cost Parameter Optimization | svmRadialCost | kernlab | Karatzoglou et al. (2004) |
-| Neural network | Stacked AutoEncoder Deep Neural Network | dnn | deepnet | Vincent et al. (2010) |
-| | Model Averaged Neural Network | avNNet | nnet | Ripley (1996) |
-| | Neural Network | nnet | nnet | Ripley (1996) |
-| | Neural Networks with Feature Extraction | pcaNNet | nnet | Ripley (1996) |
-| | Monotone Multi-Layer Perceptron Neural Network | monmlp | monmlp | Lang (2005) |
-| | Multi-Layer Perceptron, with multiple layers | mlpML | RSNNS | Bergmeir & Benítez (2012) |
-| Feature selection | Feature Selection using randomForest Genetic Algorithm | rfGA | caret, randomForest | Kuhn (2008) |
-
-: Table S5.5 - Supervised Algorithms: models
-
-| Menu | Analysis | Abbreviation | Package | Reference |
-|------|----------|--------------|---------|-----------|
-| Supervised Algorithms (validation) | Repeated k-fold cross-validation, bootstrap, leave-one-out, leave-group-out and adaptive cross-validation | CV, LOOCV, LGOCV | caret | Kuhn (2008) |
-| | Spatial block cross-validation | \- | iMESc, sf | \- |
-| | Temporal block cross-validation (leave-one-block-out and prequential) | \- | iMESc | \- |
-| | Spatiotemporal block cross-validation | \- | iMESc, sf | \- |
-| Supervised Algorithms (results) | Variable importance | \- | caret | Kuhn (2008) |
-| | Permutation feature importance | \- | iMESc | \- |
-| | Partial dependence | \- | pdp | \- |
-| | Random forest explainer (minimal depth, interactions) | \- | randomForestExplainer | \- |
-| Compare Models | Comparison of resampling results (summary, box, density, dot and pair plots, pairwise differences) | \- | caret | Kuhn (2008) |
-
-: Table S5.6 - Supervised Algorithms: validation and interpretation, and Compare Models
-
-| Tool | Analysis | Abbreviation | Package | Reference |
-|------|----------|--------------|---------|-----------|
-| Transformations | Transformations and standardizations (e.g. log, Hellinger) | \- | vegan, base R | \- |
-| Data imputation | `knn`, `bagImpute`, `medianImpute` | \- | caret | Kuhn (2008) |
-| | `pmm`, `rf`, `cart` | \- | mice | \- |
-| Data partition | Random or balanced (by class) partition into training and test sets | \- | caret | Kuhn (2008) |
-| Options \> Temporal Features | Lags, leads, moving-window statistics, changes, anomalies, cumulative values and seasonal terms | \- | iMESc | \- |
-| Options \> Spatio-temporal Features | Nearest-neighbour values, spatial context, local anomalies, space-time lags and distances | \- | iMESc | \- |
-| Options \> Outlier Handling | Robust z (MAD), IQR (Tukey fences), z-score, percentiles, generalized ESD, Hampel filter, Mahalanobis distance (classical and robust) | \- | iMESc | Tukey (1977); Iglewicz & Hoaglin (1993); Rosner (1983) |
-| Options \> SMOTE | Synthetic Minority Over-sampling Technique (classic and Borderline-SMOTE) | SMOTE | iMESc | Chawla et al. (2002); Han et al. (2005) |
-| | SMOTE for regression | SMOTER | iMESc | Torgo et al. (2013) |
-| Options \> Classic Statistics | Assumption tests (Shapiro-Wilk, Levene, Bartlett, Fligner-Killeen), t tests, ANOVA with fixed and random factors, correlation, linear regression, GLM | ANOVA, GLM | stats, MASS, iMESc | Underwood (1997) |
-| | Mann-Whitney, Wilcoxon, Kruskal-Wallis, Friedman, rank correlations, chi-square and Fisher tests | \- | stats | \- |
-| | Permutational multivariate analysis of variance and test of multivariate dispersions | PERMANOVA, PERMDISP | iMESc, vegan | Anderson (2001, 2006) |
-| | Analysis of similarities | ANOSIM | vegan | Clarke (1993) |
-| | Mantel and partial Mantel tests | \- | vegan | Mantel (1967) |
-
-: Table S5.7 - Pre-processing tools
+| I want to... | Go to |
+|----|----|
+| Load my data, or try iMESc with example data | [Create a Datalist](#create-a-datalist) |
+| Check, clean and prepare the data | [Filter observations](#filter-observations), [Filter variables](#filter-variables), [Outlier Handling](#outlier-handling), [Data imputation](#data-imputation), [Transformations](#transformations), [Aggregate](#aggregate) |
+| Summarize and explore the variables | [Summaries](#desc-summaries), [Boxplot](#desc-boxplot), [Histogram](#desc-histogram), [Correlation plot](#desc-correlation-plot) |
+| See the main gradients and how the observations are arranged along them | [PCA](#desc-pca), [MDS](#desc-mds) |
+| Relate a set of variables (e.g. species) to another (e.g. environment) | [RDA](#desc-rda); breaks along a gradient: [segRDA](#desc-segrda) |
+| Explore time series: trend, seasonality, autocorrelation | [Temporal Descriptives](#desc-temporal-descriptives) |
+| Compute diversity, find indicator or characteristic species | [Biodiversity Tools](#biodiversity-tools) |
+| Test whether groups differ or variables are related | [Classic Statistics](#classic-statistics) |
+| Map variables, interpolate between sampling points, measure spatial autocorrelation | [Spatial Tools](#spatial-tools) |
+| Find groups of similar observations | [Unsupervised Algorithms](#unsupervised-algorithms) (SOM, hierarchical clustering, k-means, DBSCAN) |
+| Create predictors from time or from the neighbourhood | [Temporal Features](#temporal-features), [Spatio-temporal Features](#spatio-temporal-features) |
+| Predict a variable or a class from other variables | [Supervised Algorithms](#supervised-algorithms), then [Reading model performance](#reading-model-performance) |
+| Choose the best subset of predictors | [Feature selection with rfGA](#feature-selection-with-rfga) |
+| Compare several trained models | [Compare Models](#compare-models) |
+| Save the work and continue later, or share it | [Savepoint](#savepoint) |
 
 # Essentials of Building a Workflow in iMESc
 
@@ -525,12 +440,7 @@ Saving data changes and trained models is a recurring step in iMESc. When someth
 ::: square
 ![](images/imesc-essentials-savepoint.png){style="float: right;" width="400"}
 
-A savepoint is a single `.rds` file with the whole workspace: the Datalists with their attributes, saved models and comments, and the created palettes, among other contents. It allows you to stop and continue an analysis later, on the same or on another computer, and to share the data and results of a workflow.
-
--   **Download**: click the [Savepoint](#savepoint) button of the pre-processing tools and, in **Create a savepoint:**, click **Download**. The file `Savepoint_<date>.rds` is downloaded.
--   **Restore**: in **Load a savepoint:**, click **Browse...**, select one or more savepoint files, read the warning and click **Proceed**.
-
-The [Savepoint](#savepoint) section lists everything a savepoint stores and shows how to read it in R without iMESc.
+A savepoint is a single `.rds` file with the whole workspace: the Datalists with their attributes, saved models and comments, and the created palettes, among other contents. It allows you to stop and continue an analysis later, on the same or on another computer, and to share the data and results of a workflow. It is downloaded and loaded with the [Savepoint](#savepoint) button of the pre-processing tools; that section also lists everything a savepoint stores and shows how to read it in R without iMESc.
 :::
 
 ::: callout-important
@@ -712,6 +622,30 @@ Monthly gridded oceanographic, biogeochemical, optical, wind and sea-surface tem
 
 Moving the mouse over the cog button opens the **Options** menu, a numbered list of 17 tools for editing Datalists. The question-mark icon of each item shows a short description, and clicking an item opens the tool. Items 16 and 17, which delete data, are shown in brown. The sub-sections below follow the order of the menu.
 :::
+
+<div style="clear: both;"></div>
+
+| \# | Tool | Group | What it does | Result |
+|----|----|----|----|----|
+| 1 | [Rename Datalist](#rename-datalist) | Manage Datalists | Renames and reorders Datalists. | Changes the Datalists |
+| 2 | [Merge Datalists](#merge-datalists) | Manage Datalists | Joins Datalists by columns or by rows. | New Datalist |
+| 3 | [Exchange Attributes](#exchange-attributes) | Edit attributes | Copies or moves columns between attributes, converting factors and numbers. | Changes the Datalist |
+| 4 | [Replace Attributes](#replace-attributes) | Edit attributes | Replaces an attribute with a new file. | Changes the Datalist |
+| 5 | [Edit Datalist columns](#edit-datalist-columns) | Edit attributes | Removes or renames columns; joins factors. | Changes the Datalist |
+| 6 | [Edit model names](#edit-model-names) | Manage Datalists | Renames saved models. | Changes the Datalist |
+| 7 | [Transpose Datalist](#transpose-datalist) | Edit attributes | Swaps rows and columns. | New Datalist |
+| 8 | [SHP toolbox](#shp-toolbox) | Maps | Creates Base-, Layer- and Extra-Shapes from shapefiles. | Changes the Datalist |
+| 9 | [Edit Temporal-Attribute](#edit-temporal-attribute) | Time and space | Adds a temporal column at another resolution (month, season...). | Save changes |
+| 10 | [Temporal Features](#temporal-features) | Time and space | Lags, rolling summaries, anomalies and seasonal terms as predictors. | Save changes |
+| 11 | [Spatio-temporal Features](#spatio-temporal-features) | Time and space | Neighbourhood values and space-time lags as predictors. | Save changes |
+| 12 | [Outlier Handling](#outlier-handling) | Data quality | Detects and treats extreme values. | Save changes |
+| 13 | [SMOTE](#smote) | Data quality | Creates synthetic rows of rare classes or values (training data only). | Save changes |
+| 14 | [Run Script](#run-script) | Advanced | Runs R code on the Datalists. | Depends on the code |
+| 15 | [Classic Statistics](#classic-statistics) | Analysis | Hypothesis tests. | Results only |
+| 16 | [Datalist manager](#datalist-manager) | Manage Datalists | Tree of Datalists, attributes and models; deletes items. | Changes the Datalists |
+| 17 | [Delete Datalist](#delete-datalist) | Manage Datalists | Deletes Datalists. | Deletes |
+
+: Table S7.2.1 - Options tools. **Changes the Datalist**: the change is applied to the existing Datalist when confirmed; create a [Savepoint](#savepoint) first if you may want to go back. **Save changes**: the result is saved as a new Datalist or replaces the current one, as chosen in the [Save Changes](#saving-pre-processing-results) dialog.
 
 ### Rename Datalist {#rename-datalist}
 
@@ -1024,7 +958,7 @@ A predictor **leaks** when it contains information that would not be available w
 
 Every variable created by this tool is recorded in the Datalist attribute `temporal_feature_meta` (source variable, type, step or window, whether it includes $x_t$ or future values, grouping, time column). The [Supervised Algorithms](#supervised-algorithms) module uses this record in the temporal validation to flag predictors and horizons with leakage, and to recompute the derived predictors from its own predictions in the recursive horizon evaluation.
 
-#### Output and saving {#save-changes-dialog}
+#### Output and saving {#temporal-features-output}
 
 | Control | Description |
 |----|----|
@@ -1034,7 +968,7 @@ Every variable created by this tool is recorded in the Datalist attribute `tempo
 | **Create** | Opens the **Save Changes** dialog. |
 | **Restart** | Empties the recipe and resets all options to their defaults (the selected Datalist is kept). |
 
-The **Save Changes** dialog is used by Temporal Features, Spatio-temporal Features, Outlier Handling and SMOTE. It shows a summary of the new Datalist and two options: **Create** saves it as a new Datalist under the name typed in the box (the box is filled with a name not used by any Datalist; a name that already exists is refused with an error message), and **Replace** overwrites the Datalist chosen in the list. Click **confirm** to save. With **Create** the original Datalist is not modified. The result keeps the Factor-, Coords- and Temporal-Attributes and the shapes of the source Datalist, for the rows it contains.
+**Create** opens the [Save changes](#saving-pre-processing-results) dialog, the same used by the other pre-processing tools (and by Spatio-temporal Features, Outlier Handling and SMOTE): **Create** saves a new Datalist, leaving the original unchanged, and **Replace** overwrites the Datalist chosen in the list. The result keeps the Factor-, Coords- and Temporal-Attributes and the shapes of the source Datalist, for the rows it contains.
 
 ### Spatio-temporal Features {#spatio-temporal-features}
 
@@ -1087,7 +1021,7 @@ Unlike Temporal Features, this tool does not record metadata on the variables it
 
 #### Output
 
-The **Output** box works as in Temporal Features: **Mode** (**Append** or **New datalist**), **New name** (default `spatiotemporal_features`), **Preview** (first 10 rows), **Create** (opens the [Save Changes](#save-changes-dialog) dialog) and the **Recipe** with **clear**.
+The **Output** box works as in Temporal Features: **Mode** (**Append** or **New datalist**), **New name** (default `spatiotemporal_features`), **Preview** (first 10 rows), **Create** (opens the [Save Changes](#saving-pre-processing-results) dialog) and the **Recipe** with **clear**.
 
 ### Outlier Handling {#outlier-handling}
 
@@ -1159,7 +1093,7 @@ The actions are compared in Fig. S7.2.4d. **Flags to treat** lists the flagged v
 | **Replace by the median** | The median of the variable in the group, computed without the flagged values. |
 | **Remove the observations** | The observations with a selected flag are deleted from the Datalist. |
 
-For the multivariate methods the actions are **Replace the observation values by NA** (all the checked variables of the flagged observation) and **Remove the observations**. **Preview** shows boxplots of the original and treated values and a table of N, mean and SD before and after, and the minimum and maximum after. **Create Datalist** opens the [Save Changes](#save-changes-dialog) dialog with a proposed name (`<Datalist>_outliers_NA`, `_capped`, `_outliers_median` or `_no_outliers`).
+For the multivariate methods the actions are **Replace the observation values by NA** (all the checked variables of the flagged observation) and **Remove the observations**. **Preview** shows boxplots of the original and treated values and a table of N, mean and SD before and after, and the minimum and maximum after. **Create Datalist** opens the [Save Changes](#saving-pre-processing-results) dialog with a proposed name (`<Datalist>_outliers_NA`, `_capped`, `_outliers_median` or `_no_outliers`).
 
 ### SMOTE {#smote}
 
@@ -1218,7 +1152,7 @@ $$\mathbf{x}_{new} = \mathbf{x}_i + u\,(\mathbf{x}_{nn}-\mathbf{x}_i), \qquad u 
 
 #### Output
 
-**Preview** fills the **Preview output** box: number of synthetic rows, variables used, a table of the size of each group (**Before**, **After**, **Added**), and how each attribute was handled. **Run SMOTE** opens the [Save Changes](#save-changes-dialog) dialog (proposed name `<Datalist X>_smote` or `_smoter`). The new Datalist contains:
+**Preview** fills the **Preview output** box: number of synthetic rows, variables used, a table of the size of each group (**Before**, **After**, **Added**), and how each attribute was handled. **Run SMOTE** opens the [Save Changes](#saving-pre-processing-results) dialog (proposed name `<Datalist X>_smote` or `_smoter`). The new Datalist contains:
 
 -   **Numeric-Attribute**: the selected predictors (and the response, in regression) of the observations without missing values in these variables (and in the class), followed by the synthetic rows `SMOTE_1`, `SMOTE_2`, ... or `SMOTER_1`, ...
 -   **Factor-Attribute**: the factors of Datalist X plus, in classification, the class factor from Datalist Y. Synthetic rows receive their class and NA in the other factors. `SMOTE_source` marks original and synthetic rows; in regression, `SMOTER_region` gives the region of the response of every row, original or synthetic: `Regular`, `Rare low` or `Rare high`.
@@ -1245,220 +1179,9 @@ names(saved_data)[1] <- "new name"           # renames the first Datalist
 Changes made by a script are permanent and cannot be undone. Create a [Savepoint](#savepoint) before running code that modifies Datalists.
 :::
 
-### Classic Statistics {#classic-statistics}
+### Classic Statistics {#options-classic-statistics}
 
-Classic Statistics runs standard hypothesis tests on the variables of a Datalist. The tests answer questions such as: do the groups of a sampling design differ (e.g. zones and seasons)? Are two variables related? How does a response depend on a set of predictors? Use them to test hypotheses planned with the sampling design, or to check patterns found with the descriptive and machine-learning tools. Results are not saved in the Datalist, so download the tables and plots you need.
-
-A p-value is the probability of a result at least as extreme as the one observed if the null hypothesis (no difference, no association) were true. It is not the probability that the hypothesis is true, and it does not measure the size of an effect: with large samples, trivial differences become significant. Read the p-value together with the effect size and the confidence interval that each test reports.
-
-::: callout-important
-Three points apply to every tab:
-
--   **Independence.** All tests assume independent observations, except where the design accounts for the dependence (pairs, blocks, random or nested factors). Repeated samples from the same station, or samples close in space or time, are not independent replicates. Analysing them as if they were makes the p-values too small. Declare the structure in the design whenever the tab allows it.
--   **Multiple tests.** The tabs that accept several variables run one test per variable, with no correction across variables. With 20 variables tested at alpha = 0.05, about one is expected to be significant by chance. Corrections are applied only within a test: to the pairs of variables in the two correlation tabs, and to the pairwise comparisons after Welch's ANOVA, Kruskal-Wallis, Friedman and ANOSIM.
--   **Missing values.** Each test uses only the observations without missing values in the variables and factors involved, so N can differ between tests.
-:::
-
-#### Setup and results
-
-**Setup** selects the **Datalist** (only Datalists with numeric variables are listed) and the **Significance level** (alpha, default 0.05) used to interpret the p-values. It also shows the number of observations, numeric variables and factors. The tests are in three groups of tabs: **Parametric**, **Non-parametric** and **Multivariate**. Within each group, the tabs follow the usual order of an analysis: check assumptions, compare groups, relate variables, then fit models. Each tab has:
-
--   a **Parameters** box with the options and the **RUN** button;
--   a **Results** box with **Tables** / **Plots**, a **Table** or **Plot** selector, the **Variables** (or **Terms**) to show, **Base size**, and the **Download table** / **Download plot** links. A green box above the results gives a short interpretation, with notes on anything that could not be computed.
-
-Results are cleared when another Datalist is selected. The **?** next to the title opens a summary of every tab, with references.
-
-#### Parametric tests
-
-Parametric tests assume a distribution for the data, usually normal residuals with equal variances among groups, and test means or model coefficients. When these assumptions hold, they are more powerful than rank-based tests. With moderate, balanced samples, t tests and ANOVA tolerate moderate non-normality. Unequal variances are a more serious problem, especially when the group sizes also differ. Start with **1. Assumptions**. If the assumptions fail, try a transformation, Welch's versions of the tests, or the non-parametric tests.
-
-| Tab | Purpose | Main assumptions |
-|----|----|----|
-| **1. Assumptions** | Normality and homogeneity of variances | — |
-| **2. t tests** | Compare two groups | Normal values (or large samples); independence |
-| **3. ANOVA** | Compare groups in designs with one or more factors | Normal residuals, equal variances (except Welch) |
-| **4. Correlation** | Linear association between pairs of variables | Linear relationship, approximately normal variables |
-| **5. Regression** | Linear model of a response | Linear effects, normal residuals with constant variance |
-| **6. GLM** | Generalized linear model | Distribution and link chosen for the response |
-
-#### Parametric: 1. Assumptions
-
-Checks normality within groups and equality of variances among groups before a t test or ANOVA, and shows whether a transformation helps. For ANOVA and regression, the assumptions apply to the residuals, not to the raw values. **3. ANOVA** and **5. Regression** check their own residuals, so use those checks for the final model.
-
-| Parameter | Description |
-|----|----|
-| **Variables** | Numeric-Attribute variables to check. |
-| **Groups** | Optional factor: normality is tested within each level, and the homogeneity of variances among the levels. |
-| **Transformation** | **Original values**, **log10**, **log(x+1)**, **Square root**: check the assumptions on transformed values. |
-
-Tables:
-
--   **Normality (Shapiro-Wilk)**: N, mean, SD, skewness, W and p for each variable and group. Tested only for 3 to 5000 values.
--   **Homogeneity of variances**: three tests. Levene's test centred on the median (Brown & Forsythe, 1974) is robust and is the one used in the interpretation. Bartlett's test is more powerful but also reacts to non-normality. The Fligner-Killeen test is rank-based.
-
-Plots: **Q-Q plot**, **Histogram**, **Boxplot**. Formal tests depend on sample size. With few observations they rarely detect real departures, and with many observations they flag departures too small to matter. Judge mainly from the Q-Q plot: points close to the line are consistent with normality, and curved ends indicate skewness or heavy tails.
-
-#### Parametric: 2. t tests
-
-Compares the mean of a variable between two groups, e.g. two zones or two seasons. **Welch's t test** is the default because it remains valid when the variances differ and loses little power when they are equal. Use the **Paired t test** when the same units are measured in both groups, e.g. the same stations in two seasons. Pairing removes the variation among units, and analysing paired data as independent groups violates the independence assumption.
-
-| Parameter | Description |
-|----|----|
-| **Variables** | One test per variable. |
-| **Groups**, **Group 1**, **Group 2** | Factor and the two levels compared. |
-| **Test** | **Welch's t test** (default, unequal variances allowed), **Student's t test** (equal variances), **Paired t test** (the same units in both groups). |
-| **Pairs** | Paired test: factor identifying the pairs (e.g. station); each pair needs one observation in each group. |
-| **Alternative** | **Two-sided**, **Group 1 greater**, **Group 1 less**. |
-| **Confidence level** | Of the interval of the difference (0.95). |
-
-Tables: **Test results** and **Descriptives**. **Test results** gives the means, the difference with its confidence interval, the statistic, df, p and an effect size. For independent groups, the effect size is Cohen's d: the difference between the means in units of the pooled SD. For paired data, it is Cohen's $d_z$: the mean difference divided by the SD of the differences. By convention, values of about 0.2, 0.5 and 0.8 are small, medium and large. Plots: **Boxplot**, **Mean and CI**, **Paired lines** (paired test).
-
-#### Parametric: 3. ANOVA
-
-ANOVA tests whether the mean of a response differs among the levels of one or more factors. It splits the total variation among the terms of the design (factors, their interactions and nested terms) and tests each term against the appropriate error term. Enter the design exactly as it was sampled, e.g. sites nested in zones, all sampled in several seasons. The fixed/random and crossed/nested structure determines the denominator of each F. If a random or nested factor is left out, or entered as fixed, the terms above it are tested against the residual and look more significant than they are (pseudoreplication).
-
-| Parameter | Description |
-|----|----|
-| **Variables** | Response variables (one analysis per variable). |
-| **Method** | **ANOVA** or **Welch's ANOVA** (one factor, the first of the design; unequal variances). |
-| **Design** | Up to 4 factors, each **Fixed** (levels chosen on purpose: treatments, zones, seasons) or **Random** (levels representing a population: sites, blocks), and **Not nested** or nested **in** another factor (e.g. Site nested in Zone; a nested factor is treated as random). Crossed factors generate interactions. |
-| **Exclude terms** | Interaction or nested terms removed from the model; their variation is pooled with the residual (Underwood, 1997, usually for p > 0.25). Needed when the design has no replication. |
-| **Sums of squares** | **Type I (sequential)** (default), **Type II**, **Type III (partial)**; equal in balanced designs. |
-| **Fixed effects sum to zero** | Rules of Cornfield & Tukey (1956) for the expected mean squares of mixed models, as Underwood (1997) and the GAD R package (checked). Uncheck for the expected mean squares of SPSS and SAS proc GLM. |
-| **Post-hoc test**, **Post-hoc for**, **Within levels of** | **Tukey HSD** (Tukey-Kramer for unequal n), **Student-Newman-Keuls (SNK)** or **None**, for a fixed factor, optionally within each level of another factor (when the interaction is significant). The standard error comes from the mean square of the denominator of the term. Tukey HSD keeps the chance of any false positive among all the comparisons at alpha. SNK is more powerful but does not fully control that chance. |
-| **Post-hoc correction** | Welch's ANOVA: correction of the pairwise Welch t tests (**Holm**, **Benjamini-Hochberg (FDR)**, **Bonferroni**, **None**). |
-
-The F of each term uses the denominator given by its expected mean squares (EMS): e.g. a fixed factor crossed with a random factor is tested over their interaction, and a factor over the random factor nested in it. When no single mean square matches, a linear combination is used, with Satterthwaite degrees of freedom. With fixed factors only, every F is over the residual (classical ANOVA).
-
-Tables:
-
--   **ANOVA table**: df, sums of squares, mean squares, F, the denominator and its df, p, and partial eta squared (the sum of squares of the term divided by the sum of that term and the residual).
--   **Expected mean squares**.
--   **Components of variation**: how much each term contributes to the variability, e.g. to compare variation among sites with variation among zones.
--   **Post-hoc comparisons**.
--   **Residual checks**: Shapiro-Wilk on the residuals; Levene and Cochran's C among the cells of the design, or among the levels of the largest term with replication. Cochran's C assumes equal sample sizes.
--   **Descriptives**.
-
-Plots: **Boxplot**, **Mean and CI** (an interaction plot with two or more factors), **Residuals vs fitted**, **Residual Q-Q**.
-
-Read the table from the interactions down. A significant interaction means that the effect of one factor depends on the level of the other, so the main effects cannot be interpreted alone. In that case, compare the levels of one factor within each level of the other (**Within levels of**).
-
-#### Parametric: 4. Correlation
-
-Pearson's r measures the strength and direction of a linear relationship, from −1 to 1. $r^2$ is the proportion of variance shared by the two variables. The test is run for every pair of the selected **Variables**, and the p-values are adjusted for the number of pairs (**p-value correction**). Always look at the scatter plot. One outlier can create or hide a correlation, and a strong curved relationship can give r near 0. For monotonic but non-linear relationships, or data with outliers, use **3. Rank correlation** (Non-parametric). A correlation does not imply cause: both variables may depend on a third one (e.g. depth).
-
-Tables: **Correlation tests** (N, r, confidence interval, statistic, p, adjusted p; pairs with fewer than 4 complete observations are not tested) and **Correlation matrix**. Plots: **Heatmap** (* adjusted p < alpha) and **Scatter plot** with the least-squares line.
-
-#### Parametric: 5. Regression
-
-Fits a linear model of a numeric response on numeric and factor predictors. Each coefficient is the expected change in the response for one unit of its predictor, with the other predictors held constant. For a factor, each coefficient is the difference from the first level. R² measures the fit to the same data. It is not an estimate of the error on new observations; for prediction, use the [Supervised Algorithms](#supervised-algorithms), which estimate that error by resampling.
-
-| Parameter | Description |
-|----|----|
-| **Response** | Numeric-Attribute variable. |
-| **Numeric predictors**, **Factor predictors** | At least one predictor; factors are coded as contrasts with the first level. |
-| **Standardize numeric predictors** | Mean 0 and SD 1, so that the coefficients are comparable (change of the response per SD of each predictor). |
-
-Tables: **Coefficients** (estimate, SE, t, p, confidence interval), **Model fit** (N, observations excluded, R², adjusted R², residual SE, F test, AIC), **ANOVA (sequential)**, **Residual checks** (Shapiro-Wilk; Breusch-Pagan for constant variance) and **Collinearity (VIF)** with 2 or more numeric predictors (> 5 moderate, > 10 high). Plots: **Fitted line** (one numeric predictor), **Observed vs fitted**, **Residuals vs fitted**, **Residual Q-Q**, **Cook's distance** (reference line at 4/n).
-
-Common problems:
-
--   Correlated predictors (high VIF) make the coefficients unstable and their signs unreliable.
--   **ANOVA (sequential)** tests each term after the terms listed before it (numeric predictors first, then factors, in the order selected). When predictors are correlated, its results depend on that order.
--   Observations with a large Cook's distance strongly influence the fit. Check them before trusting the coefficients.
--   The model describes the relationship only within the range of the observed predictors.
-
-#### Parametric: 6. GLM
-
-A generalized linear model extends the linear model to responses that are not normal and whose variance changes with the mean: counts, presence/absence, proportions and positive skewed values. The **Family** sets the distribution of the response (default **Poisson**). The **Link** relates the mean of the response to the linear combination of predictors; for example, a log link keeps predicted counts positive. Coefficients are on the scale of the link.
-
-| **Family** | Response | **Link** (first = default) |
-|----|----|----|
-| **Gaussian (normal)** | Any continuous value | identity, log, inverse |
-| **Poisson (counts)** | Counts (variance = mean) | log, identity, sqrt |
-| **Quasi-Poisson (overdispersed counts)** | Counts with variance > mean | log, identity, sqrt |
-| **Negative binomial (overdispersed counts)** | Counts with variance > mean (`MASS::glm.nb`) | log, identity, sqrt |
-| **Binomial (presence/absence, proportions)** | Values between 0 and 1 | logit, probit, cloglog, log |
-| **Quasi-binomial (overdispersed proportions)** | Values between 0 and 1 | logit, probit, cloglog, log |
-| **Gamma (positive continuous)** | Positive, right-skewed (biomass, concentrations) | inverse, log, identity |
-| **Inverse Gaussian (positive continuous)** | Positive, right-skewed | 1/mu^2, inverse, log, identity |
-
-The other options are **Response**, **Numeric predictors**, **Factor predictors**, **Offset** (a sampling effort such as area, volume or time, entered as log(offset), to model densities from counts) and **Standardize numeric predictors**. The response is checked against the family (e.g. non-negative integers for counts).
-
-Tables:
-
--   **Coefficients**: z or t tests and Wald confidence intervals. With log and logit links, exp(Estimate) gives rate ratios or odds ratios.
--   **Model fit**: null and residual deviance, deviance explained, Pearson dispersion and AIC, plus theta for the negative binomial.
--   Tests of each term, made by dropping it from the full model: likelihood-ratio tests, or F tests for the families with an estimated dispersion.
-
-Plots: **Fitted curve** (one numeric predictor), **Observed vs fitted**, **Residuals vs fitted**, **Residual Q-Q**, **Cook's distance**.
-
-Common problems:
-
--   **Overdispersion.** Abundance counts usually vary more than a Poisson distribution allows. The p-values are then too small. A Pearson dispersion above 1.5 in a Poisson or binomial model is reported as overdispersion; switch to quasi-Poisson or negative binomial for counts, or quasi-binomial for proportions.
--   **Proportions.** Proportions are fitted without the number of trials, so each observation counts as one trial and the binomial standard errors are not reliable. Prefer quasi-binomial, which estimates the dispersion from the data.
--   **Unequal effort.** When sampling effort differs among observations, use **Offset** instead of dividing the counts by the effort.
-
-#### Non-parametric tests
-
-Rank-based tests replace the values by their ranks. They do not assume normality, are robust to outliers, and also work for ordinal values. The group tests check whether values in one group tend to be larger than in another. They compare medians only when the distributions have the same shape. They still assume independent observations, and with very small samples they have little power.
-
-| Tab | Tests | Outputs |
-|----|----|----|
-| **1. Two groups** | **Mann-Whitney U (Wilcoxon rank-sum)** for independent groups; **Wilcoxon signed-rank (paired)** with a **Pairs** factor. Options as in t tests. | Medians, location difference and confidence interval, statistic, p, effect size $r = \lvert Z\rvert/\sqrt{N}$; Boxplot, Mean and CI, Paired lines. |
-| **2. Several groups** | **Kruskal-Wallis** (independent groups) or **Friedman (blocks)** (groups within **Blocks**, e.g. the same stations in each season; replicates in a block are averaged and blocks without every group are left out); **Post-hoc correction**. | Kruskal-Wallis: H, df, p, epsilon squared ($H/(n-1)$), pairwise Wilcoxon rank-sum tests. Friedman: chi-squared, p, Kendall's W, pairwise Wilcoxon signed-rank tests paired by block. Boxplot, Mean and CI / Block lines. |
-| **3. Rank correlation** | **Spearman** or **Kendall** (preferred with many ties or small samples) for every pair, with **p-value correction**. | As in 4. Correlation (the scatter plot has no fitted line). |
-| **4. Contingency tables** | **Chi-square** (expected counts should be 5 or more; Yates correction for 2 × 2 tables) or **Fisher's exact test**, between **Factor 1** and **Factor 2**; **Simulated p-value** (Monte Carlo, 2000 simulations). | Test with Cramér's V and the percentage of cells with expected counts below 5; observed and expected counts, standardized residuals, row percentages; plots of **Proportions** and **Standardized residuals** (\|residual\| > 2: more or fewer observations than expected). |
-
-#### Multivariate tests
-
-These tests analyse many response variables at once, e.g. the abundances of all species, by comparing the distances between observations. The distance matrix is computed from the selected Numeric-Attribute variables, after an optional **Transformation** (**None**, **Square root**, **Fourth root**, **log(x+1)**, **Presence/absence**, **Hellinger**, **Standardize (z-scores)**), with a chosen **Distance** (**Bray-Curtis**, **Euclidean**, **Jaccard (presence/absence)**, **Manhattan**, **Gower**, **Canberra**, **Kulczynski**).
-
-The transformation and the distance define what "different" means, and the results can change with them. For example:
-
--   Bray-Curtis on raw abundances is dominated by the most abundant species.
--   Square-root and fourth-root transformations give more weight to the less abundant species.
--   Presence/absence and Jaccard consider only which species occur.
--   Euclidean distance suits standardized environmental variables. It is a poor choice for species abundances, because two samples that share many absences appear similar.
-
-P-values are obtained by permutation (**Permutations**, 999 by default; **Seed** for reproducibility). The tests assume that observations are exchangeable under the null hypothesis, not that they are normal.
-
-#### Multivariate: 1. PERMANOVA
-
-Permutational multivariate analysis of variance (Anderson, 2001), as implemented in PERMANOVA+ (Anderson et al., 2008), is the multivariate counterpart of **3. ANOVA**. It splits the variation among samples, measured in the chosen distance, among the terms of the design, and tests whether the group centroids differ. It accepts the same kinds of designs as ANOVA, and the same advice applies: enter the design as it was sampled.
-
-| Parameter | Description |
-|----|----|
-| **Design**, **Exclude terms**, **Fixed effects sum to zero** | As in 3. ANOVA (up to 4 fixed or random factors, crossed or nested). |
-| **Sums of squares** | **Type III (partial)** (default), **Type I (sequential)**, **Type II**. |
-| **Permutation** | **Residuals, reduced model** (default; best power in multi-factor designs), **Raw data** (exact for one-way designs; recommended with fewer than 4 replicates per cell), **Residuals, full model**. The units permuted for each test are the cells of its denominator term. |
-| **Monte Carlo p-values** | P(MC) from the asymptotic permutation distribution (Anderson & Robinson, 2003), for tests with few unique permutations (< 100). |
-| **Covariates** | Optional numeric covariates from a Datalist with the same observations, fitted before the factors (use Type I). |
-| **Pair-wise tests**, **Within levels of** | Pseudo-t tests between every pair of levels of a factor, optionally within the levels of another factor; no correction for multiple tests (as in PERMANOVA+). |
-| **PERMDISP**, **Deviations from** | Test of the homogeneity of multivariate dispersions among the levels of a factor (Anderson, 2006), from the **Centroid** or the **Spatial median**. |
-| **Pseudo-F2 (heterogeneous dispersions)** | Test of the centroids allowing different dispersions (Anderson et al., 2017); one fixed factor, no covariates. |
-
-Tables: **PERMANOVA table** (df, SS, MS, pseudo-F, p (perm), number of unique permutations, p (MC)), **Expected mean squares**, **Components of variation** (S() for fixed and V() for random terms, and their square roots in distance units), **Pair-wise tests** and **Average dissimilarity within groups**, **PERMDISP** (with group means and pair-wise tests) and **Pseudo-F2**. Plots: **PCO of the samples**, **Distances among centroids**, **Residual PCO (effects removed)** (after removing the selected **Terms**), **Components of variation**, **PERMDISP distances**.
-
-::: callout-note
-PERMANOVA is sensitive to differences in dispersion, especially in unbalanced designs. When PERMDISP is significant, a significant PERMANOVA term may reflect differences in dispersion and/or in location.
-:::
-
-#### Multivariate: 2. ANOSIM
-
-Analysis of similarities (Clarke, 1993) tests whether observations are more similar within the levels of a **Groups** factor than between them. It compares the ranks of the dissimilarities between groups with the ranks within groups. It handles one factor only; use PERMANOVA for designs with several factors. Pairwise ANOSIM tests compare every pair of groups, with a **Pairwise correction**.
-
-R ranges from −1 to 1. Near 1, the groups are well separated; near 0, there is no separation. Following Clarke & Gorley (2001), the interpretation describes R > 0.75 as well separated, R > 0.5 as separated with some overlap, R > 0.25 as overlapping but distinguishable, and lower values as barely separable. With many observations, a small R can be significant, so interpret R and not only p. Like PERMANOVA, ANOSIM also responds to differences in dispersion among groups.
-
-Tables: **Global test** and **Pairwise tests**. Plot: **Ranked dissimilarities** within and between groups.
-
-#### Multivariate: 3. Mantel
-
-The Mantel test (Mantel, 1967) asks whether two distance matrices are correlated: are observations that are far apart in one matrix (e.g. in species composition) also far apart in the other (e.g. in environment or in space)? It suits questions that are naturally about distances, such as whether community dissimilarity increases with geographic distance. The Mantel r is a correlation between distances, not between the original variables, and it is usually small even for clear relationships.
-
-Matrix X comes from the selected variables of the Datalist. **Matrix Y** comes from the **Geographic distance** between the observations (Coords-Attribute) or from **Another Datalist** (**Datalist Y**, all its numeric variables, with its own **Transformation** and **Distance**; **Standardize** and **Euclidean** by default). **Control (partial Mantel)** adds a third matrix (geographic distance or **Datalist Z**) whose effect is removed, e.g. community × environment controlling for distance. **Correlation**: **Pearson** or **Spearman**.
-
-The geographic distance is the great-circle distance in km when the first two coordinate columns look like longitude and latitude in degrees, and the Euclidean distance otherwise. Observations are matched by ID across the matrices (at least 5 in common). Table: **Mantel test** (r, p (perm), N). Plot: **Distance scatter**.
+Hypothesis tests on the variables of a Datalist: assumptions, t tests, ANOVA, correlation, regression, GLM, non-parametric tests, PERMANOVA, ANOSIM and Mantel. The tool is opened from this menu and is described in its own section, [Classic Statistics](#classic-statistics).
 
 ### Datalist manager {#datalist-manager}
 
@@ -1740,6 +1463,223 @@ models[lengths(models) > 0]
 ```
 
 Replace the file name in `readRDS` with the path of your savepoint, and "datalist_name" and "model_name" with the names of a saved Datalist and model.
+
+## Classic Statistics {#classic-statistics}
+
+*Opened from* ***Options*** *(item 15 of the cog menu).*
+
+Classic Statistics runs standard hypothesis tests on the variables of a Datalist. The tests answer questions such as: do the groups of a sampling design differ (e.g. zones and seasons)? Are two variables related? How does a response depend on a set of predictors? Use them to test hypotheses planned with the sampling design, or to check patterns found with the descriptive and machine-learning tools. Results are not saved in the Datalist, so download the tables and plots you need.
+
+A p-value is the probability of a result at least as extreme as the one observed if the null hypothesis (no difference, no association) were true. It is not the probability that the hypothesis is true, and it does not measure the size of an effect: with large samples, trivial differences become significant. Read the p-value together with the effect size and the confidence interval that each test reports.
+
+::: callout-important
+Three points apply to every tab:
+
+-   **Independence.** All tests assume independent observations, except where the design accounts for the dependence (pairs, blocks, random or nested factors). Repeated samples from the same station, or samples close in space or time, are not independent replicates. Analysing them as if they were makes the p-values too small. Declare the structure in the design whenever the tab allows it.
+-   **Multiple tests.** The tabs that accept several variables run one test per variable, with no correction across variables. With 20 variables tested at alpha = 0.05, about one is expected to be significant by chance. Corrections are applied only within a test: to the pairs of variables in the two correlation tabs, and to the pairwise comparisons after Welch's ANOVA, Kruskal-Wallis, Friedman and ANOSIM.
+-   **Missing values.** Each test uses only the observations without missing values in the variables and factors involved, so N can differ between tests.
+:::
+
+### Setup and results
+
+**Setup** selects the **Datalist** (only Datalists with numeric variables are listed) and the **Significance level** (alpha, default 0.05) used to interpret the p-values. It also shows the number of observations, numeric variables and factors. The tests are in three groups of tabs: **Parametric**, **Non-parametric** and **Multivariate**. Within each group, the tabs follow the usual order of an analysis: check assumptions, compare groups, relate variables, then fit models. Each tab has:
+
+-   a **Parameters** box with the options and the **RUN** button;
+-   a **Results** box with **Tables** / **Plots**, a **Table** or **Plot** selector, the **Variables** (or **Terms**) to show, **Base size**, and the **Download table** / **Download plot** links. A green box above the results gives a short interpretation, with notes on anything that could not be computed.
+
+Results are cleared when another Datalist is selected. The **?** next to the title opens a summary of every tab, with references.
+
+### Parametric tests
+
+Parametric tests assume a distribution for the data, usually normal residuals with equal variances among groups, and test means or model coefficients. When these assumptions hold, they are more powerful than rank-based tests. With moderate, balanced samples, t tests and ANOVA tolerate moderate non-normality. Unequal variances are a more serious problem, especially when the group sizes also differ. Start with **1. Assumptions**. If the assumptions fail, try a transformation, Welch's versions of the tests, or the non-parametric tests.
+
+| Tab | Purpose | Main assumptions |
+|----|----|----|
+| **1. Assumptions** | Normality and homogeneity of variances | — |
+| **2. t tests** | Compare two groups | Normal values (or large samples); independence |
+| **3. ANOVA** | Compare groups in designs with one or more factors | Normal residuals, equal variances (except Welch) |
+| **4. Correlation** | Linear association between pairs of variables | Linear relationship, approximately normal variables |
+| **5. Regression** | Linear model of a response | Linear effects, normal residuals with constant variance |
+| **6. GLM** | Generalized linear model | Distribution and link chosen for the response |
+
+### Parametric: 1. Assumptions
+
+Checks normality within groups and equality of variances among groups before a t test or ANOVA, and shows whether a transformation helps. For ANOVA and regression, the assumptions apply to the residuals, not to the raw values. **3. ANOVA** and **5. Regression** check their own residuals, so use those checks for the final model.
+
+| Parameter | Description |
+|----|----|
+| **Variables** | Numeric-Attribute variables to check. |
+| **Groups** | Optional factor: normality is tested within each level, and the homogeneity of variances among the levels. |
+| **Transformation** | **Original values**, **log10**, **log(x+1)**, **Square root**: check the assumptions on transformed values. |
+
+Tables:
+
+-   **Normality (Shapiro-Wilk)**: N, mean, SD, skewness, W and p for each variable and group. Tested only for 3 to 5000 values.
+-   **Homogeneity of variances**: three tests. Levene's test centred on the median (Brown & Forsythe, 1974) is robust and is the one used in the interpretation. Bartlett's test is more powerful but also reacts to non-normality. The Fligner-Killeen test is rank-based.
+
+Plots: **Q-Q plot**, **Histogram**, **Boxplot**. Formal tests depend on sample size. With few observations they rarely detect real departures, and with many observations they flag departures too small to matter. Judge mainly from the Q-Q plot: points close to the line are consistent with normality, and curved ends indicate skewness or heavy tails.
+
+### Parametric: 2. t tests
+
+Compares the mean of a variable between two groups, e.g. two zones or two seasons. **Welch's t test** is the default because it remains valid when the variances differ and loses little power when they are equal. Use the **Paired t test** when the same units are measured in both groups, e.g. the same stations in two seasons. Pairing removes the variation among units, and analysing paired data as independent groups violates the independence assumption.
+
+| Parameter | Description |
+|----|----|
+| **Variables** | One test per variable. |
+| **Groups**, **Group 1**, **Group 2** | Factor and the two levels compared. |
+| **Test** | **Welch's t test** (default, unequal variances allowed), **Student's t test** (equal variances), **Paired t test** (the same units in both groups). |
+| **Pairs** | Paired test: factor identifying the pairs (e.g. station); each pair needs one observation in each group. |
+| **Alternative** | **Two-sided**, **Group 1 greater**, **Group 1 less**. |
+| **Confidence level** | Of the interval of the difference (0.95). |
+
+Tables: **Test results** and **Descriptives**. **Test results** gives the means, the difference with its confidence interval, the statistic, df, p and an effect size. For independent groups, the effect size is Cohen's d: the difference between the means in units of the pooled SD. For paired data, it is Cohen's $d_z$: the mean difference divided by the SD of the differences. By convention, values of about 0.2, 0.5 and 0.8 are small, medium and large. Plots: **Boxplot**, **Mean and CI**, **Paired lines** (paired test).
+
+### Parametric: 3. ANOVA
+
+ANOVA tests whether the mean of a response differs among the levels of one or more factors. It splits the total variation among the terms of the design (factors, their interactions and nested terms) and tests each term against the appropriate error term. Enter the design exactly as it was sampled, e.g. sites nested in zones, all sampled in several seasons. The fixed/random and crossed/nested structure determines the denominator of each F. If a random or nested factor is left out, or entered as fixed, the terms above it are tested against the residual and look more significant than they are (pseudoreplication).
+
+| Parameter | Description |
+|----|----|
+| **Variables** | Response variables (one analysis per variable). |
+| **Method** | **ANOVA** or **Welch's ANOVA** (one factor, the first of the design; unequal variances). |
+| **Design** | Up to 4 factors, each **Fixed** (levels chosen on purpose: treatments, zones, seasons) or **Random** (levels representing a population: sites, blocks), and **Not nested** or nested **in** another factor (e.g. Site nested in Zone; a nested factor is treated as random). Crossed factors generate interactions. |
+| **Exclude terms** | Interaction or nested terms removed from the model; their variation is pooled with the residual (Underwood, 1997, usually for p > 0.25). Needed when the design has no replication. |
+| **Sums of squares** | **Type I (sequential)** (default), **Type II**, **Type III (partial)**; equal in balanced designs. |
+| **Fixed effects sum to zero** | Rules of Cornfield & Tukey (1956) for the expected mean squares of mixed models, as Underwood (1997) and the GAD R package (checked). Uncheck for the expected mean squares of SPSS and SAS proc GLM. |
+| **Post-hoc test**, **Post-hoc for**, **Within levels of** | **Tukey HSD** (Tukey-Kramer for unequal n), **Student-Newman-Keuls (SNK)** or **None**, for a fixed factor, optionally within each level of another factor (when the interaction is significant). The standard error comes from the mean square of the denominator of the term. Tukey HSD keeps the chance of any false positive among all the comparisons at alpha. SNK is more powerful but does not fully control that chance. |
+| **Post-hoc correction** | Welch's ANOVA: correction of the pairwise Welch t tests (**Holm**, **Benjamini-Hochberg (FDR)**, **Bonferroni**, **None**). |
+
+The F of each term uses the denominator given by its expected mean squares (EMS): e.g. a fixed factor crossed with a random factor is tested over their interaction, and a factor over the random factor nested in it. When no single mean square matches, a linear combination is used, with Satterthwaite degrees of freedom. With fixed factors only, every F is over the residual (classical ANOVA).
+
+Tables:
+
+-   **ANOVA table**: df, sums of squares, mean squares, F, the denominator and its df, p, and partial eta squared (the sum of squares of the term divided by the sum of that term and the residual).
+-   **Expected mean squares**.
+-   **Components of variation**: how much each term contributes to the variability, e.g. to compare variation among sites with variation among zones.
+-   **Post-hoc comparisons**.
+-   **Residual checks**: Shapiro-Wilk on the residuals; Levene and Cochran's C among the cells of the design, or among the levels of the largest term with replication. Cochran's C assumes equal sample sizes.
+-   **Descriptives**.
+
+Plots: **Boxplot**, **Mean and CI** (an interaction plot with two or more factors), **Residuals vs fitted**, **Residual Q-Q**.
+
+Read the table from the interactions down. A significant interaction means that the effect of one factor depends on the level of the other, so the main effects cannot be interpreted alone. In that case, compare the levels of one factor within each level of the other (**Within levels of**).
+
+### Parametric: 4. Correlation
+
+Pearson's r measures the strength and direction of a linear relationship, from −1 to 1. $r^2$ is the proportion of variance shared by the two variables. The test is run for every pair of the selected **Variables**, and the p-values are adjusted for the number of pairs (**p-value correction**). Always look at the scatter plot. One outlier can create or hide a correlation, and a strong curved relationship can give r near 0. For monotonic but non-linear relationships, or data with outliers, use **3. Rank correlation** (Non-parametric). A correlation does not imply cause: both variables may depend on a third one (e.g. depth).
+
+Tables: **Correlation tests** (N, r, confidence interval, statistic, p, adjusted p; pairs with fewer than 4 complete observations are not tested) and **Correlation matrix**. Plots: **Heatmap** (* adjusted p < alpha) and **Scatter plot** with the least-squares line.
+
+### Parametric: 5. Regression
+
+Fits a linear model of a numeric response on numeric and factor predictors. Each coefficient is the expected change in the response for one unit of its predictor, with the other predictors held constant. For a factor, each coefficient is the difference from the first level. R² measures the fit to the same data. It is not an estimate of the error on new observations; for prediction, use the [Supervised Algorithms](#supervised-algorithms), which estimate that error by resampling.
+
+| Parameter | Description |
+|----|----|
+| **Response** | Numeric-Attribute variable. |
+| **Numeric predictors**, **Factor predictors** | At least one predictor; factors are coded as contrasts with the first level. |
+| **Standardize numeric predictors** | Mean 0 and SD 1, so that the coefficients are comparable (change of the response per SD of each predictor). |
+
+Tables: **Coefficients** (estimate, SE, t, p, confidence interval), **Model fit** (N, observations excluded, R², adjusted R², residual SE, F test, AIC), **ANOVA (sequential)**, **Residual checks** (Shapiro-Wilk; Breusch-Pagan for constant variance) and **Collinearity (VIF)** with 2 or more numeric predictors (> 5 moderate, > 10 high). Plots: **Fitted line** (one numeric predictor), **Observed vs fitted**, **Residuals vs fitted**, **Residual Q-Q**, **Cook's distance** (reference line at 4/n).
+
+Common problems:
+
+-   Correlated predictors (high VIF) make the coefficients unstable and their signs unreliable.
+-   **ANOVA (sequential)** tests each term after the terms listed before it (numeric predictors first, then factors, in the order selected). When predictors are correlated, its results depend on that order.
+-   Observations with a large Cook's distance strongly influence the fit. Check them before trusting the coefficients.
+-   The model describes the relationship only within the range of the observed predictors.
+
+### Parametric: 6. GLM
+
+A generalized linear model extends the linear model to responses that are not normal and whose variance changes with the mean: counts, presence/absence, proportions and positive skewed values. The **Family** sets the distribution of the response (default **Poisson**). The **Link** relates the mean of the response to the linear combination of predictors; for example, a log link keeps predicted counts positive. Coefficients are on the scale of the link.
+
+| **Family** | Response | **Link** (first = default) |
+|----|----|----|
+| **Gaussian (normal)** | Any continuous value | identity, log, inverse |
+| **Poisson (counts)** | Counts (variance = mean) | log, identity, sqrt |
+| **Quasi-Poisson (overdispersed counts)** | Counts with variance > mean | log, identity, sqrt |
+| **Negative binomial (overdispersed counts)** | Counts with variance > mean (`MASS::glm.nb`) | log, identity, sqrt |
+| **Binomial (presence/absence, proportions)** | Values between 0 and 1 | logit, probit, cloglog, log |
+| **Quasi-binomial (overdispersed proportions)** | Values between 0 and 1 | logit, probit, cloglog, log |
+| **Gamma (positive continuous)** | Positive, right-skewed (biomass, concentrations) | inverse, log, identity |
+| **Inverse Gaussian (positive continuous)** | Positive, right-skewed | 1/mu^2, inverse, log, identity |
+
+The other options are **Response**, **Numeric predictors**, **Factor predictors**, **Offset** (a sampling effort such as area, volume or time, entered as log(offset), to model densities from counts) and **Standardize numeric predictors**. The response is checked against the family (e.g. non-negative integers for counts).
+
+Tables:
+
+-   **Coefficients**: z or t tests and Wald confidence intervals. With log and logit links, exp(Estimate) gives rate ratios or odds ratios.
+-   **Model fit**: null and residual deviance, deviance explained, Pearson dispersion and AIC, plus theta for the negative binomial.
+-   Tests of each term, made by dropping it from the full model: likelihood-ratio tests, or F tests for the families with an estimated dispersion.
+
+Plots: **Fitted curve** (one numeric predictor), **Observed vs fitted**, **Residuals vs fitted**, **Residual Q-Q**, **Cook's distance**.
+
+Common problems:
+
+-   **Overdispersion.** Abundance counts usually vary more than a Poisson distribution allows. The p-values are then too small. A Pearson dispersion above 1.5 in a Poisson or binomial model is reported as overdispersion; switch to quasi-Poisson or negative binomial for counts, or quasi-binomial for proportions.
+-   **Proportions.** Proportions are fitted without the number of trials, so each observation counts as one trial and the binomial standard errors are not reliable. Prefer quasi-binomial, which estimates the dispersion from the data.
+-   **Unequal effort.** When sampling effort differs among observations, use **Offset** instead of dividing the counts by the effort.
+
+### Non-parametric tests
+
+Rank-based tests replace the values by their ranks. They do not assume normality, are robust to outliers, and also work for ordinal values. The group tests check whether values in one group tend to be larger than in another. They compare medians only when the distributions have the same shape. They still assume independent observations, and with very small samples they have little power.
+
+| Tab | Tests | Outputs |
+|----|----|----|
+| **1. Two groups** | **Mann-Whitney U (Wilcoxon rank-sum)** for independent groups; **Wilcoxon signed-rank (paired)** with a **Pairs** factor. Options as in t tests. | Medians, location difference and confidence interval, statistic, p, effect size $r = \lvert Z\rvert/\sqrt{N}$; Boxplot, Mean and CI, Paired lines. |
+| **2. Several groups** | **Kruskal-Wallis** (independent groups) or **Friedman (blocks)** (groups within **Blocks**, e.g. the same stations in each season; replicates in a block are averaged and blocks without every group are left out); **Post-hoc correction**. | Kruskal-Wallis: H, df, p, epsilon squared ($H/(n-1)$), pairwise Wilcoxon rank-sum tests. Friedman: chi-squared, p, Kendall's W, pairwise Wilcoxon signed-rank tests paired by block. Boxplot, Mean and CI / Block lines. |
+| **3. Rank correlation** | **Spearman** or **Kendall** (preferred with many ties or small samples) for every pair, with **p-value correction**. | As in 4. Correlation (the scatter plot has no fitted line). |
+| **4. Contingency tables** | **Chi-square** (expected counts should be 5 or more; Yates correction for 2 × 2 tables) or **Fisher's exact test**, between **Factor 1** and **Factor 2**; **Simulated p-value** (Monte Carlo, 2000 simulations). | Test with Cramér's V and the percentage of cells with expected counts below 5; observed and expected counts, standardized residuals, row percentages; plots of **Proportions** and **Standardized residuals** (\|residual\| > 2: more or fewer observations than expected). |
+
+### Multivariate tests
+
+These tests analyse many response variables at once, e.g. the abundances of all species, by comparing the distances between observations. The distance matrix is computed from the selected Numeric-Attribute variables, after an optional **Transformation** (**None**, **Square root**, **Fourth root**, **log(x+1)**, **Presence/absence**, **Hellinger**, **Standardize (z-scores)**), with a chosen **Distance** (**Bray-Curtis**, **Euclidean**, **Jaccard (presence/absence)**, **Manhattan**, **Gower**, **Canberra**, **Kulczynski**).
+
+The transformation and the distance define what "different" means, and the results can change with them. For example:
+
+-   Bray-Curtis on raw abundances is dominated by the most abundant species.
+-   Square-root and fourth-root transformations give more weight to the less abundant species.
+-   Presence/absence and Jaccard consider only which species occur.
+-   Euclidean distance suits standardized environmental variables. It is a poor choice for species abundances, because two samples that share many absences appear similar.
+
+P-values are obtained by permutation (**Permutations**, 999 by default; **Seed** for reproducibility). The tests assume that observations are exchangeable under the null hypothesis, not that they are normal.
+
+### Multivariate: 1. PERMANOVA
+
+Permutational multivariate analysis of variance (Anderson, 2001), as implemented in PERMANOVA+ (Anderson et al., 2008), is the multivariate counterpart of **3. ANOVA**. It splits the variation among samples, measured in the chosen distance, among the terms of the design, and tests whether the group centroids differ. It accepts the same kinds of designs as ANOVA, and the same advice applies: enter the design as it was sampled.
+
+| Parameter | Description |
+|----|----|
+| **Design**, **Exclude terms**, **Fixed effects sum to zero** | As in 3. ANOVA (up to 4 fixed or random factors, crossed or nested). |
+| **Sums of squares** | **Type III (partial)** (default), **Type I (sequential)**, **Type II**. |
+| **Permutation** | **Residuals, reduced model** (default; best power in multi-factor designs), **Raw data** (exact for one-way designs; recommended with fewer than 4 replicates per cell), **Residuals, full model**. The units permuted for each test are the cells of its denominator term. |
+| **Monte Carlo p-values** | P(MC) from the asymptotic permutation distribution (Anderson & Robinson, 2003), for tests with few unique permutations (< 100). |
+| **Covariates** | Optional numeric covariates from a Datalist with the same observations, fitted before the factors (use Type I). |
+| **Pair-wise tests**, **Within levels of** | Pseudo-t tests between every pair of levels of a factor, optionally within the levels of another factor; no correction for multiple tests (as in PERMANOVA+). |
+| **PERMDISP**, **Deviations from** | Test of the homogeneity of multivariate dispersions among the levels of a factor (Anderson, 2006), from the **Centroid** or the **Spatial median**. |
+| **Pseudo-F2 (heterogeneous dispersions)** | Test of the centroids allowing different dispersions (Anderson et al., 2017); one fixed factor, no covariates. |
+
+Tables: **PERMANOVA table** (df, SS, MS, pseudo-F, p (perm), number of unique permutations, p (MC)), **Expected mean squares**, **Components of variation** (S() for fixed and V() for random terms, and their square roots in distance units), **Pair-wise tests** and **Average dissimilarity within groups**, **PERMDISP** (with group means and pair-wise tests) and **Pseudo-F2**. Plots: **PCO of the samples**, **Distances among centroids**, **Residual PCO (effects removed)** (after removing the selected **Terms**), **Components of variation**, **PERMDISP distances**.
+
+::: callout-note
+PERMANOVA is sensitive to differences in dispersion, especially in unbalanced designs. When PERMDISP is significant, a significant PERMANOVA term may reflect differences in dispersion and/or in location.
+:::
+
+### Multivariate: 2. ANOSIM
+
+Analysis of similarities (Clarke, 1993) tests whether observations are more similar within the levels of a **Groups** factor than between them. It compares the ranks of the dissimilarities between groups with the ranks within groups. It handles one factor only; use PERMANOVA for designs with several factors. Pairwise ANOSIM tests compare every pair of groups, with a **Pairwise correction**.
+
+R ranges from −1 to 1. Near 1, the groups are well separated; near 0, there is no separation. Following Clarke & Gorley (2001), the interpretation describes R > 0.75 as well separated, R > 0.5 as separated with some overlap, R > 0.25 as overlapping but distinguishable, and lower values as barely separable. With many observations, a small R can be significant, so interpret R and not only p. Like PERMANOVA, ANOSIM also responds to differences in dispersion among groups.
+
+Tables: **Global test** and **Pairwise tests**. Plot: **Ranked dissimilarities** within and between groups.
+
+### Multivariate: 3. Mantel
+
+The Mantel test (Mantel, 1967) asks whether two distance matrices are correlated: are observations that are far apart in one matrix (e.g. in species composition) also far apart in the other (e.g. in environment or in space)? It suits questions that are naturally about distances, such as whether community dissimilarity increases with geographic distance. The Mantel r is a correlation between distances, not between the original variables, and it is usually small even for clear relationships.
+
+Matrix X comes from the selected variables of the Datalist. **Matrix Y** comes from the **Geographic distance** between the observations (Coords-Attribute) or from **Another Datalist** (**Datalist Y**, all its numeric variables, with its own **Transformation** and **Distance**; **Standardize** and **Euclidean** by default). **Control (partial Mantel)** adds a third matrix (geographic distance or **Datalist Z**) whose effect is removed, e.g. community × environment controlling for distance. **Correlation**: **Pearson** or **Spearman**.
+
+The geographic distance is the great-circle distance in km when the first two coordinate columns look like longitude and latitude in degrees, and the Euclidean distance otherwise. Observations are matched by ID across the matrices (at least 5 in common). Table: **Mantel test** (r, p (perm), N). Plot: **Distance scatter**.
 
 # Sidebar menu
 
@@ -2618,11 +2558,15 @@ Below the options, a summary gives the number of neighbours per observation and 
 
 #### Global Moran's I
 
-Computes Moran's I (Moran, 1950) and Geary's C (Geary, 1954) for the whole map:
+Computes Moran's I (Moran, 1950) and Geary's C (Geary, 1954) for the whole map. Moran's I above its expected value under no autocorrelation, $-1/(n-1)$, or Geary's C below 1, indicates positive spatial autocorrelation: nearby observations have similar values.
+
+<details><summary>Formulas</summary>
 
 $$I=\frac{n}{S_0}\,\frac{\sum_i\sum_j w_{ij}\,z_i z_j}{\sum_i z_i^2}, \qquad C=\frac{(n-1)\sum_i\sum_j w_{ij}\,(x_i-x_j)^2}{2\,S_0\sum_i z_i^2}$$
 
-where $x_i$ are the values, $z_i = x_i - \bar{x}$, $w_{ij}$ are the spatial weights and $S_0=\sum_i\sum_j w_{ij}$. Under no autocorrelation, $E(I)=-1/(n-1)$ and $E(C)=1$. Moran's I above its expectation, or Geary's C below 1, indicates positive spatial autocorrelation.
+where $x_i$ are the values, $z_i = x_i - \bar{x}$, $w_{ij}$ are the spatial weights and $S_0=\sum_i\sum_j w_{ij}$. Under no autocorrelation, $E(I)=-1/(n-1)$ and $E(C)=1$.
+
+</details>
 
 ::: callout-tip
 **What autocorrelation means in practice**
@@ -2645,9 +2589,13 @@ The results table gives, for each statistic, the observed and expected values, v
 
 #### Local Moran (LISA)
 
-Computes the local Moran's I of each observation (Anselin, 1995):
+Computes the local Moran's I of each observation (Anselin, 1995): positive when the observation and its neighbours are both above or both below the mean, negative when they differ.
 
-$$I_i=\frac{z_i}{m_2}\sum_j w_{ij}\,z_j, \qquad m_2=\frac{1}{n}\sum_i z_i^2$$
+<details><summary>Formula</summary>
+
+$$I_i=\frac{z_i}{m_2}\sum_j w_{ij}\,z_j, \qquad m_2=\frac{1}{n}\sum_i z_i^2$$ (with $z_i = x_i - ar{x}$ and $w_{ij}$ the spatial weights)
+
+</details>
 
 The p-values use the normal approximation under conditional randomisation. Observations with a significant $I_i$ are classified by their value and the (weighted) mean of their neighbours:
 
@@ -2871,6 +2819,19 @@ The Unsupervised Algorithms menu groups four clustering tools: **Self-Organizing
 | Groups of irregular shape, noise or outliers, unknown number of groups | [DBSCAN / HDBSCAN](#density-based-clustering) | Finds dense regions and labels the isolated observations as noise. |
 
 All four work on distances, so variables in different units must be standardized, and community tables transformed (e.g. Hellinger), first ([Transformations](#transformations)).
+
+#### Choosing the number of clusters {#choosing-number-of-clusters .unnumbered}
+
+Hierarchical clustering and k-means need the number of clusters (k); DBSCAN and HDBSCAN find it from the density. The diagnostics, described in [Hierarchical clustering](#hc-dendrogram), are:
+
+| Diagnostic | Suggests the k where... | Available in |
+|----|----|----|
+| [Elbow](#hc-elbow-smw) | adding a cluster no longer reduces the within-cluster sum of squares much | HC, k-means |
+| [Silhouette](#hc-silhouette) | the observations are, on average, closest to their own cluster and farthest from the others (highest mean width) | HC, k-means |
+| [Gap statistic](#hc-gap-statistic) | the clustering is most different from data without groups | HC, k-means |
+| [VAT](#hc-vat), [Stability](#hc-stability), [Consensus](#hc-consensus) | the groups are visible in the reordered distances, or reappear in subsamples | HC |
+
+No diagnostic gives the "true" k: different ones often disagree, and the data may have no clear groups at all. Prefer a k suggested by several diagnostics, check that the clusters are not tiny, and that they have an ecological interpretation (e.g. map them, or compare their environmental conditions).
 
 #### Saving, deleting and renaming models {#unsupervised-model-windows .unnumbered}
 
@@ -3114,7 +3075,7 @@ Click **RUN >>** to draw the full dendrogram. The **Options** box sets title, ax
 
 #### 2. Scree Plot {#hc-scree-plot .unnumbered}
 
-Six sub-tabs help to choose the number of clusters. Each one has its own **k** (largest number of clusters tested), run button, help link and download. They give candidate values of k; read them together with the dendrogram, the size of the clusters and their ecological meaning.
+Six sub-tabs help to choose the number of clusters (see also [Choosing the number of clusters](#choosing-number-of-clusters)). Each one has its own **k** (largest number of clusters tested), run button, help link and download. They give candidate values of k; read them together with the dendrogram, the size of the clusters and their ecological meaning.
 
 ::: callout-note
 Elbow, Silhouette and Gap re-cluster the data with the **HC function**, **Method** and **Distance** of the Model setup; for a SOM codebook, Elbow and Silhouette use the codebook distances of the SOM, and Gap a multidimensional scaling of them (see [Gap statistic](#hc-gap-statistic)). Elbow and Silhouette measure WSS and silhouette widths with the same distances. Stability and Consensus cluster the selected distances (or the codebook distances of the SOM) with `hclust` and the linkage selected in **Method**; VAT reorders the same distances.
@@ -3245,9 +3206,11 @@ Choose the **Method**, set **K.max** (default 24) and click **RUN >>**. The clus
 
 | Method | Description |
 |----|----|
-| **Elbow** | Total within-cluster sum of squares for each k; look for the k after which the curve flattens. |
-| **Silhouette** | Average silhouette width for each k (Rousseeuw, 1987); the highest value is marked. |
-| **Gap Statistic** | Gap statistic (Tibshirani et al., 2001) with **oc_boot** reference data sets (default 50). |
+| **Elbow** | Total within-cluster sum of squares for each k ([how to read](#hc-elbow-smw)). |
+| **Silhouette** | Average silhouette width for each k, highest value marked ([how to read](#hc-silhouette)). |
+| **Gap Statistic** | Gap statistic with **oc_boot** reference data sets, default 50 ([how to read](#hc-gap-statistic)). |
+
+See [Choosing the number of clusters](#choosing-number-of-clusters).
 
 ### ![](images/side_dbscan.png){style="max-width: 54px; max-height: 30px" width="40"} Density-based clustering (DBSCAN / HDBSCAN) {#density-based-clustering}
 
@@ -3338,11 +3301,17 @@ The plot has three views:
 
 ##### DBCV {#dbscan-dbcv .unnumbered}
 
-DBCV, Density-Based Clustering Validation (Moulavi et al., 2014), measures how well the clusters are separated by low-density regions. For each cluster $C_i$ it compares its density sparseness, $\mathrm{DSC}(C_i)$ (the longest edge of the minimum spanning tree of the mutual reachability distances among its internal points), with its density separation, $\mathrm{DSPC}(C_i)$ (the smallest mutual reachability distance to another cluster):
+DBCV, Density-Based Clustering Validation (Moulavi et al., 2014), measures how well the clusters are separated by low-density regions: each cluster should be denser inside than in the gaps that separate it from the others. DBCV ranges from −1 to 1; iMESc rates it as strong (above 0.5), moderate (0.2–0.5) or weak (below 0.2). Unlike the silhouette, it does not favour round clusters or solutions that drop most points as noise. For large data sets it is computed on an even subsample of up to 1,500 clustered points.
+
+<details><summary>Formula</summary>
+
+For each cluster $C_i$ it compares its density sparseness, $\mathrm{DSC}(C_i)$ (the longest edge of the minimum spanning tree of the mutual reachability distances among its internal points), with its density separation, $\mathrm{DSPC}(C_i)$ (the smallest mutual reachability distance to another cluster):
 
 $$V(C_i)=\frac{\mathrm{DSPC}(C_i)-\mathrm{DSC}(C_i)}{\max\{\mathrm{DSPC}(C_i),\ \mathrm{DSC}(C_i)\}},\qquad \mathrm{DBCV}=\sum_i\frac{|C_i|}{N}\,V(C_i)$$
 
-where $N$ counts all points, noise included, so noise lowers the index. DBCV ranges from −1 to 1; iMESc rates it as strong (above 0.5), moderate (0.2–0.5) or weak (below 0.2). Unlike the silhouette, it does not favour round clusters or solutions that drop most points as noise. For large data sets it is computed on an even subsample of up to 1,500 clustered points.
+where $N$ counts all points, noise included, so noise lowers the index.
+
+</details>
 
 ##### GLOSH {#dbscan-glosh .unnumbered}
 
@@ -3443,6 +3412,8 @@ Training several models can take long. Use a Datalist that does not hold models 
 Training chooses the hyperparameters of the algorithm and fits the final model. Each candidate combination of hyperparameter values is fitted several times and evaluated on observations left out of each fit, as set in the **Validation** box (see [Validation](#validation)). The combination chosen by **Select Final** is then refitted on all training observations. By default this is the combination with the best mean performance: the highest Accuracy for classification, the lowest RMSE for regression. The mean performance over the held-out observations (the resampling performance) estimates how the model will perform on new data. The estimate is only reliable when the validation method matches how the model will be used (see the validation methods below). Observations kept out with a [partition](#defining-partition) take no part in training or tuning, so **3. Predict** can test the model on them independently.
 
 The **1. Training** tab has the **Tuning**, **Model parameters** and **Validation** boxes on the left. On the right are **Use weights** (only for models that accept weights), **Summary** and **Current tuning**. Click **Train** to fit the model. If training fails, a **Training failed** box shows the error message.
+
+The panel above the boxes shows the selected **Model:** and its **Library:** (the R package). The **?** next to the library opens the help of the algorithm, with two tabs: **About the algorithm** (how it works, a schematic, its tuning parameters, strengths, cautions, variable importance and, for most models, a figure of the model fitted on the same toy data) and **R documentation** (the help page of the model function). For rfGA, the **?** is in the title of the **Model Parameters** box.
 
 ::: callout-note
 The predictors are passed to `caret::train` as they are, without centring or scaling. Whether this matters depends on the model:
@@ -3918,6 +3889,127 @@ The plot tabs have **Plot options** (metrics, fill by model name, model type or 
 To compare models fairly, train them on the same X and Y, with the same validation method and the same **Seed**, or with the same folds read from the Factor-Attribute.
 :::
 
+# Main Analyses {#main-analyses}
+
+The tables below list the main analyses available in iMESc by sidebar menu (and by pre-processing tool), with their abbreviations, the R packages that perform them and a reference. "iMESc" in the Package column means that the method is written in the iMESc code. For details, see the section of each module.
+
+| Tab | Analysis | Abbreviation | Package | Reference |
+|-----|----------|--------------|---------|-----------|
+| 1. Summaries | Summaries of the Datalist attributes | \- | base R | \- |
+| 2. Boxplot | Box and violin plots | \- | ggplot2 | \- |
+| 3. Ridges | Ridgeline density plots | \- | ggridges | \- |
+| 4. Pair plot | Scatterplot matrix with correlations | \- | GGally | \- |
+| 5. Correlation plot | Pearson's correlation | \- | stats, corrplot | Pearson (1895) |
+| | Kendall's correlation | \- | stats, corrplot | Kendall (1938) |
+| | Spearman's correlation | \- | stats, corrplot | Spearman (1904) |
+| 6. MDS | Nonmetric Multidimensional Scaling | MDS | vegan | Shepard (1962) |
+| 7. PCA | Principal Component Analysis | PCA | stats | Pearson (1901) |
+| 8. RDA | Redundancy Analysis | RDA | vegan | Legendre & Legendre (2012) |
+| 9. segRDA | Split Moving Window analysis, piecewise Redundancy Analysis | SMW, pwRDA | segRDA | Vieira et al. (2019) |
+| 10. Temporal Descriptives | Time series, period summaries, autocorrelation function | ACF | stats | \- |
+| | Trend: linear regression, Mann-Kendall test and Sen's slope | MK | stats, iMESc | Mann (1945); Sen (1968) |
+| | Seasonal-trend decomposition by loess | STL | stats | Cleveland et al. (1990) |
+| 11. Scatter plot | Linear, polynomial, logarithmic, exponential, power, logistic, Gompertz, Michaelis-Menten, asymptotic and loess fits | \- | stats | \- |
+| 12. Histogram | Histograms, density and normal curves, Shapiro-Wilk test | \- | ggplot2, stats | \- |
+
+: Table S9.1 - Descriptive tools
+
+| Tab | Analysis | Abbreviation | Package | Reference |
+|-----|----------|--------------|---------|-----------|
+| 1. Diversity indices | N, S, Margalef, Simpson, InvSimpson, Shannon, Hlog2, Hlog10, J', Dom_rel, Skewness, Chao1, Fisher, BP | \- | vegan | \- |
+| 2. Niche Analysis | Outlying Mean Index | OMI | ade4 | Dolédec et al. (2000) |
+| 3. Simper Analysis | Similarity percentages | SIMPER | vegan | Clarke (1993) |
+| 4. Indicator species analysis | Indicator value and correlation indices | IndVal | indicspecies | Dufrêne & Legendre (1997) |
+
+: Table S9.2 - Biodiversity tools
+
+| Tab | Analysis | Abbreviation | Package | Reference |
+|-----|----------|--------------|---------|-----------|
+| Circles, Pies, Scatter3D, Raster | Maps of point values, factor proportions, 3D scatter and raster grids | \- | ggplot2, leaflet, plotly, sf, scatterpie, leaflet.minicharts, raster | \- |
+| Interpolation | Ordinary kriging | \- | gstat, automap | \- |
+| | Inverse Distance Weighting | IDW | gstat | Shepard (1968) |
+| | k-Nearest Neighbors | knn | caret | Fix & Hodges (1951) |
+| | Support Vector Machine with Radial Basis Function Kernel | svmRadial | kernlab | Karatzoglou et al. (2004) |
+| | Gaussian Process with Radial Basis Function Kernel | gaussprRadial | kernlab | Karatzoglou et al. (2004) |
+| | Support Vector Machine with Radial Basis Function Kernel and Cost Parameter Optimization | svmRadialCost | kernlab | Karatzoglou et al. (2004) |
+| Autocorrelation | Global Moran's I and Geary's C | \- | iMESc, geodist | Moran (1950); Geary (1954) |
+| | Local Moran (Local Indicators of Spatial Association) | LISA | iMESc, geodist | Anselin (1995) |
+| | Correlogram | \- | iMESc, geodist | \- |
+| | Semivariogram | \- | gstat | \- |
+| Surface (3D), Stack (3D) | 3D surfaces and stacked layers | \- | plot3D, plotly | \- |
+
+: Table S9.3 - Spatial Tools
+
+| Menu | Analysis | Abbreviation | Package | Reference |
+|------|----------|--------------|---------|-----------|
+| Self-Organizing Maps | Self-Organizing Maps (one or several layers) | SOM | kohonen | Kohonen (1982) |
+| Hierarchical Clustering | Hierarchical clustering (`hclust`, `agnes`, `diana`) | HC | factoextra, stats, cluster | Sneath (1957) |
+| K-means | k-means clustering (Hartigan-Wong, Forgy/Lloyd, MacQueen) | \- | stats | MacQueen (1967) |
+| Density-based (DBSCAN) | Density-Based Spatial Clustering of Applications with Noise | DBSCAN | iMESc, RANN | Ester et al. (1996) |
+| | Hierarchical DBSCAN | HDBSCAN | iMESc, RANN | Campello et al. (2013) |
+
+: Table S9.4 - Unsupervised Algorithms
+
+The supervised models are trained with the `caret` package (Kuhn, 2008), which calls the package of each model. They are listed as grouped in the **Model** picker of the [Supervised Algorithms](#supervised-algorithms).
+
+| Group | Model | Abbreviation | Package | Reference |
+|-------|-------|--------------|---------|-----------|
+| Tree-based | Random Forest | rf | randomForest | Breiman (2001) |
+| | Stochastic Gradient Boosting | gbm | gbm | Friedman (2001) |
+| | Conditional Inference Random Forest | cforest | party | Hothorn et al. (2006) |
+| | Classification and Regression Trees | rpart | rpart | Breiman et al. (1984) |
+| | Tree Models from Genetic Algorithms | evtree | evtree | Grubinger et al. (2014) |
+| Miscellaneous Methods | Naive Bayes | nb | klaR | Duda et al. (2012) |
+| | k-Nearest Neighbors | knn | caret | Fix & Hodges (1951) |
+| | Supervised Self-Organizing Maps | xyf | kohonen | Melssen et al. (2006) |
+| | Generalized Linear Model | glm | stats | Nelder & Wedderburn (1972) |
+| Kernel | Gaussian Process with Radial Basis Function Kernel | gaussprRadial | kernlab | Karatzoglou et al. (2004) |
+| | Support Vector Machine with Linear Kernel | svmLinear | kernlab | Karatzoglou et al. (2004) |
+| | Support Vector Machine with Radial Basis Function Kernel | svmRadial | kernlab | Karatzoglou et al. (2004) |
+| | Support Vector Machine with Radial Basis Function Kernel and Cost Parameter Optimization | svmRadialCost | kernlab | Karatzoglou et al. (2004) |
+| Neural network | Stacked AutoEncoder Deep Neural Network | dnn | deepnet | Vincent et al. (2010) |
+| | Model Averaged Neural Network | avNNet | nnet | Ripley (1996) |
+| | Neural Network | nnet | nnet | Ripley (1996) |
+| | Neural Networks with Feature Extraction | pcaNNet | nnet | Ripley (1996) |
+| | Monotone Multi-Layer Perceptron Neural Network | monmlp | monmlp | Lang (2005) |
+| | Multi-Layer Perceptron, with multiple layers | mlpML | RSNNS | Bergmeir & Benítez (2012) |
+| Feature selection | Feature Selection using randomForest Genetic Algorithm | rfGA | caret, randomForest | Kuhn (2008) |
+
+: Table S9.5 - Supervised Algorithms: models
+
+| Menu | Analysis | Abbreviation | Package | Reference |
+|------|----------|--------------|---------|-----------|
+| Supervised Algorithms (validation) | Repeated k-fold cross-validation, bootstrap, leave-one-out, leave-group-out and adaptive cross-validation | CV, LOOCV, LGOCV | caret | Kuhn (2008) |
+| | Spatial block cross-validation | \- | iMESc, sf | \- |
+| | Temporal block cross-validation (leave-one-block-out and prequential) | \- | iMESc | \- |
+| | Spatiotemporal block cross-validation | \- | iMESc, sf | \- |
+| Supervised Algorithms (results) | Variable importance | \- | caret | Kuhn (2008) |
+| | Permutation feature importance | \- | iMESc | \- |
+| | Partial dependence | \- | pdp | \- |
+| | Random forest explainer (minimal depth, interactions) | \- | randomForestExplainer | \- |
+| Compare Models | Comparison of resampling results (summary, box, density, dot and pair plots, pairwise differences) | \- | caret | Kuhn (2008) |
+
+: Table S9.6 - Supervised Algorithms: validation and interpretation, and Compare Models
+
+| Tool | Analysis | Abbreviation | Package | Reference |
+|------|----------|--------------|---------|-----------|
+| Transformations | Transformations and standardizations (e.g. log, Hellinger) | \- | vegan, base R | \- |
+| Data imputation | `knn`, `bagImpute`, `medianImpute` | \- | caret | Kuhn (2008) |
+| | `pmm`, `rf`, `cart` | \- | mice | \- |
+| Data partition | Random or balanced (by class) partition into training and test sets | \- | caret | Kuhn (2008) |
+| Options \> Temporal Features | Lags, leads, moving-window statistics, changes, anomalies, cumulative values and seasonal terms | \- | iMESc | \- |
+| Options \> Spatio-temporal Features | Nearest-neighbour values, spatial context, local anomalies, space-time lags and distances | \- | iMESc | \- |
+| Options \> Outlier Handling | Robust z (MAD), IQR (Tukey fences), z-score, percentiles, generalized ESD, Hampel filter, Mahalanobis distance (classical and robust) | \- | iMESc | Tukey (1977); Iglewicz & Hoaglin (1993); Rosner (1983) |
+| Options \> SMOTE | Synthetic Minority Over-sampling Technique (classic and Borderline-SMOTE) | SMOTE | iMESc | Chawla et al. (2002); Han et al. (2005) |
+| | SMOTE for regression | SMOTER | iMESc | Torgo et al. (2013) |
+| Options \> Classic Statistics | Assumption tests (Shapiro-Wilk, Levene, Bartlett, Fligner-Killeen), t tests, ANOVA with fixed and random factors, correlation, linear regression, GLM | ANOVA, GLM | stats, MASS, iMESc | Underwood (1997) |
+| | Mann-Whitney, Wilcoxon, Kruskal-Wallis, Friedman, rank correlations, chi-square and Fisher tests | \- | stats | \- |
+| | Permutational multivariate analysis of variance and test of multivariate dispersions | PERMANOVA, PERMDISP | iMESc, vegan | Anderson (2001, 2006) |
+| | Analysis of similarities | ANOSIM | vegan | Clarke (1993) |
+| | Mantel and partial Mantel tests | \- | vegan | Mantel (1967) |
+
+: Table S9.7 - Pre-processing tools
+
 # Packages & functions
 
 This section lists the main R packages used by iMESc and the functions taken from them. The lists are not exhaustive. The version is the minimum version installed by the iMESc installer (`install_imesc`); `MASS`, `cluster` and `stats` are distributed with R.
@@ -3981,54 +4073,15 @@ This section lists the main R packages used by iMESc and the functions taken fro
 
 : Packages and functions for analytical tasks
 
-## Table 2: Packages and Functions Used Throughout the App
+## Table 2: Packages Used Throughout the App
 
-| Package | Version | Functions |
-|---|---|---|
-| `base64enc` | 0.1.3 | `dataURI` |
-| `beepr` | 2.0 | `beep` |
-| `colorRamps` | 2.3.4 | `matlab.like2` |
-| `colorspace` | 2.1-3 | `lighten`, `darken` |
-| `colourpicker` | 1.3.0 | `colourInput` |
-| `data.table` | 1.16.2 | `fread`, `rbindlist` |
-| `dplyr` | 1.1.4 | `group_by`, `summarise`, `mutate`, `filter`, `left_join`, `bind_rows` |
-| `DT` | 0.33 | `datatable`, `DTOutput`, `renderDT`, `formatStyle`, `formatRound` |
-| `gbRd` | 0.4.12 | `Rd_fun` |
-| `ggnewscale` | 0.5.0 | `new_scale`, `new_scale_color`, `new_scale_fill` |
-| `ggplot2` | 3.5.1 | `ggplot`, `aes`, `geom_point`, `geom_line`, `geom_boxplot`, `geom_tile`, `geom_sf`, `facet_wrap`, `labs`, `theme` |
-| `ggrepel` | 0.9.6 | `geom_label_repel`, `geom_text_repel` |
-| `gridExtra` | 2.3 | `grid.arrange` |
-| `htmlwidgets` | 1.6.4 | `saveWidget` |
-| `httr` | 1.4.7 | `GET`, `content`, `status_code` |
-| `igraph` | 2.1.1 | `graph_from_data_frame`, `delete_vertices`, `V` |
-| `jsonlite` | 1.8.9 | `fromJSON` |
-| `plyr` | 1.8.9 | `rbind.fill` |
-| `RColorBrewer` | 1.1.3 | `brewer.pal` |
-| `readr` | 2.1.5 | `read_file` |
-| `readxl` | 1.4.3 | `read_excel`, `excel_sheets`, `cell_cols` |
-| `reshape` | 0.8.9 | `melt` |
-| `reshape2` | 1.4.4 | `melt` |
-| `scales` | 1.3.0 | `rescale`, `label_number`, `breaks_extended`, `number_format`, `percent_format` |
-| `shiny` | 1.9.1 | `moduleServer`, `NS`, `reactive`, `observeEvent`, `renderUI`, `uiOutput`, `showModal`, `modalDialog`, `insertTab`, `withProgress`, `showNotification` |
-| `shinyBS` | 0.61.1 | `addPopover`, `bsButton`, `popify`, `tipify` |
-| `shinybusy` | 0.3.3 | `add_busy_spinner` |
-| `shinycssloaders` | 1.1.0 | `withSpinner` |
-| `shinydashboard` | 0.7.2 | `sidebarMenu`, `menuItem`, `menuSubItem`, `tabItems`, `tabItem`, `dashboardBody` |
-| `shinydashboardPlus` | 2.0.5 | `dashboardPage`, `dashboardHeader`, `dashboardSidebar`, `dashboardFooter` |
-| `shinyjs` | 2.1.0 | `useShinyjs`, `hidden`, `show`, `hide`, `toggle`, `enable`, `disable`, `addClass`, `removeClass`, `runjs` |
-| `shinyTree` | 0.3.1 | `shinyTree`, `renderTree`, `get_selected` |
-| `shinyWidgets` | 0.8.7 | `pickerInput`, `pickerOptions`, `virtualSelectInput`, `updateVirtualSelect`, `dropMenu`, `radioGroupButtons` |
-| `sortable` | 0.5.0 | `rank_list`, `sortable_options` |
-| `tibble` | 3.2.1 | `rownames_to_column` |
-| `viridis` | 0.6.5 | `viridis`, `turbo`, `inferno`, `plasma` |
-| `wesanderson` | 0.3.7 | `wes_palette` |
-| `writexl` | 1.5.1 | `write_xlsx` |
-
-: Packages and functions used throughout the app
+The interface, data input and output, and graphics also rely on the following packages (their minimum versions are checked when iMESc starts): `base64enc`, `beepr`, `colorRamps`, `colorspace`, `colourpicker`, `data.table`, `dplyr`, `DT`, `gbRd`, `ggnewscale`, `ggplot2`, `ggrepel`, `gridExtra`, `htmlwidgets`, `httr`, `igraph`, `jsonlite`, `plyr`, `RColorBrewer`, `readr`, `readxl`, `reshape`, `reshape2`, `scales`, `shiny`, `shinyBS`, `shinybusy`, `shinycssloaders`, `shinydashboard`, `shinydashboardPlus`, `shinyjs`, `shinyTree`, `shinyWidgets`, `sortable`, `tibble`, `viridis`, `wesanderson`, `writexl`.
 
 # Model-specific tuning (Supervised algorithms) {#model-specific-tuning}
 
 For each model, **Tuning parameters** are the hyperparameters searched by the **Tuning** box (grid, random or custom grid); they are the parameters defined for the model in `caret` (`caret::getModelInfo`). **Model parameters** are the fixed arguments shown in the **Model parameters** box, with their default values. Arguments whose default is a text value (e.g. the activation function of some networks) are not shown in the box and keep the default of the model function.
+
+This appendix lists only the parameters and their defaults. How each algorithm works, with a schematic, its strengths and cautions and a figure on example data, is shown in the app: click the **?** next to **Library** in the **1. Training** tab of [Supervised Algorithms](#supervised-algorithms). The models, their R packages and references are listed in [Table S9.5](#main-analyses).
 
 ## rf - Random Forest
 

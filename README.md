@@ -75,7 +75,7 @@ Vieira, D. C., Paula, F. S., Yaginuma, L. E., & Fonseca, G. (2025). iMESc – an
 
 ## License
 
-The manual (text, figures, animations and videos) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may share and adapt it, including translations, for any purpose, giving appropriate credit. See [LICENSE](LICENSE).
+The manual (text, figures, animations and videos) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may share and adapt it, including translations, for any purpose, giving appropriate credit. Copyright © 2023–2026 Danilo Candido Vieira and Gustavo Fonseca; see [LICENSE](LICENSE) for the full license text and [NOTICE](NOTICE).
 
 The background music of the tutorial videos, "Minimal Ambient Technology" by penguinmusic, is from [Pixabay](https://pixabay.com/music/corporate-minimal-ambient-technology-452083/) and is used under the [Pixabay Content License](https://pixabay.com/service/license-summary/); it is not covered by CC BY 4.0. The iMESc application has [its own license](https://github.com/DaniloCVieira/iMESc).
 

@@ -552,6 +552,8 @@ All analyses in iMESc use Datalists (see [Datalist](#datalist)). The **Create Da
 
 When the new Datalist has a Temporal-Attribute, the **Format Temporal-Attribute** page shows one card per temporal column, with the first value as imported, its current class and a few preview values. For each column, define how iMESc should read it. This avoids ambiguous dates such as 03/04/2021 (3 April or 4 March). iMESc suggests a type and a format from the values.
 
+![Fig. S7.1.1 - Format Temporal-Attribute for the Date column of the FZA example data: imported as text (factor), read as a Date in the DD/MM/YYYY format.](images/format-temporal-attribute.png){width="600"}
+
 | Control | Options |
 |----|----|
 | **Temporal type:** | **Keep as imported**, **Date**, **Date-time**, **Time only** (stored as HH:MM:SS), **Year**, **Month**, **Day** (the last three stored as integers). |
@@ -732,14 +734,16 @@ Click **Next \>** to see the original and the new data side by side, and **Confi
 
 Replaces one attribute of a Datalist with the content of a new file.
 
-1.  Choose the **Datalist:** and the **Attribute:** (**Numeric**, **Factors**, **Coords** or **Temporal**).
+1.  Choose the **Datalist:** and the **Attribute:** (**Numeric**, **Factor**, **Coords** or **Temporal**).
 2.  In **Upload a file:**, choose a .csv, .xls or .xlsx file (IDs in the first column). For Excel files, choose the **Sheet**.
 3.  A dialog shows the data to be replaced and the new data. Click **Confirm**.
+
+![Fig. S7.2.2 - Replace Attributes: confirmation dialog for the Factor-Attribute of envi_araca (141 × 3), replaced by a file with an extra zone column (141 × 4).](images/replace-attributes.png){width="600"}
 
 | Attribute | Requirements |
 |----|----|
 | **Numeric** | Every ID of the file must exist in the Datalist. The Datalist keeps the observations of the new file, with their values in the other attributes. |
-| **Factors**, **Coords** | The file must contain every observation of the Datalist; rows of other IDs are left out. For Coords, only the first two columns after the IDs are used; when the file has more columns, a warning in the confirmation dialog says so. |
+| **Factor**, **Coords** | The file must contain every observation of the Datalist; rows of other IDs are left out. For Coords, only the first two columns after the IDs are used; when the file has more columns, a warning in the confirmation dialog says so. |
 | **Temporal** | The file must contain every observation of the Datalist. The [Format Temporal-Attribute](#format-temporal-attribute) page is shown in the dialog, and the replacement is refused if any value becomes NA with the chosen settings. |
 
 When IDs are missing, the dialog lists them instead of the summary.
@@ -768,6 +772,8 @@ Creates a new Factor-Attribute column by joining the levels of two or more facto
 | **Replace pattern** | Replaces a **Pattern:** (a regular expression, as in R `gsub`) by the **Replacement:** in the new values. |
 | **New column name:** | Name of the new column (default: the selected column names joined by `_`). |
 
+![Fig. S7.2.3 - Concatenate Factors: Zone and Season of drivers_fza joined into Zone_Season, with the preview of the new column.](images/concatenate-factors.png){width="540"}
+
 Click **concatenate** to preview the new column and the save button to add it to the Factor-Attribute. The levels of the new factor follow the order of the levels of the joined columns.
 
 ### Edit model names {#edit-model-names}
@@ -790,6 +796,8 @@ Creates the shapes of a Datalist from shapefiles: **Base-Shape**, **Layer-Shape*
 2.  Click **Read shapes**. The shapefile is converted to longitude/latitude (WGS84) and the **2. Filter & Crop** box opens.
 3.  Optionally, filter and crop the shape (options below). The interactive plot shows the new shape and, with **Show:**, the shapes already saved in the Datalist.
 4.  In **3. Create & Save:**, click **Create** to see the final shape and then the save button. If the target already has that shape, a dialog asks whether to replace it.
+
+![Fig. S7.2.4 - Create Shape: a shapefile of the coastal states read as an Extra-Shape of drivers_fza, cropped to the base_shape (dashed red rectangle). The Saved Shapes box shows the shapes already in the Datalist.](images/shp-create-shape.png)
 
 | Option | Description |
 |----|----|
@@ -821,7 +829,7 @@ Creates a new column in the Temporal-Attribute by changing the resolution of an 
 |----|----|
 | **Datalist:** | Datalist to edit. |
 | **Temporal column:** | Column to convert. |
-| **Convert resolution to:** | **Day**, **Week**, **Month**, **Quarter**, **Semester**, **Year** or **Southern hemisphere season**. |
+| **Convert resolution to:** | **Day**, **Week**, **Month**, **Quarter**, **Semester**, **Year** or **Season (south)** (Southern Hemisphere seasons). |
 | **New column name:** | Filled automatically as `<column>_<resolution>`; it can be edited. |
 | **Replace column if name already exists** | If checked (default), a column with the same name is overwritten. |
 
@@ -833,7 +841,9 @@ Creates a new column in the Temporal-Attribute by changing the resolution of an 
 | **Quarter** | First day of the quarter (January, April, July, October). |
 | **Semester** | 1 January or 1 July. |
 | **Year** | 1 January. |
-| **Southern hemisphere season** | 1 December (summer; January and February belong to the summer that began in December of the previous year), 1 March (autumn), 1 June (winter) or 1 September (spring). |
+| **Season (south)** | Southern Hemisphere season: 1 December (summer; January and February belong to the summer that began in December of the previous year), 1 March (autumn), 1 June (winter) or 1 September (spring). |
+
+![Fig. S7.2.5 - Edit Temporal-Attribute: the monthly dates of drivers_fza converted to Southern Hemisphere seasons. January 2021 belongs to the summer that began on 1 December 2020.](images/edit-temporal-attribute.png)
 
 Click **RUN** to create the column. The table shows the first rows of the updated Temporal-Attribute and the summary shows its size; click the save button to make the change permanent.
 
@@ -846,17 +856,17 @@ For text dates, an ambiguous value such as 03/04/2021 is read as DD/MM/YYYY. For
 ### Temporal Features {#temporal-features}
 
 ::: {style="text-align: center"}
-![Fig. S7.2.2 - Temporal Features applied to drivers_fza (so, analysed_sst, PAR_mean; temporal column Date, grouped by coordinates, past values only), with a three-step recipe (Memory, LED, Seasonality) in the Output box and the preview of the appended columns.](images/temporal-features.png)
+![Fig. S7.2.6 - Temporal Features applied to drivers_fza (so, analysed_sst, PAR_mean; temporal column Date, grouped by coordinates, past values only), with a three-step recipe (Memory, LED, Seasonality) in the Output box and the preview of the appended columns.](images/temporal-features.png)
 :::
 
 Creates predictors from the history of each Numeric-Attribute variable: past values (lags), smoothed memory, rolling summaries, changes, anomalies, cumulative values and calendar cycles. Environmental responses often depend on what happened before the sampling (e.g. chlorophyll responding to river discharge with a delay of weeks), and most machine learning models only see the values of the same row. These variables give the model that memory. The observations are ordered by a column of the Temporal-Attribute and, when the Datalist has a Coords-Attribute, each location can be treated as a separate series.
 
 #### How the features are built {#temporal-features-concepts}
 
-Each variable is treated as a **series**: its observations sorted by the **Temporal column**, with one series per location when **Group by coordinates** is checked. For each observation $t$, a feature summarises other observations of the same series: earlier ones ($t-1$, $t-2$, ...), the observation itself ($t$) or later ones ($t+1$, ...). Fig. S7.2.3 shows which observations each step uses. This choice is what matters most: a feature built from the response that uses its value at $t$, or later values, gives the model the answer it should predict ([leakage](#temporal-features-leakage)).
+Each variable is treated as a **series**: its observations sorted by the **Temporal column**, with one series per location when **Group by coordinates** is checked. For each observation $t$, a feature summarises other observations of the same series: earlier ones ($t-1$, $t-2$, ...), the observation itself ($t$) or later ones ($t+1$, ...). Fig. S7.2.7 shows which observations each step uses. This choice is what matters most: a feature built from the response that uses its value at $t$, or later values, gives the model the answer it should predict ([leakage](#temporal-features-leakage)).
 
 ::: {style="text-align: center"}
-![Fig. S7.2.3 - Observations used by each feature step to compute its value at observation $t$. With **Past values only**, Trend, Change, Anomaly and Cumulative move one step back, as shown for Trend. Lagged Exponential Decay and Cumulative reach back to the first observation of the series.](images/temporal-features-windows.png){#fig_temporal_windows}
+![Fig. S7.2.7 - Observations used by each feature step to compute its value at observation $t$. With **Past values only**, Trend, Change, Anomaly and Cumulative move one step back, as shown for Trend. Lagged Exponential Decay and Cumulative reach back to the first observation of the series.](images/temporal-features-windows.png){#fig_temporal_windows}
 :::
 
 ::: callout-tip
@@ -958,7 +968,7 @@ For a variable $x$ in a series ordered in time ($t$ = position of the observatio
 
 #### Leakage and the Past values only control {#temporal-features-leakage}
 
-A predictor **leaks** when it contains information that would not be available when the model is used, typically the value of the response at the time being predicted or later. Validation then looks better than the real performance. This is common with temporal features built from the response itself (e.g. a rolling mean of chlorophyll used to predict chlorophyll; see the [example](#temporal-features-example)). The table summarises Fig. S7.2.3.
+A predictor **leaks** when it contains information that would not be available when the model is used, typically the value of the response at the time being predicted or later. Validation then looks better than the real performance. This is common with temporal features built from the response itself (e.g. a rolling mean of chlorophyll used to predict chlorophyll; see the [example](#temporal-features-example)). The table summarises Fig. S7.2.7.
 
 | Step | Uses the value at $t$? | With **Past values only** |
 |----|----|----|
@@ -988,13 +998,13 @@ Every variable created by this tool is recorded in the Datalist attribute `tempo
 ### Spatio-temporal Features {#spatio-temporal-features}
 
 ::: {style="text-align: center"}
-![Fig. S7.2.4 - Feature steps box of Spatio-temporal Features with the Space-time lag step (temporal lag 1, k = 5 nearest neighbours, Mean) and its prediction-safety message.](images/spatiotemporal-features-stlag.png){width="553"}
+![Fig. S7.2.8 - Feature steps box of Spatio-temporal Features with the Space-time lag step (temporal lag 1, k = 5 nearest neighbours, Mean) and its prediction-safety message.](images/spatiotemporal-features-stlag.png){width="553"}
 :::
 
 Creates predictors that describe the spatial context of each observation: the value at the nearest neighbour, summaries of the neighbourhood, the deviation from the neighbourhood, the values of the neighbours at earlier times, and distances. They help when a response depends on its surroundings (e.g. the salinity of neighbouring stations, or the chlorophyll of the area in the previous month).
 
 ::: {style="text-align: center"}
-![Fig. S7.2.5 - Neighbours chosen by Spatio-temporal Features (k = 4) for one observation, computed with the tool's neighbour search on synthetic sites sampled at two dates. (a) Without **Same time**, the neighbours can come from any date, past or future. (b) With **Same time**, only from the same date. (c) The Space-time lag uses the previous time level, including the site's own earlier record.](images/spatiotemporal-neighbours.png){#fig_spatiotemporal width="820"}
+![Fig. S7.2.9 - Neighbours chosen by Spatio-temporal Features (k = 4) for one observation, computed with the tool's neighbour search on synthetic sites sampled at two dates. (a) Without **Same time**, the neighbours can come from any date, past or future. (b) With **Same time**, only from the same date. (c) The Space-time lag uses the previous time level, including the site's own earlier record.](images/spatiotemporal-neighbours.png){#fig_spatiotemporal width="820"}
 :::
 
 The tool requires a Coords-Attribute (a message in **Setup** says whether it was detected). The first two coordinate columns are used and distances are Euclidean, **in the units of the coordinates**. A Temporal-Attribute column is optional and needed only by **Same time** and **Space-time lag**.
@@ -1043,7 +1053,7 @@ The **Output** box works as in Temporal Features: **Mode** (**Append** or **New 
 ### Outlier Handling {#outlier-handling}
 
 ::: {style="text-align: center"}
-![Fig. S7.2.6 - Plots tab of Outlier Handling with boxplots of Chl, TOC, FS, MUD and CS (envi_araca, IQR rule); flagged values in red, fences as dashed lines, 41 values flagged in 40 of the 141 observations.](images/outlier-handling-plots.png){width="722"}
+![Fig. S7.2.10 - Plots tab of Outlier Handling with boxplots of Chl, TOC, FS, MUD and CS (envi_araca, IQR rule); flagged values in red, fences as dashed lines, 41 values flagged in 40 of the 141 observations.](images/outlier-handling-plots.png){width="722"}
 :::
 
 Detects extreme values in Numeric-Attribute variables, shows them in tables and plots, and treats the ones you choose in a new Datalist. Field and sensor data often contain errors (transcription mistakes, sensor spikes, wrong units), but also real, rare events (a bloom, a flood, a storm). The tool helps to tell them apart: detection changes nothing, and only the values you select are treated.
@@ -1087,7 +1097,7 @@ Each method computes limits (or a distance) for every variable and, with **Group
 with $D_i^2=(\mathbf{x}_i-\boldsymbol{\mu})^{\top}\boldsymbol{\Sigma}^{-1}(\mathbf{x}_i-\boldsymbol{\mu})$. **Flag values** (univariate methods) restricts the flags to **Below and above the limits** (default), **Below the lower limit only** or **Above the upper limit only**. The default k changes with the method.
 
 ::: {style="text-align: center"}
-![Fig. S7.2.7 - Outlier detection and treatment with the default settings, computed with the app's functions on synthetic data. (a) Univariate limits on the same 40 values: a gross error inflates the SD, so the Z-score (k = 3) misses two moderate outliers (masking), while the IQR (k = 1.5) and the Robust z (k = 3.5) flag them. (b) Hampel filter (k = 3, Half window = 5): the rolling median ± k·MAD follows the seasonal cycle and flags a value that is ordinary for the whole series but not for its period. (c) Mahalanobis distance (Alpha = 0.025): an observation whose values are each ordinary but whose combination breaks the correlation. (d) The same flags under each Action; only Remove the observations deletes the valid values of the flagged rows.](images/outlier-concepts.png){#fig_outliers width="820"}
+![Fig. S7.2.11 - Outlier detection and treatment with the default settings, computed with the app's functions on synthetic data. (a) Univariate limits on the same 40 values: a gross error inflates the SD, so the Z-score (k = 3) misses two moderate outliers (masking), while the IQR (k = 1.5) and the Robust z (k = 3.5) flag them. (b) Hampel filter (k = 3, Half window = 5): the rolling median ± k·MAD follows the seasonal cycle and flags a value that is ordinary for the whole series but not for its period. (c) Mahalanobis distance (Alpha = 0.025): an observation whose values are each ordinary but whose combination breaks the correlation. (d) The same flags under each Action; only Remove the observations deletes the valid values of the flagged rows.](images/outlier-concepts.png){#fig_outliers width="820"}
 :::
 
 #### Results
@@ -1103,7 +1113,7 @@ The **Results** box shows the number of flagged values and observations, and fou
 
 #### Treatment
 
-The actions are compared in Fig. S7.2.7d. **Flags to treat** lists the flagged values grouped by variable, all selected: deselect those that are valid observations. Then choose the **Action**:
+The actions are compared in Fig. S7.2.11d. **Flags to treat** lists the flagged values grouped by variable, all selected: deselect those that are valid observations. Then choose the **Action**:
 
 | Action | Effect |
 |----|----|
@@ -1117,7 +1127,7 @@ For the multivariate methods the actions are **Replace the observation values by
 ### SMOTE {#smote}
 
 ::: {style="text-align: center"}
-![Fig. S7.2.8 - SMOTE Setup and settings with the Preview output table: each depth class is brought to 67 observations (deep +42, medium +46, shallow +39), adding 127 synthetic rows.](images/smote-preview.png)
+![Fig. S7.2.12 - SMOTE Setup and settings with the Preview output table: each depth class is brought to 67 observations (deep +42, medium +46, shallow +39), adding 127 synthetic rows.](images/smote-preview.png)
 :::
 
 Creates synthetic observations of rare cases. When a class (e.g. a rare habitat, presence of a species) or a range of a response (e.g. very high chlorophyll) is under-represented, a model learns mostly from the common cases and predicts the rare ones poorly. SMOTE adds new rows by interpolating between an observed row and one of its nearest neighbours of the same group; SMOTER does the same inside the rare low and/or high values of a numeric response. The help windows (**?**) next to the title and to several options explain each choice and give the references.
@@ -1145,7 +1155,7 @@ For a seed observation $\mathbf{x}_i$ and a neighbour $\mathbf{x}_{nn}$ chosen a
 $$\mathbf{x}_{new} = \mathbf{x}_i + u\,(\mathbf{x}_{nn}-\mathbf{x}_i), \qquad u \sim U(0,1)$$
 
 ::: {style="text-align: center"}
-![Fig. S7.2.9 - SMOTE with the default settings (Classic SMOTE, k = 5, Balance to largest group), on synthetic data. (a) Imbalanced training data. (b) A synthetic row is placed at a random fraction $u$ of the segment between an observation of class B and one of its k nearest neighbours of the same class. (c) Class B grows to the size of class A; class A is not reduced. (d) Synthetic rows are created from the training observations only; the test observations keep the original class proportions.](images/smote-concept.png){#fig_smote width="820"}
+![Fig. S7.2.13 - SMOTE with the default settings (Classic SMOTE, k = 5, Balance to largest group), on synthetic data. (a) Imbalanced training data. (b) A synthetic row is placed at a random fraction $u$ of the segment between an observation of class B and one of its k nearest neighbours of the same class. (c) Class B grows to the size of class A; class A is not reduced. (d) Synthetic rows are created from the training observations only; the test observations keep the original class proportions.](images/smote-concept.png){#fig_smote width="820"}
 :::
 
 | Mode / method | Seeds and neighbours |
@@ -1227,6 +1237,8 @@ Removes observations (rows) from the selected Datalist; the other attributes kee
 | **Filter by factors** | Keeps observations by the levels of the Factor-Attribute, in two sub-tabs. **Tree**: click the nodes to expand the factors and tick the levels to keep; an observation is kept when its level is ticked in every factor that has ticked levels. Factors with 100 or more levels cannot be selected in the tree. **Subset**: choose one **Factor** and its **Levels** to keep. |
 | **Filter by time** | Shown when the Datalist has a Temporal-Attribute. Choose the **Temporal column:**; date and date-time columns are filtered by a **Date range:**, numeric columns (e.g. years) by a **Range:** slider, and other columns by ticking their **Values:**. Observations with an empty value in the column are removed. |
 
+![Fig. S7.3.1 - Filter by factors (Tree) in envi_araca: Summer and Winter ticked in season, and shallow, medium and deep in depth.area. The 103 observations outside these levels are removed.](images/filter-observations-tree.png){width="550"}
+
 ## ![](images/filter_vars.png){style="border: 1px solid #05668D;max-width: 44px; max-height: 31px" width="40"} Filter variables
 
 Removes variables (columns) of the Numeric-Attribute of the selected Datalist. As in Filter observations, the criteria of all tabs are combined, and the result is saved with the **Save changes** dialog.
@@ -1257,6 +1269,8 @@ Uses the function `findCorrelation` of the `caret` package (Kuhn, 2008) on the c
 | **Use** | How missing values are handled in the correlations (argument `use` of `cor`; default `complete.obs`). |
 
 Click **RUN >>** to list the variables to remove. The correlations themselves can be explored in the correlation plot of the [Descriptive tools](#descriptive-tools).
+
+![Fig. S7.4.1 - Correlation based tab of Filter variables for drivers_fza (Pearson, cutoff 0.8): the six variables under Removed cols are removed.](images/filter-variables-correlation.png){width="550"}
 
 #### Near zero variance {.unnumbered}
 
@@ -1293,6 +1307,8 @@ Transforms, scales and centres the Numeric-Attribute of the selected Datalist. T
 | **Order of transformations** | Shown when a transformation and **Scale** are both chosen: drag the two blocks to set which one is applied **First** and which **Second**. |
 
 A message describes the operations applied (e.g. "Data was first log2 transformed, then scaled/centered"), with a summary (minimum, quartiles, mean and maximum) of all values before and after.
+
+![Fig. S7.5.1 - Transformations of nema_araca: Hellinger transformation, then scaled and centred, with the order of the two operations and the quantiles of all values before and after.](images/transformations.png){width="550"}
 
 | Transformation | Description | Function |
 |----|----|----|
@@ -1378,6 +1394,8 @@ Both types create a factor with the levels `training` and `test`. When the Facto
 
 Click **Create partition \>\>** to see the new column and a count of the observations in each set. In the **Save changes** dialog, **Create** adds the column to the Factor-Attribute of the Datalist (its name can be edited) and **Replace** overwrites an existing column of the Factor-Attribute. When several partition columns were created, they are all added with **Create**.
 
+![Fig. S7.7.1 - Balanced partition of envi_araca for the classification of depth.area (Size 20%, Seed 1): 27 test and 114 training observations, and the first rows of the new Partition_depth.area column.](images/data-partition.png){width="460"}
+
 ## ![](images/agg.png){style="border: 1px solid #05668D;max-width: 44px; max-height: 31px" width="40"} Aggregate
 
 Summarises the Numeric-Attribute by groups of observations defined by one or more factors, with the base R function `aggregate`. For example, replicates of each site can be replaced by their mean.
@@ -1393,6 +1411,8 @@ Click **RUN** to aggregate. The summary compares the number of rows and columns 
 -   the Factor-Attribute holds only the grouping factors;
 -   the Coords-Attribute, if present, holds the mean coordinates of each group;
 -   the Temporal-Attribute, if present, holds the first and last value of each date, date-time or numeric column in each group (columns `<column>_min` and `<column>_max`), and the first non-empty value of the other columns (`<column>_first`).
+
+![Fig. S7.8.1 - Aggregate of envi_araca by season and depth.area with the mean: the 141 observations become 16 rows, and each group receives the mean coordinates of its observations.](images/aggregate.png){width="550"}
 
 :::::: boxtext
 ## ![](images/palette.png){style="border: 1px solid #05668D;max-width: 44px; max-height: 31px" width="40"} Create Palette
@@ -1576,7 +1596,7 @@ The F of each term uses the denominator given by its expected mean squares (EMS)
 
 Tables:
 
--   **ANOVA table**: df, sums of squares, mean squares, F, the denominator and its df, p, and partial eta squared (the sum of squares of the term divided by the sum of that term and the residual).
+-   **ANOVA table**: df, sums of squares, mean squares, F, the denominator and its df, p, and partial eta squared (**Partial eta2**: the sum of squares of the term divided by the sum of that term and the residual).
 -   **Expected mean squares**.
 -   **Components of variation**: how much each term contributes to the variability, e.g. to compare variation among sites with variation among zones.
 -   **Post-hoc comparisons**.
@@ -1584,6 +1604,8 @@ Tables:
 -   **Descriptives**.
 
 Plots: **Boxplot**, **Mean and CI** (an interaction plot with two or more factors), **Residuals vs fitted**, **Residual Q-Q**.
+
+![Fig. S7.11.1 - 3. ANOVA of MUD (envi_araca) in a crossed design of season and depth.area (both fixed): the interpretation box, with a warning about the residual checks, and the ANOVA table, with the effect size of each term in the Partial eta2 column.](images/classic-anova.png){width="820"}
 
 Read the table from the interactions down. A significant interaction means that the effect of one factor depends on the level of the other, so the main effects cannot be interpreted alone. In that case, compare the levels of one factor within each level of the other (**Within levels of**).
 
@@ -1684,6 +1706,8 @@ Permutational multivariate analysis of variance (Anderson, 2001), as implemented
 
 Tables: **PERMANOVA table** (df, SS, MS, pseudo-F, p (perm), number of unique permutations, p (MC)), **Expected mean squares**, **Components of variation** (S() for fixed and V() for random terms, and their square roots in distance units), **Pair-wise tests** and **Average dissimilarity within groups**, **PERMDISP** (with group means and pair-wise tests) and **Pseudo-F2**. Plots: **PCO of the samples**, **Distances among centroids**, **Residual PCO (effects removed)** (after removing the selected **Terms**), **Components of variation**, **PERMDISP distances**.
 
+![Fig. S7.11.2 - PERMANOVA of nema_araca (Square root, Bray-Curtis, season × depth.area, 999 permutations) with PERMDISP for depth.area: all terms are significant, and the interpretation warns that the dispersions also differ.](images/classic-permanova.png){width="740"}
+
 ::: callout-note
 PERMANOVA is sensitive to differences in dispersion, especially in unbalanced designs. When PERMDISP is significant, a significant PERMANOVA term may reflect differences in dispersion and/or in location.
 :::
@@ -1748,19 +1772,19 @@ These buttons appear only when the Datalist has saved models of their type:
 
 ## ![](images/side2_desc.png){style="max-width: 54px; max-height: 30px" width="40"} Descriptive tools
 
-The Descriptive tools module summarizes and visualizes the data of the Datalists before (or alongside) the modelling steps: distributions, relationships between variables, ordinations and temporal patterns. It is organized in twelve numbered tabs, described below in the same order (**1. Summaries** to **12. Histogram**).
+The Descriptive tools module summarizes and visualizes the data of the Datalists before (or alongside) the modelling steps: distributions, relationships between variables, ordinations and temporal patterns. It is organized in thirteen numbered tabs, described below in the same order (**1. Summaries** to **13. Histogram**).
 
 ![Video 4 - Descriptive tools tutorial](images/module02-descriptive-tools.mp4){style="width: 600px;height: auto" width="400"}
 
 Elements shared by most tabs:
 
--   **Datalist pickers.** Each tab has its own Datalist picker in the **Setup** bar at the top. Tabs that combine two Datalists (**2. Boxplot**, **8. RDA**, **9. segRDA**, **11. Scatter plot**) match the observations of the two Datalists by their IDs (row names).
+-   **Datalist pickers.** Each tab has its own Datalist picker in the **Setup** bar at the top. Tabs that combine two Datalists (**2. Boxplot**, **8. RDA**, **9. segRDA**, **10. CCA**, **12. Scatter plot**) match the observations of the two Datalists by their IDs (row names).
 -   **RUN buttons.** Plots and models that take time to compute are only updated when **RUN** is clicked. When a setting changes after a run, the **RUN** button is highlighted to show that the result on screen no longer matches the settings.
 -   **Downloads.** The **Download** links in the box headers save the plot (in the figure download window) or the table shown.
 
 #### Coloring points by a Datalist {#desc-color-points .unnumbered}
 
-In **7. PCA**, **8. RDA**, **9. segRDA** and **11. Scatter plot**, the points can be colored by a variable of any Datalist, not only by a factor of the analysed Datalist:
+In **7. PCA**, **8. RDA**, **9. segRDA**, **10. CCA** and **12. Scatter plot**, the points can be colored by a variable of any Datalist, not only by a factor of the analysed Datalist:
 
 | Control | Description |
 |----|----|
@@ -1769,7 +1793,7 @@ In **7. PCA**, **8. RDA**, **9. segRDA** and **11. Scatter plot**, the points ca
 | **Variable** | The coloring variable. |
 | **Breaks** | Numeric variables only: values shown in the legend of the gradient, separated by commas. They are filled in automatically and can be edited. |
 
-The **8. RDA** and **9. segRDA** tabs offer, in addition, a **Text** option that labels the points with the levels of a factor of the response Datalist. **6. MDS** colors the points by a factor of the analysed Datalist only.
+The **8. RDA**, **9. segRDA** and **10. CCA** tabs offer, in addition, a **Text** option that labels the points with the levels of a factor of the response Datalist. **6. MDS** colors the points by a factor of the analysed Datalist only.
 
 ### Summaries {#desc-summaries}
 
@@ -1924,7 +1948,14 @@ Switch between **Plot** and **Summary** in the header of the **Results** box.
 | **Plot options** | **Base size**, **Theme**, **Title**, **Expand X Axis** / **Expand Y Axis** (space around the points), **Intercepts** (dotted lines at zero) and **Display Stress** (stress value and dissimilarity in the corner of the plot). |
 | **Points** | **Scores - Points** shows the observations as points; **Palette** and **Factor** color them by a factor of the Datalist; **Shape**, **Scale Shape** (one shape per factor level) and **Size**. |
 | **Text** | **Scores - Text** labels the observations with the levels of a factor (**Palette**, **Factor**, **Size**). |
-| **Options** (Summary) | **Show Scores**: **Sites** (observation scores) or **Species** (variable scores, computed by `metaMDS` as weighted averages of the observation scores; not available for data with negative values). The table can be downloaded. |
+| **Fitted vectors (envfit)** | **Show vectors** fits the numeric variables of another Datalist onto the MDS (`vegan::envfit`) and draws them as arrows (see below): **Datalist** (matched by observation ID), **Variables**, **Permutations** (default 999), **Max p** (only variables with a permutation p-value up to this value are drawn; default 0.05; 1 draws all), **Colour** and **Text size**. |
+| **Options** (Summary) | **Show Scores**: **Sites** (observation scores), **Species** (variable scores, computed by `metaMDS` as weighted averages of the observation scores; not available for data with negative values) or **Fitted vectors (envfit)** (direction cosines on the two axes, `r2` and permutation `p` of each fitted variable). The table can be downloaded. |
+
+**Fitted vectors (envfit).** An NMDS shows which observations are similar, but not why. `envfit` fits each variable of another Datalist (e.g. the environmental variables) as a linear gradient across the finished configuration: the arrow points to where the variable increases, its length is proportional to the correlation with the configuration ($r$), and its significance is tested by permuting the values of the variable. A note above the plot gives how many variables were drawn. Unlike an [RDA](#desc-rda) or a [CCA](#desc-cca), the fitted variables do not shape the ordination; they are only used to interpret it afterwards, so a variable can be significant without being the cause of the pattern. The Datalist must contain all the MDS observations and no missing values in the chosen variables.
+
+::: {style="text-align: center"}
+![Fig. S8.2.1 - MDS of nema_araca (Bray-Curtis, stress 0.2044), observations colored by season, with the nine variables of envi_araca fitted by envfit (999 permutations, Max p 0.05): the Fitted vectors (envfit) box and the plot, where the note reports that 8 of the 9 variables were drawn as arrows (Bat, Chl, CS, FS, Sort, TOC, MUD and mGS).](images/mds-envfit.png){width="820"}
+:::
 
 ### PCA {#desc-pca}
 
@@ -1962,7 +1993,7 @@ The plot shows the observation scores on the first two components and, optionall
 
 ### RDA {#desc-rda}
 
-Redundancy analysis with `rda` from the `vegan` package: the variation of a response Datalist (**Y**) constrained by the variables of an explanatory Datalist (**X**), fitted as `rda(Y ~ ., data = X)`.
+Redundancy analysis with `rda` from the `vegan` package: the variation of a response Datalist (**Y**) constrained by the variables of an explanatory Datalist (**X**), fitted as `rda(Y ~ ., data = X)`. With **Method** = **dbRDA**, the tab runs a distance-based RDA (`dbrda`; Legendre & Anderson, 1999) on the chosen distance instead of the Euclidean one. RDA, dbRDA and [CCA](#desc-cca) (tab 10) are the three constrained ordinations of iMESc: they are the constrained forms of PCA, PCoA and correspondence analysis.
 
 ::: callout-note
 The RDA in iMESc is descriptive: no permutation test is run, so there is no p-value for the model, the axes or the variables. To test the effect of a factor on the response variables, use [PERMANOVA](#classic-statistics) in Classic Statistics; for continuous explanatory variables, use `vegan::anova.cca` in R (e.g. with [Run Script](#run-script)). Each explanatory variable added increases the R² even without a real effect: report the adjusted R², which corrects for the number of variables, and avoid many or strongly correlated X variables. For species data, a [Hellinger](#transformations) transformation of Y is usually advisable.
@@ -1970,7 +2001,17 @@ The RDA in iMESc is descriptive: no permutation test is run, so there is no p-va
 
 #### Model Setup {.unnumbered}
 
-Choose the response Datalist on the left (**Y**) and the explanatory Datalist on the right (**X**); the arrow button between them swaps the two. **Scale variables** scales the response variables to unit variance (the analysis is then based on correlations), which is advisable when they are in different units. Click **RUN** to fit the model.
+Choose the response Datalist on the left (**Y**) and the explanatory Datalist on the right (**X**); the arrow button between them swaps the two. **Method** chooses **RDA** or **dbRDA**. With RDA, **Scale variables** scales the response variables to unit variance (the analysis is then based on correlations), which is advisable when they are in different units. Click **RUN** to fit the model.
+
+**dbRDA.** The **Distance** among the observations (**Bray-Curtis**, **Euclidean**, **Jaccard (presence/absence)**, **Manhattan**, **Gower**, **Canberra** or **Kulczynski**) is converted into principal coordinates, and the RDA is computed on them (`vegan::dbrda`), so the analysis respects that distance. It is the usual choice for species abundances, where Bray-Curtis describes the differences in composition better than the Euclidean distance of the RDA, and it does not need the Hellinger transformation. With the Euclidean distance it gives the same result as the RDA. Non-Euclidean distances can produce negative eigenvalues, which `vegan` reports as imaginary variation. A dbRDA has no response scores of its own: those shown are projections of the response variables on the observation scores (`vegan::sppscores`) and are only a guide.
+
+::: {style="text-align: center"}
+![Fig. S8.2.2 - dbRDA of nema_araca (Y) constrained by envi_araca (X) with the Bray-Curtis distance: Model Setup and the plot (R² = 0.294; dbRDA I 55.76%, dbRDA II 15.07%), with observations colored by season, the explanatory variables as blue arrows and the projected species scores as red crosses.](images/rda-dbrda.png){width="820"}
+:::
+
+::: callout-tip
+**Which constrained ordination?** RDA for variables with roughly linear responses (environmental variables, or Hellinger-transformed abundances); dbRDA for abundances or any data better described by a specific distance (e.g. Bray-Curtis); [CCA](#desc-cca) for abundances along long gradients where species have unimodal responses (an optimum).
+:::
 
 Before running, the setup is checked:
 
@@ -2056,6 +2097,25 @@ The piecewise RDA fits one set of explanatory coefficients per segment and compa
 
 The **pwRDA Plot** has the same options as the [RDA](#desc-rda) plot. In **Summary**, **Results** adds **Summary stats** to the RDA tables: the adjusted R² of the full RDA (`FULL`, with the p-value of its permutation test) and of the piecewise RDA (`PW`, with a p-value from the randomizations), and the F statistic comparing the two models (`F`). **Download model** saves the selected pwRDA model as an `.rds` file.
 
+### CCA {#desc-cca}
+
+Canonical correspondence analysis with `cca` from the `vegan` package (ter Braak, 1986): the constrained form of correspondence analysis, fitted as `cca(Y ~ ., data = X)`. Like the [RDA](#desc-rda), it finds the gradients of a response Datalist (**Y**, left) best explained by an explanatory Datalist (**X**, right), but it uses chi-square distances and assumes unimodal responses: each species has an optimum along the gradient. It suits species abundances along long ecological gradients, with many zeros.
+
+The tab works as the [RDA](#desc-rda) tab, with the same setup checks, plot boxes and summary tables (with CA instead of PC axes for the unconstrained variation), except:
+
+-   There is no **Method** or **Scale variables**.
+-   The response values must be non-negative (counts, abundances or presence/absence), and no observation or variable may sum to zero; otherwise **RUN** is refused with a message.
+-   The adjusted R² is estimated by permutation (199 permutations), so it can vary slightly between runs.
+-   Species lie near the conditions of their optimum (weighted averages), and observations near the species they contain.
+
+::: callout-important
+Chi-square distances give a large weight to species with low totals, so a few rare species can dominate the ordination. Consider removing rare species ([Filter variables](#filter-variables)) before the CCA. As in the RDA, no permutation test is run and the result is descriptive. For abundance data, a dbRDA with Bray-Curtis (**8. RDA**, **Method** = **dbRDA**) is a common alternative.
+:::
+
+::: {style="text-align: center"}
+![Fig. S8.2.3 - CCA of nema_araca (Y) constrained by envi_araca (X): Model Setup, with the note on the response requirements, and the plot (R² = 0.177; CCA I 39.07%, CCA II 16.53%), with observations colored by season, the explanatory variables as blue arrows and the species as red crosses.](images/cca-plot.png){width="700"}
+:::
+
 ### Temporal Descriptives {#desc-temporal-descriptives}
 
 Describes how numeric variables change through time, using the Temporal-Attribute to order the observations. It is descriptive: it summarizes and plots temporal patterns and estimates trends, without fitting predictive models. The **?** icons next to **Setup** and **Analysis** open short help windows.
@@ -2068,9 +2128,9 @@ Describes how numeric variables change through time, using the Temporal-Attribut
 | **Temporal variable** | Temporal-Attribute column used to order the observations. Dates and date-times are used as such; text in the `YYYY-MM-DD` or `YYYY-MM` format is read as dates; numbers are used as a numeric time; other text is treated as ordered labels. |
 | **Numeric variables** | One or more variables of the Numeric-Attribute. |
 | **Group** | Optional factor of the Factor-Attribute: one series (color) per level. |
-| **Analysis** | **Time series**, **Period summary**, **Autocorrelation**, **Trend**, **Decomposition** or **Change** (below). |
+| **Analysis** | **Time series**, **Period summary**, **Autocorrelation**, **Cross-correlation**, **Trend**, **Decomposition** or **Change** (below). |
 
-Observations sharing the same time step (in the same group) are averaged before the time series, autocorrelation, trend, decomposition and change analyses; **Period summary** uses all the observations.
+Observations sharing the same time step (in the same group) are averaged before the time series, autocorrelation, cross-correlation, trend, decomposition and change analyses; **Period summary** uses all the observations.
 
 #### Analyses {.unnumbered}
 
@@ -2079,6 +2139,7 @@ Observations sharing the same time step (in the same group) are averaged before 
 | **Time series** | Values through time (mean per time step). | **Smooth**: smoothed curve (`geom_smooth`, loess for series with fewer than 1,000 points) with its color. **Moving average**: trailing moving average over k time steps (dashed line; 1 hides it). | n, mean, median, SD, min and max per variable, group and time step. |
 | **Period summary** | Box plots of the values by calendar period. | **Period**: **Month**, **Year** or **Season** (DJF, MAM, JJA, SON). With a numeric time, the time range is split into up to 12 intervals. | The same statistics per period. |
 | **Autocorrelation** | Autocorrelation function (ACF) of the series. | **Max lag** (default 12). | ACF at each lag. |
+| **Cross-correlation** | Correlation of each selected variable with a **Reference** variable shifted by a lag (`stats::ccf`), with approximate 95% limits (dashed). | **Reference** (a numeric variable of the same Datalist); **Max lag** (default 12, both directions). | CCF at each lag, number of common time steps (`n`) and the limit ($1.96/\sqrt{n}$). |
 | **Trend** | Linear trend (OLS) and Mann-Kendall test with Sen's slope; the plot shows the OLS line (solid) and the Sen line (dashed). | **Remove seasonal cycle**; **Slope per** **Day**, **Month** or **Year** (dates only). | See below. |
 | **Decomposition** | STL decomposition (Seasonal-Trend decomposition by Loess; Cleveland et al., 1990): Observed = Trend + Seasonal + Remainder. | **Seasonal cycle**. | Steps per cycle, seasonal amplitude, and trend and seasonal strengths. |
 | **Change** | Change from each time step to the next. | -- | Value, previous value, change and percent change. |
@@ -2089,11 +2150,23 @@ Observations sharing the same time step (in the same group) are averaged before 
 Consecutive time steps are rarely independent. When the residuals are autocorrelated (lag-1 r above 0.3), a note warns that `P_value` is optimistic; use `P_value_adj`, and interpret `MK_p` with the same caution. When the data cover a seasonal cycle, consider **Remove seasonal cycle**: a seasonal cycle inflates the residual variance and their autocorrelation, and an incomplete first or last cycle can bias the slope.
 :::
 
+**Cross-correlation.** The value at lag $k$ is the correlation between the variable at time $t + k$ and the Reference at time $t$, computed on the time steps the two series share. A peak at a positive lag means the Reference leads (e.g. chlorophyll responding to river discharge $k$ months later); a peak at a negative lag means the variable leads. A note above the plot gives the lag of the strongest correlation of each series. Time steps must be regular (e.g. monthly means); gaps shift the lags.
+
+::: callout-important
+The dashed limits assume independent series. Autocorrelated series, and especially series that share a seasonal cycle, give broad peaks beyond the limits even without any causal link. Compare with the **Autocorrelation** of each series, consider removing the seasonal cycle first, and treat the lag of the peak as a hypothesis, not as proof of a lagged effect.
+:::
+
+::: {style="text-align: center"}
+![Fig. S8.2.4 - Temporal Descriptives, Cross-correlation of no3 and si (drivers_fza) with mlotst as the Reference (Max lag 12): Setup and plot, with the dashed approximate 95% limits. The note reports the strongest correlation of both series at lag 3 (r = 0.86), with mlotst leading.](images/temporal-descriptives-ccf.png){width="820"}
+:::
+
 **Decomposition.** STL (`stats::stl`, periodic seasonal window, robust fitting) of the series of means per time step for the chosen **Seasonal cycle**. It requires dates, regularly spaced time steps without gaps or missing values, and at least two complete cycles; series that do not meet these requirements are listed in a note. The strengths (0 to 1) compare the variance of the remainder with that of trend + remainder and of seasonal + remainder: $1 - \mathrm{Var}(R)/\mathrm{Var}(T + R)$ and $1 - \mathrm{Var}(R)/\mathrm{Var}(S + R)$.
+
+![Fig. S8.2.5 - Temporal Descriptives, Decomposition of CHL (chl_fza) by Zone with a monthly seasonal cycle: observed series, trend, seasonal and remainder components, and the table of seasonal amplitude and trend and seasonal strengths.](images/temporal-descriptives-decomposition.png){width="820"}
 
 #### Plot options {.unnumbered}
 
-**Theme**, **Base size**, point size (**Point**), line width (**Line**), the color of lines and points (**Line/points**, used when there is no group) and of the boxes (**Box fill**, Period summary), **Facet variables** (one panel per variable when several are selected), **Free Y scales** (each panel with its own Y axis, for variables in different units), **Facet columns**, **X labels angle** and plot **Height**. The plot and the table can be downloaded.
+**Theme**, **Base size**, point size (**Point**), line width (**Line**), the color of lines and points (**Line/points**, used when there is no group) and of the boxes (**Box fill**, Period summary), **Facet variables** (one panel per variable when several are selected), **Free Y scales** (each panel with its own Y axis, for variables in different units), number of panel **Columns**, **X angle** (rotation of the X-axis labels) and plot **Height**. The plot and the table can be downloaded.
 
 ### Scatter plot {#desc-scatter-plot}
 
@@ -2266,6 +2339,8 @@ For EBNB, let $s_k$ be the score of observation $k$ on the chosen OMI axis and $
 
 Comparing NB with EB shows how concentrated the abundance of a species is within the range of conditions where it occurs.
 
+![Fig. S8.3.1 - Niche Analysis of nema_araca with envi_araca (standardized): EBNB plot on OMI axis 1 with the niche position (NP, point), niche breadth (NB, solid bar) and environmental boundary (EB, dashed bar) of the 20 species shown.](images/niche-analysis-ebnb.png){width="820"}
+
 **Show** switches between **Plot** (EBNB only) and **Table**. The plot shows, for each species, NP (point), NB (solid bar) and EB (dashed bar), both bars centred on NP; the species drawn are those selected in the **Species shown** list (the first 20 are selected by default), and **Palette** sets the colors. The plot and the tables can be downloaded. **Create Datalist** saves the table of the current **Result** as a Datalist, with a Factor-Attribute holding the row names (`id`).
 
 ### Simper Analysis {#bio-simper-analysis}
@@ -2290,7 +2365,9 @@ Similarity percentage analysis (SIMPER; Clarke, 1993) with `simper` from the `ve
 | **Show Contrast** | **All** contrasts or a single one. |
 | **Top** | Total number of discriminating species listed, shared among the groups. |
 
-The table below the options lists the main discriminating species: those with a permutation p-value ≤ 0.1 in at least one contrast, assigned to the group in which they have the higher mean abundance, and ranked within each group by their average contribution to the dissimilarity. The **Results** table shows, for these species and the chosen contrast(s), the `simper` summary: average contribution (`average`), its standard deviation (`sd`) and their ratio (`ratio`), the mean abundances in the two groups (`ava`, `avb`), the cumulative contribution (`cumsum`) and the permutation p-value (`p`). Both tables can be downloaded. **Create Datalist** creates a Datalist with the discriminating species of X, the attributes of Y and the grouping factor.
+The table below the options lists the main discriminating species: those with a permutation p-value ≤ 0.1 in at least one contrast. In each of these contrasts, the species is assigned to the group of the pair in which it has the higher mean abundance; a species significant in several contrasts can therefore be listed under more than one group (e.g. `deep, medium` when it is more abundant in both than in a third group). The species are ranked within each group by their average contribution to the dissimilarity. The **Results** table shows, for these species and the chosen contrast(s), the `simper` summary: average contribution (`average`), its standard deviation (`sd`) and their ratio (`ratio`), the mean abundances in the two groups (`ava`, `avb`), the cumulative contribution (`cumsum`) and the permutation p-value (`p`). Both tables can be downloaded. **Create Datalist** creates a Datalist with the discriminating species of X, the attributes of Y and the grouping factor.
+
+![Fig. S8.3.2 - SIMPER of nema_araca by depth.area (99 permutations): main discriminating species, each assigned to the group(s) where it is more abundant in the significant contrasts (left), and the contribution of each species in each contrast (right).](images/simper-results.png){width="820"}
 
 ::: callout-tip
 Run SIMPER with permutations (**Permutations** > 0). Without p-values, no species is selected as discriminating, and the tables are empty.
@@ -2325,6 +2402,8 @@ The buttons in the header of the results box switch the view:
 -   **Plot**: bubble chart of the indicator species (Y axis) by group or group combination (X axis); bubble size is the indicator value. **Top per group** sets the number of species with the highest indicator value shown for each group. **drop levels** removes from the X axis the groups without indicator species (applied at the next **RUN**). **Order labels** opens a window to reorder the species and group labels by dragging them. **Create Datalist** creates a Datalist with the top species of X and the attributes of Y. The **Plot Options** box sets palette, theme, sizes (including the minimum and maximum bubble sizes), label angles and justification, and texts.
 -   **Summary**: the significant species (p ≤ **Sig.level**) of each group or combination, with the indicator value (`stat`) and the p-value, ordered by the indicator value.
 -   **Results**: the full `multipatt` output selected in **Show**: **Association strength** (the statistic for every group combination), **A** and **B** (components of IndVal and IndVal.g) and **Sign** (best matching group or combination of each species, its statistic and p-value).
+
+![Fig. S8.3.3 - Indicator species of nema_araca by depth.area (IndVal.g, groups and pairs of groups, Top per group = 5): bubble size is the indicator value of the species for the group or pair of groups.](images/indicator-species-plot.png){width="600"}
 
 ::: callout-note
 The p-values of `multipatt` are not corrected for multiple testing (one test per species).
@@ -2554,12 +2633,14 @@ For all methods except IDW, a **Model Results** tab is added to the **Plot Engin
 | CPR | Correlation between predicted values and residuals | 0 |
 | R2 | $1 - \text{RSS}/\text{TSS}$ of the cross-validation predictions | 1 |
 
+- **Kriging** also shows the **Prediction standard error** map: the square root of the kriging variance in each cell, with the observations as crosses. The error is small near the samples and grows away from them, so it shows where the interpolated map can be trusted (the map of the predictions does not show this uncertainty). **Download (csv)** saves the x, y and standard error of each cell.
+
 - **KNN, SVM and Gaussian process**: the printed `caret` model, with the resampling results of each tuning value and the final values chosen.
 
 If the interpolation fails (e.g. an unsuitable variogram model), an error message is shown above the map.
 
 ::: {style="text-align: center"}
-![Fig. S8.4.2 - Kriging of MUD (envi_araca), Model Results tab: fitted exponential variogram and cross-validation statistics (ME −0.45, MSE 89.32, MSNE 0.42, COP 0.90, CPR 0.21, R² 0.81).](images/interpolation-kriging-model-results.png)
+![Fig. S8.4.2 - Kriging of MUD (envi_araca), Model Results tab: fitted exponential variogram, cross-validation statistics (ME 0.39, MSE 300.53, MSNE 0.91, COP 0.79, CPR −0.02, R² 0.63) and the Prediction standard error map, lowest among the observations (+) and highest at the edges far from the samples.](images/interpolation-kriging-model-results.png)
 :::
 
 ### Autocorrelation {#spatial-autocorrelation}
@@ -3771,7 +3852,7 @@ The **2. Results** tab shows the model selected in **Custom Name** (the newly tr
 
 -   The running time and the resampling performance of the selected tuning (Accuracy and Kappa for classification, R² and RMSE for regression).
 -   **Model Print**: the default print of the model, with the resampling method and the performance of each tuning combination.
--   **Training Plot**: performance against the tuning parameters.
+-   **Training Plot**: performance against the tuning parameters. Models without tuning parameters (e.g. `glm`) or trained with a single tuning combination have no curve to plot; a note is shown instead.
 -   **Model content** and **finalModel content**: select and print any element of the caret model or of the final fitted model.
 -   **Download model** saves the model as an `.rds` file, which can be read in R with `readRDS()`.
 -   **See spatial CV Details** (models trained with spatial block CV) shows the fold maps and class distribution of the scheme used.
@@ -3785,8 +3866,10 @@ A side menu gives four views:
 -   **By Fold**: how the performance varies among validation folds, in the sub-tabs **2.2.1 Summary** (metrics per fold, e.g. RMSE, R², MAE, bias and the 90th percentile of the absolute error for regression; accuracy, kappa, error rate and balanced accuracy for classification), **2.2.2 Fold predictions**, **2.2.3 Performance**, **2.2.4 Prediction** (observed against predicted by fold), **2.2.5 Error** (absolute error and bias) or **2.2.5 Classes** (confusion matrix and class error by fold), **2.2.6 Response** (distribution of the observed response in each fold), **2.2.7 Stability** (metric by fold and repetition) and, when the Training Datalist has coordinates, **2.2.8 Spatial** (map of the errors, or of correct and incorrect predictions, by fold). Large differences between folds indicate that the performance depends on which part of the data is tested.
 -   [**By Horizon**]{#performance-by-horizon}: models trained with prequential temporal or spatiotemporal CV and **Horizon blocks** set. Plots a chosen **Metric:** against the forecast horizon. **Window:** **Exact (t+h)** uses only the test block $t+h$ (how the error grows with the horizon); **Cumulative (t+1...t+h)** uses all test blocks up to $t+h$. **Show +/- SD across folds** adds the variation among folds, and **Show pooled** adds the metric computed with all predictions together. Horizons beyond the leakage-free horizon are drawn in red and marked in the table. Recursive models show the exact window by default.
 
+    For regression, the model is compared with two naive baselines computed on the same test rows, using only the training data of each fold: **persistence** (the last training value at the same location) and **climatology** (the training mean of the same location and calendar month; the location mean when the time column is not a date). For RMSE and MAE they are drawn as gray lines (dashed: persistence; dotted: climatology). The **Metric:** list adds **Skill_persistence** and **Skill_climatology** ($1 - \text{RMSE}_\text{model}/\text{RMSE}_\text{baseline}$; above 0 means the model beats the baseline) and **MASE** ($\text{MAE}_\text{model}/\text{MAE}_\text{persistence}$; below 1 means the model beats persistence). A note above the plot states, for the first horizon, how much lower or higher the RMSE of the model is than each baseline. A model that does not beat a naive baseline adds no predictive value over it.
+
 ::: {style="text-align: center"}
-![Fig. S8.6.7 - By Horizon of a random forest for CHL (chl_lags_noNA) with prequential temporal CV (10 blocks, initial 4, Horizon blocks = 1, 2, 3, 4 origins): cumulative RMSE ± SD by horizon, with t+2 and t+3 drawn in red because the 6- and 12-month CHL lags leak beyond t+1.](images/performance-by-horizon.png)
+![Fig. S8.6.7 - By Horizon of a random forest for CHL (chl_fza) predicted from drivers_fza, with prequential temporal CV (10 blocks, initial 4, Horizon blocks = 1, 2, 3, 4; 3 origins): cumulative RMSE ± SD by horizon (blue) against the naive baselines (gray; dashed: persistence, dotted: climatology). The note above the plot reports that at t+1 the RMSE of the model is 44% lower than persistence and 3% lower than climatology.](images/performance-by-horizon.png)
 :::
 
 #### 2.3. Confusion matrix {.unnumbered}
@@ -3948,14 +4031,17 @@ The tables below list the main analyses available in iMESc by sidebar menu (and 
 | | Kendall's correlation | \- | stats, corrplot | Kendall (1938) |
 | | Spearman's correlation | \- | stats, corrplot | Spearman (1904) |
 | 6. MDS | Nonmetric Multidimensional Scaling | MDS | vegan | Shepard (1962) |
+| | Fitting of environmental vectors onto an ordination | envfit | vegan | \- |
 | 7. PCA | Principal Component Analysis | PCA | stats | Pearson (1901) |
 | 8. RDA | Redundancy Analysis | RDA | vegan | Legendre & Legendre (2012) |
+| | Distance-based Redundancy Analysis | dbRDA | vegan | Legendre & Anderson (1999) |
 | 9. segRDA | Split Moving Window analysis, piecewise Redundancy Analysis | SMW, pwRDA | segRDA | Vieira et al. (2019) |
-| 10. Temporal Descriptives | Time series, period summaries, autocorrelation function | ACF | stats | \- |
+| 10. CCA | Canonical Correspondence Analysis | CCA | vegan | ter Braak (1986) |
+| 11. Temporal Descriptives | Time series, period summaries, autocorrelation and cross-correlation functions | ACF, CCF | stats | \- |
 | | Trend: linear regression, Mann-Kendall test and Sen's slope | MK | stats, iMESc | Mann (1945); Sen (1968) |
 | | Seasonal-trend decomposition by loess | STL | stats | Cleveland et al. (1990) |
-| 11. Scatter plot | Linear, polynomial, logarithmic, exponential, power, logistic, Gompertz, Michaelis-Menten, asymptotic and loess fits | \- | stats | \- |
-| 12. Histogram | Histograms, density and normal curves, Shapiro-Wilk test | \- | ggplot2, stats | \- |
+| 12. Scatter plot | Linear, polynomial, logarithmic, exponential, power, logistic, Gompertz, Michaelis-Menten, asymptotic and loess fits | \- | stats | \- |
+| 13. Histogram | Histograms, density and normal curves, Shapiro-Wilk test | \- | ggplot2, stats | \- |
 
 : Table S9.1 - Descriptive tools
 
@@ -4500,6 +4586,8 @@ Kuhn, M. (2014). Futility analysis in the cross-validation of machine learning m
 
 Lang, B. (2005). Monotonic multi-layer perceptron networks as universal approximators. In *Artificial Neural Networks: Formal Models and Their Applications – ICANN 2005*, Lecture Notes in Computer Science 3697 (pp. 31–37). Springer.
 
+Legendre, P., & Anderson, M. J. (1999). Distance-based redundancy analysis: testing multispecies responses in multifactorial ecological experiments. *Ecological Monographs*, *69*(1), 1–24. <https://doi.org/10.1890/0012-9615(1999)069[0001:DBRATM]2.0.CO;2>
+
 Legendre, P., & Gallagher, E. D. (2001). Ecologically meaningful transformations for ordination of species data. *Oecologia, 129*(2), 271–280. <https://doi.org/10.1007/s004420100716>
 
 Legendre, P., & Legendre, L. (2012). *Numerical ecology* (3rd English ed.). Elsevier.
@@ -4559,6 +4647,8 @@ Sneath, P. H. A. (1957). The application of computers to taxonomy. *Journal of G
 Spearman, C. (1904). The proof and measurement of association between two things. *The American Journal of Psychology*, *15*(1), 72–101. <https://doi.org/10.2307/1412159>
 
 Sturges, H. A. (1926). The choice of a class interval. *Journal of the American Statistical Association, 21*(153), 65–66. <https://doi.org/10.1080/01621459.1926.10502161>
+
+ter Braak, C. J. F. (1986). Canonical correspondence analysis: a new eigenvector technique for multivariate direct gradient analysis. *Ecology*, *67*(5), 1167–1179. <https://doi.org/10.2307/1938672>
 
 Tibshirani, R., Walther, G., & Hastie, T. (2001). Estimating the number of clusters in a data set via the gap statistic. *Journal of the Royal Statistical Society, Series B (Statistical Methodology)*, *63*(2), 411–423. <https://doi.org/10.1111/1467-9868.00293>
 

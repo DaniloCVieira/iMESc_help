@@ -13,6 +13,13 @@ if (!nzchar(Sys.which("pandoc")) && !nzchar(Sys.getenv("RSTUDIO_PANDOC"))) {
 
 rmarkdown::render("index.Rmd", quiet = TRUE)
 
+# The help is one long page: images load only when scrolled to (except the cover figure), and
+# videos fetch only their first frame and duration until played.
+h <- readLines("index.html", warn = FALSE, encoding = "UTF-8")
+h <- gsub("<img( |$)(?![^>]*(loading=|id=\"intro_fig\"))", "<img loading=\"lazy\"\\1", h, perl = TRUE)
+h <- gsub("<video( |$)(?![^>]*preload=)", "<video preload=\"metadata\"\\1", h, perl = TRUE)
+writeLines(h, "index.html", useBytes = TRUE)
+
 out <- "../docs"
 dir.create(out, showWarnings = FALSE)
 for (f in c("index.html", "styles.css")) {

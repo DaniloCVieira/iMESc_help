@@ -23,7 +23,7 @@ CW = 964                      # content width (padding 18 px each side)
 ARW = 26                      # width of an arrow between panels
 GAP = 20                      # width of a plain gap between panels
 MODELS = ["rf", "gbm", "cforest", "rpart", "evtree", "nb", "knn", "xyf", "glm", "gaussprRadial", "svmLinear",
-          "svmRadial", "svmRadialCost", "dnn", "avNNet", "nnet", "pcaNNet", "monmlp", "mlpML"]
+          "svmRadial", "svmRadialCost", "dnn", "avNNet", "nnet", "pcaNNet", "monmlp", "mlpML", "rfGA"]
 R_MODELS = {"rpart", "svmLinear", "svmRadial", "svmRadialCost", "nnet", "avNNet", "monmlp"}
 
 
@@ -1519,11 +1519,97 @@ def fig_mlpml(D):
     return panels, ["gap"], None
 
 
+def bits_row(x, y, bits, cw=13, ch=13, hl=(), hlcol=ORANGE):
+    """one candidate subset: a cell per predictor, teal = used, light = not used; hl: cells outlined"""
+    s = ""
+    for k, b in enumerate(bits):
+        s += R(x + k * cw, y, cw - 2, ch, TEAL if b else LIGHT, rx=2)
+        if k in hl:
+            s += R(x + k * cw - 1, y - 1, cw, ch + 2, "none", hlcol, 2.5, 2)
+    return s
+
+
+def fig_rfga(D):
+    pop = [[1, 0, 1, 1, 0, 0, 1, 0, 0, 1], [0, 1, 1, 0, 0, 1, 0, 1, 0, 0], [1, 1, 0, 1, 0, 0, 1, 0, 1, 0],
+           [0, 0, 1, 0, 1, 1, 0, 0, 1, 1], [1, 0, 1, 1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 1, 0, 1, 1, 1, 0]]
+    fit = [0.81, 0.64, 0.77, 0.58, 0.84, 0.61]
+    cw = 13
+    # (a) population
+    wa = 214
+    x0 = 46
+    sa = "".join(T(x0 + k * cw + 5.5, 26, f"x{k + 1}" if k in (0, 9) else "", 9.5, "middle", MUTED) for k in range(10))
+    sa += T(x0 + 5 * cw - 1, 26, "&#8230;", 9.5, "middle", MUTED)
+    for r, b in enumerate(pop):
+        y = 36 + r * 21
+        sa += T(x0 - 8, y + 10.5, f"s{r + 1}", 10.5, "end", MUTED, it=True) + bits_row(x0, y, b)
+    sa += R(x0, 170, 11, 11, TEAL, rx=2) + T(x0 + 16, 179.5, "predictor used", 10.5, col=MUTED)
+    sa += R(x0 + 104, 170, 11, 11, LIGHT, rx=2) + T(x0 + 120, 179.5, "not used", 10.5, col=MUTED)
+    sa += T(wa / 2, H - 14, "popSize subsets drawn at random", 10.5, "middle", MUTED)
+    # (b) fitness
+    wb = 236
+    sb = T(12, 24, "randomForest on each subset", 11.5, w=600)
+    bx = 154
+    for r, (b, f) in enumerate(zip(pop, fit)):
+        y = 36 + r * 21
+        sb += bits_row(12, y, b, cw=10.5, ch=12)
+        sb += L(124, y + 6, 142, y + 6, MUTED, 1.1, mk="am")
+        best = f == max(fit)
+        sb += R(bx, y + 1, (f - 0.5) * 150, 10, TEAL if best else GREY, rx=2)
+        sb += T(bx + (f - 0.5) * 150 + 4, y + 10, f"{f:.2f}", 10.5, col=INK if best else MUTED, w=600 if best else 400)
+    sb += T(wb / 2, 182, "fitness: out-of-bag accuracy", 10.5, "middle", MUTED)
+    sb += T(wb / 2, 197, "(RMSE for regression)", 10.5, "middle", MUTED)
+    sb += T(wb / 2, H - 14, "ntree trees per forest", 10.5, "middle", MUTED)
+    # (c) new generation
+    wc = 262
+    sc = T(12, 22, "selection", 12, w=700) + T(78, 22, "fitter subsets are more often parents", 10.5, col=MUTED)
+    sc += L(10, 34, wc - 10, 34, LIGHT, 1)
+    sc += T(12, 54, "crossover", 12, w=700) + T(80, 54, "swap the tails (pcrossover)", 10.5, col=MUTED)
+    p1, p2 = pop[4], pop[0]
+    cut = 4
+    sc += bits_row(12, 66, p1, cw=10.5, ch=11) + bits_row(12, 81, p2, cw=10.5, ch=11)
+    sc += L(12 + cut * 10.5 - 1, 62, 12 + cut * 10.5 - 1, 96, ORANGE, 1.5, dash="3 2")
+    sc += L(124, 77, 144, 77, MUTED, 1.3, mk="am")
+    c1, c2 = p1[:cut] + p2[cut:], p2[:cut] + p1[cut:]
+    sc += bits_row(150, 66, c1, cw=10.5, ch=11) + bits_row(150, 81, c2, cw=10.5, ch=11)
+    sc += L(150 + cut * 10.5 - 1, 62, 150 + cut * 10.5 - 1, 96, ORANGE, 1.5, dash="3 2")
+    sc += T(64, 110, "parents", 10.5, "middle", MUTED) + T(202, 110, "children", 10.5, "middle", MUTED)
+    sc += L(10, 122, wc - 10, 122, LIGHT, 1)
+    sc += T(12, 142, "mutation", 12, w=700) + T(76, 142, "switch one predictor (pmutation)", 10.5, col=MUTED)
+    m = list(c1)
+    m[7] = 1 - m[7]
+    sc += bits_row(12, 156, c1, cw=10.5, ch=11) + L(124, 161.5, 144, 161.5, MUTED, 1.3, mk="am")
+    sc += bits_row(150, 156, m, cw=10.5, ch=11, hl=(7,))
+    sc += L(10, 184, wc - 10, 184, LIGHT, 1)
+    sc += T(12, 204, "elite", 12, w=700) + T(50, 204, "best subsets copied unchanged", 10.5, col=MUTED)
+    # (d) result
+    wd = CW - wa - wb - wc - 3 * ARW
+    best = [1, 0, 1, 1, 0, 0, 0, 1, 0, 0]
+    sd = T(wd / 2, 26, "best subset", 11.5, "middle", INK, 600)
+    sd += bits_row(wd / 2 - 59, 38, best, cw=12, ch=12)
+    sel = [f"x{k + 1}" for k, b in enumerate(best) if b]
+    y = 82
+    for k, v in enumerate(sel):
+        sd += chip(wd / 2 + (k - (len(sel) - 1) / 2) * 38, y, v, TEAL, size=10.5, pad=6)[0]
+    sd += T(wd / 2, 120, "selected predictors", 10.5, "middle", MUTED)
+    sd += chip(wd / 2, 152, "Create Datalist", "white", INK, 11, 600, stroke=BORDER)[0]
+    sd += T(wd / 2, 184, "only these columns,", 10.5, "middle", MUTED)
+    sd += T(wd / 2, 199, "for any model", 10.5, "middle", MUTED)
+    panels = [dict(t="(a) Population", p="subsets of the predictors", w=wa, svg=sa),
+              dict(t="(b) Fitness", p="how well each subset predicts", w=wb, svg=sb),
+              dict(t="(c) Next generation", p="genetic operators", w=wc, svg=sc),
+              dict(t="(d) Result", p="after iters generations", w=wd, svg=sd)]
+    foot = ("Steps (b) and (c) repeat for iters generations. The whole search runs inside each resample (e.g. "
+            "cv folds): the left-out fold gives an external estimate that sets the number of generations, and a "
+            "final search on all the training data gives the selected predictors.")
+    return panels, ["arrow"] * 3, foot
+
+
 FIGS = {"rf": fig_rf, "gbm": fig_gbm, "cforest": fig_cforest, "rpart": fig_rpart, "evtree": fig_evtree,
         "nb": fig_nb, "knn": fig_knn, "xyf": fig_xyf, "glm": fig_glm, "gaussprRadial": fig_gp,
         "svmLinear": fig_svmlinear, "svmRadial": fig_svmradial,
         "svmRadialCost": lambda D: fig_svmradial(D, cost=True), "dnn": fig_dnn, "avNNet": fig_avnnet,
-        "nnet": fig_nnet, "pcaNNet": fig_pcannet, "monmlp": fig_monmlp, "mlpML": fig_mlpml}
+        "nnet": fig_nnet, "pcaNNet": fig_pcannet, "monmlp": fig_monmlp, "mlpML": fig_mlpml,
+        "rfGA": fig_rfga}
 
 
 # ================================================================================================================

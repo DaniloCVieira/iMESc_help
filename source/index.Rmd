@@ -148,6 +148,16 @@ This can take several minutes. Later launches are much faster: if the packages a
 **Before closing iMESc**, create a [Savepoint](#savepoint). It downloads your whole workspace (Datalists, models and settings) as an `.rds` file, which you can upload later to continue where you stopped.
 :::
 
+## Usage statistics {#usage-statistics}
+
+To measure how much iMESc is used, each run sends anonymous usage statistics to a counter ([GoatCounter](https://www.goatcounter.com)):
+
+-   a random ID, created on the first run and kept in the R user folder of iMESc (`tools::R_user_dir("iMESc", "config")`), so that each installation is counted once, also after downloading a new version;
+-   the iMESc version and the operating system;
+-   the country and region of the connection, derived by the counter, which does not store the IP address.
+
+Your data, files, Datalists, models and results are **never** sent. The first run prints a note in the R console. To turn the statistics off, go to **Home** > **Version** > **Usage statistics** and click **turn off** (the choice is kept for later runs). Nothing is sent from a copy of the repository cloned with git, from a server (Shiny Server, shinyapps.io), from the Docker image, or when the environment variable `IMESC_NO_STATS` is set (for example, `Sys.setenv(IMESC_NO_STATS = "1")` before starting iMESc). Without an internet connection, the runs are counted locally and sent at the next run with a connection; the counter never delays the app.
+
 ## Troubleshooting
 
 -   **"The selected library is not writable"**: R cannot install packages in its default library. Run RStudio with a user library (the default on most systems) or change the permissions of the folder shown in the message.
@@ -3109,12 +3119,16 @@ Elbow, Silhouette and Gap re-cluster the data with the **HC function**, **Method
 1.  A window with an even number of points is placed at the start of the series and split into two halves.
 2.  The dissimilarity between the halves is computed, and the window slides one step along the series until the end.
 3.  Results are averaged over several window sizes (**Window sizes**, comma-separated).
-4.  The series is resampled with replacement (**N randomizations**) to build a reference; positions above the threshold are flagged with red stars, and a dashed line marks the main suggested k.
+4.  The series is resampled with replacement (**N randomizations**) to build a reference; positions whose mean dissimilarity exceeds the threshold are significant and flagged with red stars.
+5.  The dashed line marks the suggested breakpoint: among the significant k, the one with the highest z-score averaged over the window sizes that reach it (the **SMW z** column of the results). If no k is significant, no breakpoint is suggested. The rule is printed under the plot.
+
+The breakpoint is a suggestion: read it together with the elbow of the WSS curve and with what the clusters mean for the data. Near the threshold, stars can change with the randomizations; use more **N randomizations** for a stable result.
 
 | Option | Description |
 |----|----|
 | **SMW target** | **Marginal gain** (default; the WSS reduction obtained by adding one more cluster) or **WSS**. |
 | **Threshold** | **Random quantile** (default): flag positions where the mean dissimilarity exceeds the **confidence** quantile (default 0.95) of the randomized values. **tol \* SD**: flag positions where it exceeds **tol** (default 1.5) times the standard deviation of the randomized values. |
+| **Seed** | Seed of the randomizations (default 123), so the same inputs give the same stars and breakpoint; empty: a new random seed at each run. |
 
 **Download Results** downloads the WSS table.
 

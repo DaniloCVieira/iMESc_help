@@ -216,8 +216,10 @@
       </ul></li>
       <li><a href="#the-first-launch" id="toc-the-first-launch"><span
       class="toc-section-number">1.3</span> The first launch</a></li>
+      <li><a href="#usage-statistics" id="toc-usage-statistics"><span
+      class="toc-section-number">1.4</span> Usage statistics</a></li>
       <li><a href="#troubleshooting" id="toc-troubleshooting"><span
-      class="toc-section-number">1.4</span> Troubleshooting</a></li>
+      class="toc-section-number">1.5</span> Troubleshooting</a></li>
       </ul></li>
       <li><a href="#layout" id="toc-layout"><span
       class="toc-section-number">2</span> Layout</a>
@@ -881,8 +883,34 @@ href="#savepoint">Savepoint</a>. It downloads your whole workspace
 can upload later to continue where you stopped.</p>
 </div>
 </div>
-<div id="troubleshooting" class="section level2" number="1.4">
-<h2><span class="header-section-number">1.4</span> Troubleshooting</h2>
+<div id="usage-statistics" class="section level2" number="1.4">
+<h2><span class="header-section-number">1.4</span> Usage statistics</h2>
+<p>To measure how much iMESc is used, each run sends anonymous usage
+statistics to a counter (<a
+href="https://www.goatcounter.com">GoatCounter</a>):</p>
+<ul>
+<li>a random ID, created on the first run and kept in the R user folder
+of iMESc (<code>tools::R_user_dir("iMESc", "config")</code>), so that
+each installation is counted once, also after downloading a new
+version;</li>
+<li>the iMESc version and the operating system;</li>
+<li>the country and region of the connection, derived by the counter,
+which does not store the IP address.</li>
+</ul>
+<p>Your data, files, Datalists, models and results are
+<strong>never</strong> sent. The first run prints a note in the R
+console. To turn the statistics off, go to <strong>Home</strong> &gt;
+<strong>Version</strong> &gt; <strong>Usage statistics</strong> and
+click <strong>turn off</strong> (the choice is kept for later runs).
+Nothing is sent from a copy of the repository cloned with git, from a
+server (Shiny Server, shinyapps.io), from the Docker image, or when the
+environment variable <code>IMESC_NO_STATS</code> is set (for example,
+<code>Sys.setenv(IMESC_NO_STATS = "1")</code> before starting iMESc).
+Without an internet connection, the runs are counted locally and sent at
+the next run with a connection; the counter never delays the app.</p>
+</div>
+<div id="troubleshooting" class="section level2" number="1.5">
+<h2><span class="header-section-number">1.5</span> Troubleshooting</h2>
 <ul>
 <li><strong>“The selected library is not writable”</strong>: R cannot
 install packages in its default library. Run RStudio with a user library
@@ -11070,10 +11098,19 @@ slides one step along the series until the end.</li>
 <li>Results are averaged over several window sizes (<strong>Window
 sizes</strong>, comma-separated).</li>
 <li>The series is resampled with replacement (<strong>N
-randomizations</strong>) to build a reference; positions above the
-threshold are flagged with red stars, and a dashed line marks the main
-suggested k.</li>
+randomizations</strong>) to build a reference; positions whose mean
+dissimilarity exceeds the threshold are significant and flagged with red
+stars.</li>
+<li>The dashed line marks the suggested breakpoint: among the
+significant k, the one with the highest z-score averaged over the window
+sizes that reach it (the <strong>SMW z</strong> column of the results).
+If no k is significant, no breakpoint is suggested. The rule is printed
+under the plot.</li>
 </ol>
+<p>The breakpoint is a suggestion: read it together with the elbow of
+the WSS curve and with what the clusters mean for the data. Near the
+threshold, stars can change with the randomizations; use more <strong>N
+randomizations</strong> for a stable result.</p>
 <table>
 <colgroup>
 <col width="50%" />
@@ -11098,6 +11135,12 @@ mean dissimilarity exceeds the <strong>confidence</strong> quantile
 (default 0.95) of the randomized values. <strong>tol * SD</strong>: flag
 positions where it exceeds <strong>tol</strong> (default 1.5) times the
 standard deviation of the randomized values.</td>
+</tr>
+<tr class="odd">
+<td><strong>Seed</strong></td>
+<td>Seed of the randomizations (default 123), so the same inputs give
+the same stars and breakpoint; empty: a new random seed at each
+run.</td>
 </tr>
 </tbody>
 </table>

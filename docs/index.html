@@ -541,10 +541,14 @@
       id="toc-feature-selection-with-rfga"><span
       class="toc-section-number">8.6.4</span> Feature selection with
       rfGA</a></li>
+      <li><a href="#reading-model-performance"
+      id="toc-reading-model-performance"><span
+      class="toc-section-number">8.6.5</span> Reading model
+      performance</a></li>
       <li><a href="#results-3" id="toc-results-3"><span
-      class="toc-section-number">8.6.5</span> Results</a></li>
+      class="toc-section-number">8.6.6</span> Results</a></li>
       <li><a href="#predict" id="toc-predict"><span
-      class="toc-section-number">8.6.6</span> Predict</a></li>
+      class="toc-section-number">8.6.7</span> Predict</a></li>
       </ul></li>
       <li><a href="#compare-models" id="toc-compare-models"><span
       class="toc-section-number">8.7</span> <img
@@ -1144,6 +1148,48 @@ per column.</td>
 </tr>
 </tbody>
 </table>
+<p><strong>What the four files look like.</strong> Each sheet is a
+separate file whose first column holds the same observation IDs; the
+rows do not need to be in the same order, and the Numeric-Attribute is
+the only required one:</p>
+<pre><code>numeric.csv (required)      factors.csv
+ID,Depth,Sand,Mud,Chl       ID,Zone,Season
+S1,12,45.2,10.1,3.1         S1,Inner,Summer
+S2,25,60.0,8.4,1.2          S2,Outer,Summer
+S3,18,30.7,15.9,2.7         S3,Inner,Winter
+
+coords.csv                  time.csv
+ID,Lon,Lat                  ID,Date
+S1,-45.38,-23.82            S1,2019-01-15
+S2,-45.40,-23.85            S2,2019-01-15
+S3,-45.39,-23.80            S3,2019-07-20</code></pre>
+<p><strong>Which column goes where?</strong></p>
+<ul>
+<li>A <strong>number</strong> to be analysed (a measurement, an
+abundance, a count): Numeric-Attribute.</li>
+<li>A <strong>category</strong> used to group, colour, filter or
+stratify, or a class to be predicted (zone, station, sediment type,
+season as a label): Factor-Attribute.</li>
+<li><strong>Where</strong> the observation was taken: Coords-Attribute
+(longitude and latitude only).</li>
+<li><strong>When</strong> it was taken, if you will use time series,
+temporal features or temporal cross-validation: Temporal-Attribute,
+preferably as a full date.</li>
+<li>A column can be useful in two roles: a season can group the results
+(Factor-Attribute) and also be derived from the dates
+(Temporal-Attribute), as in the FZA example, which has the dates in the
+Temporal-Attribute and <code>Season</code> in the Factor-Attribute. <a
+href="#exchange-attributes">Exchange Attributes</a> copies or moves
+columns between the attributes after upload, converting factors to
+numbers and vice versa.</li>
+</ul>
+<p><strong>Why several Datalists?</strong> A Datalist is one table of
+observations with its descriptors. Keeping, for example, the species and
+the environmental variables in two Datalists with the same IDs lets you
+transform each one separately (e.g. Hellinger for the species, Scale for
+the environment), use one as the response and the other as the
+predictors (RDA, supervised models), and keep the original data next to
+transformed or filtered versions.</p>
 <p>The <strong>Temporal-Attribute</strong> is uploaded in <a
 href="#create-a-datalist">Create a Datalist</a>. Before the Datalist is
 inserted, the page <strong>Format Temporal-Attribute</strong> asks how
@@ -2271,9 +2317,9 @@ semicolon). The observation IDs are written in the first column.</p>
 Tools</h1>
 <div class="float">
 <video src="images/pre-processing.mp4" style="width: 600px;height: auto"
-width="400" controls=""><a href="images/pre-processing.mp4">Video S7 -
+width="400" controls=""><a href="images/pre-processing.mp4">Video 1 -
 Pre-processing tools tutorial</a></video>
-<div class="figcaption">Video S7 - Pre-processing tools tutorial</div>
+<div class="figcaption">Video 1 - Pre-processing tools tutorial</div>
 </div>
 <p>The Pre-processing Tools are the buttons of the toolbar at the top of
 the page. They create Datalists, edit them and prepare their data before
@@ -2909,10 +2955,9 @@ Attributes</h3>
 <div class="float">
 <video src="images/options-exchange-factors-variables.mp4"
 style="width: 600px;height: auto" width="400" controls=""><a
-href="images/options-exchange-factors-variables.mp4">Video S7.2.3 -
-Exchange Attributes tutorial</a></video>
-<div class="figcaption">Video S7.2.3 - Exchange Attributes
-tutorial</div>
+href="images/options-exchange-factors-variables.mp4">Video 2 - Exchange
+Attributes tutorial</a></video>
+<div class="figcaption">Video 2 - Exchange Attributes tutorial</div>
 </div>
 <p>Copies, moves or converts columns between the Numeric-, Factor-,
 Coords- and Temporal-Attributes, within a Datalist or between Datalists.
@@ -3225,11 +3270,11 @@ species as rows.</p>
 <div class="float">
 <video src="images/options-shp-toolbox.mp4"
 style="width: 600px;height: auto" width="400" controls=""><a
-href="images/options-shp-toolbox.mp4">Video S7.2.8 - SHP toolbox
-tutorial (recorded with an earlier version of the interface; some
-options differ)</a></video>
-<div class="figcaption">Video S7.2.8 - SHP toolbox tutorial (recorded
-with an earlier version of the interface; some options differ)</div>
+href="images/options-shp-toolbox.mp4">Video 3 - SHP toolbox tutorial
+(recorded with an earlier version of the interface; some options
+differ)</a></video>
+<div class="figcaption">Video 3 - SHP toolbox tutorial (recorded with an
+earlier version of the interface; some options differ)</div>
 </div>
 <p>Creates the shapes of a Datalist from shapefiles:
 <strong>Base-Shape</strong>, <strong>Layer-Shape</strong> and
@@ -3916,11 +3961,11 @@ class="math inline">\(\sin(2\pi(d-1)/D)\)</span>, <span
 class="math inline">\(\cos(2\pi(d-1)/D)\)</span> for the day of the year
 <span class="math inline">\(d\)</span> (<span
 class="math inline">\(D\)</span> = 365 or 366), so that December is
-close to January. <strong>Week</strong> is the week of the year (0–53,
-weeks starting on Sunday) and <strong>Year</strong> the calendar year.
-<strong>Custom cycles</strong> are periods in observations
-(e.g. <code>12</code> for monthly data with an annual cycle): <span
-class="math inline">\(\sin(2\pi i/P)\)</span> and <span
+close to January. <strong>Week</strong> is the week of the year (ISO
+week, 1–53, weeks starting on Monday) and <strong>Year</strong> the
+calendar year. <strong>Custom cycles</strong> are periods in
+observations (e.g. <code>12</code> for monthly data with an annual
+cycle): <span class="math inline">\(\sin(2\pi i/P)\)</span> and <span
 class="math inline">\(\cos(2\pi i/P)\)</span>, with <span
 class="math inline">\(i\)</span> the position of the observation in its
 series. Seasonality uses the <strong>Temporal column</strong> selected
@@ -4803,13 +4848,13 @@ expression, or the error message. The Datalists are in the list
 Datalist (<code>"factors"</code>, <code>"coords"</code>,
 <code>"time"</code>, <code>"base_shape"</code>,
 <code>"layer_shape"</code>).</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">names</span>(saved_data)                            <span class="co"># names of the Datalists</span></span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="fu">attr</span>(saved_data[[<span class="st">&quot;nema_araca&quot;</span>]], <span class="st">&quot;factors&quot;</span>)  <span class="co"># Factor-Attribute of &#39;nema_araca&#39;</span></span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">attr</span>(saved_data[[<span class="st">&quot;nema_araca&quot;</span>]], <span class="st">&quot;coords&quot;</span>)   <span class="co"># Coords-Attribute</span></span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="fu">attr</span>(saved_data[[<span class="st">&quot;drivers_fza&quot;</span>]], <span class="st">&quot;time&quot;</span>)    <span class="co"># Temporal-Attribute</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">names</span>(saved_data)                            <span class="co"># names of the Datalists</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">attr</span>(saved_data[[<span class="st">&quot;nema_araca&quot;</span>]], <span class="st">&quot;factors&quot;</span>)  <span class="co"># Factor-Attribute of &#39;nema_araca&#39;</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="fu">attr</span>(saved_data[[<span class="st">&quot;nema_araca&quot;</span>]], <span class="st">&quot;coords&quot;</span>)   <span class="co"># Coords-Attribute</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="fu">attr</span>(saved_data[[<span class="st">&quot;drivers_fza&quot;</span>]], <span class="st">&quot;time&quot;</span>)    <span class="co"># Temporal-Attribute</span></span></code></pre></div>
 <p>Assignments to <code>saved_data</code> (or to
 <code>vals$saved_data</code>) change the Datalists of the session:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">names</span>(saved_data)[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="st">&quot;new name&quot;</span>           <span class="co"># renames the first Datalist</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">names</span>(saved_data)[<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="st">&quot;new name&quot;</span>           <span class="co"># renames the first Datalist</span></span></code></pre></div>
 <div class="callout-important">
 <p>Changes made by a script are permanent and cannot be undone. Create a
 <a href="#savepoint">Savepoint</a> before running code that modifies
@@ -4867,7 +4912,7 @@ usual order of an analysis: check assumptions, compare groups, relate
 variables, then fit models. Each tab has:</p>
 <ul>
 <li>a <strong>Parameters</strong> box with the options and the
-<strong>Run</strong> button;</li>
+<strong>RUN</strong> button;</li>
 <li>a <strong>Results</strong> box with <strong>Tables</strong> /
 <strong>Plots</strong>, a <strong>Table</strong> or
 <strong>Plot</strong> selector, the <strong>Variables</strong> (or
@@ -5857,6 +5902,64 @@ width="40" /> Transformations</h2>
 <p>Transforms, scales and centres the Numeric-Attribute of the selected
 Datalist. The result is saved with the <strong>Save changes</strong>
 dialog.</p>
+<p><strong>Which transformation?</strong></p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Goal</th>
+<th>Use</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reduce right skew (a few very large values, as in abundances or
+concentrations)</td>
+<td><strong>log2</strong>/<strong>log10</strong> (zeros kept),
+<strong>Log10(x+1)</strong>, <strong>Sqrt2</strong>,
+<strong>Sqrt4</strong></td>
+<td><strong>Sqrt2</strong> is the mildest, <strong>Sqrt4</strong> and
+the logs are stronger.</td>
+</tr>
+<tr class="even">
+<td>Bring a variable close to a normal distribution (linear models,
+correlation, PCA)</td>
+<td><strong>BoxCox</strong> (strictly positive values),
+<strong>YeoJohnson</strong> (any sign)</td>
+<td>Estimated separately for each column.</td>
+</tr>
+<tr class="odd">
+<td>Put variables with different units on the same scale</td>
+<td><strong>Scale</strong> with <strong>Center</strong> (z-scores),
+<strong>Range</strong> (0–1)</td>
+<td>Needed before PCA of variables in different units, k-means, SOM, kNN
+and neural networks (<a href="#training">which models</a>).</td>
+</tr>
+<tr class="even">
+<td>Community table (species × observations) for methods based on
+Euclidean distance (PCA, RDA, k-means, SOM)</td>
+<td><strong>Hellinger</strong> (a good default),
+<strong>Chi.square</strong>, <strong>Total</strong></td>
+<td>Avoids treating two observations as similar because they share
+absences (Legendre &amp; Gallagher, 2001).</td>
+</tr>
+<tr class="odd">
+<td>Compare composition only (which species, not how many)</td>
+<td><strong>Presence/Absence</strong></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Give the same weight to species with very different abundances</td>
+<td><strong>Max</strong>, <strong>Frequency</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <table>
 <colgroup>
 <col width="50%" />
@@ -6304,9 +6407,9 @@ src="images/palette.png"
 style="border: 1px solid #05668D;max-width: 44px; max-height: 31px"
 width="40" /> Create Palette</h2>
 <div style="padding-left: 20px; display: flex">
-<div style="width: 70%">
+<div style="width: 60%">
 <p>Creates colour palettes for the graphical outputs.</p>
-<ol style="list-style-type: decimal">
+<ul>
 <li><strong>1. Pick a color:</strong> click the colour field to choose a
 colour (<code>colourpicker</code> package).</li>
 <li><strong>2. Add:</strong> adds the colour to the new palette,
@@ -6315,7 +6418,7 @@ colours.</li>
 <li><strong>3. Create:</strong> creates the palette, which is
 interpolated between the chosen colours with
 <code>colorRampPalette</code>.</li>
-</ol>
+</ul>
 <p>The new palette, named <code>palette N</code>, appears in
 <strong>Created palettes</strong> and in all colour inputs of iMESc.
 <strong>[restart]</strong> clears the colours of the new palette. The
@@ -6339,7 +6442,7 @@ src="images/savepoint.png"
 style="border: 1px solid #05668D;max-width: 44px; max-height: 31px"
 width="40" /> Savepoint</h2>
 <div style="padding-left: 20px; display: flex">
-<div style="width: 70%">
+<div style="width: 55%">
 <p>A savepoint is a single R object (.rds file) that stores the
 workspace, to be reloaded later or shared with others.</p>
 <ul>
@@ -6356,7 +6459,7 @@ nothing is loaded.</li>
 loaded file.</li>
 </ul>
 </div>
-<div style="width: 50%">
+<div style="width: 45%">
 <div class="float">
 <img src="images/pre_8.png" alt="Fig. S7.10.1 - Savepoint panel" />
 <div class="figcaption">Fig. S7.10.1 - Savepoint panel</div>
@@ -6381,47 +6484,47 @@ savepoint in R</h3>
 <p>The content of a savepoint can be read in R without iMESc. Each
 Datalist is a <code>data.frame</code> (the Numeric-Attribute) and the
 other components are R attributes of it:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># Read the savepoint (use the path and name of your file)</span></span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>savepoint <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">&quot;Savepoint_2026-12-02.rds&quot;</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co"># All saved Datalists and their names</span></span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>saved_data <span class="ot">&lt;-</span> savepoint<span class="sc">$</span>saved_data</span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="fu">names</span>(saved_data)</span>
-<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a></span>
-<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co"># One Datalist, named &quot;datalist_name&quot;: the data.frame is the Numeric-Attribute</span></span>
-<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>datalist_name <span class="ot">&lt;-</span> saved_data[[<span class="st">&quot;datalist_name&quot;</span>]]</span>
-<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="fu">head</span>(datalist_name)</span>
-<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a></span>
-<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co"># The other components of the Datalist</span></span>
-<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;factors&quot;</span>)      <span class="co"># Factor-Attribute</span></span>
-<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;coords&quot;</span>)       <span class="co"># Coords-Attribute</span></span>
-<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;time&quot;</span>)         <span class="co"># Temporal-Attribute</span></span>
-<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;base_shape&quot;</span>)   <span class="co"># Base-Shape</span></span>
-<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;layer_shape&quot;</span>)  <span class="co"># Layer-Shape</span></span>
-<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;extra_shape&quot;</span>)  <span class="co"># Extra-Shapes (a named list)</span></span>
-<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;notes&quot;</span>)        <span class="co"># Comment (line breaks stored as &lt;br/&gt;)</span></span>
-<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a></span>
-<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co"># Saved models: one attribute per model type, holding a named list of models</span></span>
-<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="fu">names</span>(<span class="fu">attr</span>(datalist_name, <span class="st">&quot;som&quot;</span>))              <span class="co"># names of the saved SOM models</span></span>
-<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a>som_model <span class="ot">&lt;-</span> <span class="fu">attr</span>(datalist_name, <span class="st">&quot;som&quot;</span>)[[<span class="st">&quot;model_name&quot;</span>]]</span>
-<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a></span>
-<span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a><span class="co"># Supervised models are stored as list(m = &lt;caret model&gt;, ...)</span></span>
-<span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a>rf_model <span class="ot">&lt;-</span> <span class="fu">attr</span>(datalist_name, <span class="st">&quot;rf&quot;</span>)[[<span class="st">&quot;model_name&quot;</span>]]<span class="sc">$</span>m</span>
-<span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a></span>
-<span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a><span class="co"># Model types (attribute names):</span></span>
-<span id="cb8-29"><a href="#cb8-29" tabindex="-1"></a><span class="co"># &quot;som&quot; (Self-Organizing Maps), &quot;kmeans&quot; (k-means), &quot;hc&quot; (hierarchical clustering),</span></span>
-<span id="cb8-30"><a href="#cb8-30" tabindex="-1"></a><span class="co"># &quot;dbscan&quot; (DBSCAN/HDBSCAN), &quot;pwRDA&quot; (piecewise RDA, segRDA), &quot;rfGA&quot; (Random Forest</span></span>
-<span id="cb8-31"><a href="#cb8-31" tabindex="-1"></a><span class="co"># with genetic algorithm), and the caret method of each supervised model: &quot;rf&quot;, &quot;gbm&quot;,</span></span>
-<span id="cb8-32"><a href="#cb8-32" tabindex="-1"></a><span class="co"># &quot;cforest&quot;, &quot;rpart&quot;, &quot;evtree&quot;, &quot;nb&quot;, &quot;knn&quot;, &quot;xyf&quot;, &quot;glm&quot;, &quot;gaussprRadial&quot;, &quot;svmLinear&quot;,</span></span>
-<span id="cb8-33"><a href="#cb8-33" tabindex="-1"></a><span class="co"># &quot;svmRadial&quot;, &quot;svmRadialCost&quot;, &quot;dnn&quot;, &quot;avNNet&quot;, &quot;nnet&quot;, &quot;pcaNNet&quot;, &quot;monmlp&quot;, &quot;mlpML&quot;.</span></span>
-<span id="cb8-34"><a href="#cb8-34" tabindex="-1"></a></span>
-<span id="cb8-35"><a href="#cb8-35" tabindex="-1"></a><span class="co"># Names of all models saved in the Datalist, by type</span></span>
-<span id="cb8-36"><a href="#cb8-36" tabindex="-1"></a>types <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;som&quot;</span>, <span class="st">&quot;kmeans&quot;</span>, <span class="st">&quot;hc&quot;</span>, <span class="st">&quot;dbscan&quot;</span>, <span class="st">&quot;pwRDA&quot;</span>, <span class="st">&quot;rfGA&quot;</span>, <span class="st">&quot;rf&quot;</span>, <span class="st">&quot;gbm&quot;</span>, <span class="st">&quot;cforest&quot;</span>,</span>
-<span id="cb8-37"><a href="#cb8-37" tabindex="-1"></a>           <span class="st">&quot;rpart&quot;</span>, <span class="st">&quot;evtree&quot;</span>, <span class="st">&quot;nb&quot;</span>, <span class="st">&quot;knn&quot;</span>, <span class="st">&quot;xyf&quot;</span>, <span class="st">&quot;glm&quot;</span>, <span class="st">&quot;gaussprRadial&quot;</span>, <span class="st">&quot;svmLinear&quot;</span>,</span>
-<span id="cb8-38"><a href="#cb8-38" tabindex="-1"></a>           <span class="st">&quot;svmRadial&quot;</span>, <span class="st">&quot;svmRadialCost&quot;</span>, <span class="st">&quot;dnn&quot;</span>, <span class="st">&quot;avNNet&quot;</span>, <span class="st">&quot;nnet&quot;</span>, <span class="st">&quot;pcaNNet&quot;</span>, <span class="st">&quot;monmlp&quot;</span>, <span class="st">&quot;mlpML&quot;</span>)</span>
-<span id="cb8-39"><a href="#cb8-39" tabindex="-1"></a>models <span class="ot">&lt;-</span> <span class="fu">lapply</span>(types, <span class="cf">function</span>(type) <span class="fu">names</span>(<span class="fu">attr</span>(datalist_name, type)))</span>
-<span id="cb8-40"><a href="#cb8-40" tabindex="-1"></a><span class="fu">names</span>(models) <span class="ot">&lt;-</span> types</span>
-<span id="cb8-41"><a href="#cb8-41" tabindex="-1"></a>models[<span class="fu">lengths</span>(models) <span class="sc">&gt;</span> <span class="dv">0</span>]</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="co"># Read the savepoint (use the path and name of your file)</span></span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>savepoint <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">&quot;Savepoint_2026-12-02.rds&quot;</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co"># All saved Datalists and their names</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>saved_data <span class="ot">&lt;-</span> savepoint<span class="sc">$</span>saved_data</span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="fu">names</span>(saved_data)</span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co"># One Datalist, named &quot;datalist_name&quot;: the data.frame is the Numeric-Attribute</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>datalist_name <span class="ot">&lt;-</span> saved_data[[<span class="st">&quot;datalist_name&quot;</span>]]</span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="fu">head</span>(datalist_name)</span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co"># The other components of the Datalist</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;factors&quot;</span>)      <span class="co"># Factor-Attribute</span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;coords&quot;</span>)       <span class="co"># Coords-Attribute</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;time&quot;</span>)         <span class="co"># Temporal-Attribute</span></span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;base_shape&quot;</span>)   <span class="co"># Base-Shape</span></span>
+<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;layer_shape&quot;</span>)  <span class="co"># Layer-Shape</span></span>
+<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;extra_shape&quot;</span>)  <span class="co"># Extra-Shapes (a named list)</span></span>
+<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a><span class="fu">attr</span>(datalist_name, <span class="st">&quot;notes&quot;</span>)        <span class="co"># Comment (line breaks stored as &lt;br/&gt;)</span></span>
+<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a></span>
+<span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a><span class="co"># Saved models: one attribute per model type, holding a named list of models</span></span>
+<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a><span class="fu">names</span>(<span class="fu">attr</span>(datalist_name, <span class="st">&quot;som&quot;</span>))              <span class="co"># names of the saved SOM models</span></span>
+<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a>som_model <span class="ot">&lt;-</span> <span class="fu">attr</span>(datalist_name, <span class="st">&quot;som&quot;</span>)[[<span class="st">&quot;model_name&quot;</span>]]</span>
+<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a></span>
+<span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a><span class="co"># Supervised models are stored as list(m = &lt;caret model&gt;, ...)</span></span>
+<span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a>rf_model <span class="ot">&lt;-</span> <span class="fu">attr</span>(datalist_name, <span class="st">&quot;rf&quot;</span>)[[<span class="st">&quot;model_name&quot;</span>]]<span class="sc">$</span>m</span>
+<span id="cb9-27"><a href="#cb9-27" tabindex="-1"></a></span>
+<span id="cb9-28"><a href="#cb9-28" tabindex="-1"></a><span class="co"># Model types (attribute names):</span></span>
+<span id="cb9-29"><a href="#cb9-29" tabindex="-1"></a><span class="co"># &quot;som&quot; (Self-Organizing Maps), &quot;kmeans&quot; (k-means), &quot;hc&quot; (hierarchical clustering),</span></span>
+<span id="cb9-30"><a href="#cb9-30" tabindex="-1"></a><span class="co"># &quot;dbscan&quot; (DBSCAN/HDBSCAN), &quot;pwRDA&quot; (piecewise RDA, segRDA), &quot;rfGA&quot; (Random Forest</span></span>
+<span id="cb9-31"><a href="#cb9-31" tabindex="-1"></a><span class="co"># with genetic algorithm), and the caret method of each supervised model: &quot;rf&quot;, &quot;gbm&quot;,</span></span>
+<span id="cb9-32"><a href="#cb9-32" tabindex="-1"></a><span class="co"># &quot;cforest&quot;, &quot;rpart&quot;, &quot;evtree&quot;, &quot;nb&quot;, &quot;knn&quot;, &quot;xyf&quot;, &quot;glm&quot;, &quot;gaussprRadial&quot;, &quot;svmLinear&quot;,</span></span>
+<span id="cb9-33"><a href="#cb9-33" tabindex="-1"></a><span class="co"># &quot;svmRadial&quot;, &quot;svmRadialCost&quot;, &quot;dnn&quot;, &quot;avNNet&quot;, &quot;nnet&quot;, &quot;pcaNNet&quot;, &quot;monmlp&quot;, &quot;mlpML&quot;.</span></span>
+<span id="cb9-34"><a href="#cb9-34" tabindex="-1"></a></span>
+<span id="cb9-35"><a href="#cb9-35" tabindex="-1"></a><span class="co"># Names of all models saved in the Datalist, by type</span></span>
+<span id="cb9-36"><a href="#cb9-36" tabindex="-1"></a>types <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;som&quot;</span>, <span class="st">&quot;kmeans&quot;</span>, <span class="st">&quot;hc&quot;</span>, <span class="st">&quot;dbscan&quot;</span>, <span class="st">&quot;pwRDA&quot;</span>, <span class="st">&quot;rfGA&quot;</span>, <span class="st">&quot;rf&quot;</span>, <span class="st">&quot;gbm&quot;</span>, <span class="st">&quot;cforest&quot;</span>,</span>
+<span id="cb9-37"><a href="#cb9-37" tabindex="-1"></a>           <span class="st">&quot;rpart&quot;</span>, <span class="st">&quot;evtree&quot;</span>, <span class="st">&quot;nb&quot;</span>, <span class="st">&quot;knn&quot;</span>, <span class="st">&quot;xyf&quot;</span>, <span class="st">&quot;glm&quot;</span>, <span class="st">&quot;gaussprRadial&quot;</span>, <span class="st">&quot;svmLinear&quot;</span>,</span>
+<span id="cb9-38"><a href="#cb9-38" tabindex="-1"></a>           <span class="st">&quot;svmRadial&quot;</span>, <span class="st">&quot;svmRadialCost&quot;</span>, <span class="st">&quot;dnn&quot;</span>, <span class="st">&quot;avNNet&quot;</span>, <span class="st">&quot;nnet&quot;</span>, <span class="st">&quot;pcaNNet&quot;</span>, <span class="st">&quot;monmlp&quot;</span>, <span class="st">&quot;mlpML&quot;</span>)</span>
+<span id="cb9-39"><a href="#cb9-39" tabindex="-1"></a>models <span class="ot">&lt;-</span> <span class="fu">lapply</span>(types, <span class="cf">function</span>(type) <span class="fu">names</span>(<span class="fu">attr</span>(datalist_name, type)))</span>
+<span id="cb9-40"><a href="#cb9-40" tabindex="-1"></a><span class="fu">names</span>(models) <span class="ot">&lt;-</span> types</span>
+<span id="cb9-41"><a href="#cb9-41" tabindex="-1"></a>models[<span class="fu">lengths</span>(models) <span class="sc">&gt;</span> <span class="dv">0</span>]</span></code></pre></div>
 <p>Replace the file name in <code>readRDS</code> with the path of your
 savepoint, and “datalist_name” and “model_name” with the names of a
 saved Datalist and model.</p>
@@ -6546,9 +6649,9 @@ is organized in twelve numbered tabs, described below in the same order
 <div class="float">
 <video src="images/module02-descriptive-tools.mp4"
 style="width: 600px;height: auto" width="400" controls=""><a
-href="images/module02-descriptive-tools.mp4">Video S8.2 - Descriptive
-tools tutorial</a></video>
-<div class="figcaption">Video S8.2 - Descriptive tools tutorial</div>
+href="images/module02-descriptive-tools.mp4">Video 4 - Descriptive tools
+tutorial</a></video>
+<div class="figcaption">Video 4 - Descriptive tools tutorial</div>
 </div>
 <p>Elements shared by most tabs:</p>
 <ul>
@@ -7078,6 +7181,20 @@ when the maximum value is above 50, and Wisconsin double standardization
 when it is above 9. To control the transformation, transform the data
 first in <a href="#transformations">Transformations</a>.</p>
 </div>
+<div class="callout-tip">
+<p><strong>How to read an NMDS plot</strong></p>
+<ul>
+<li>Observations close together are similar in composition; only the
+relative positions matter. The axes have no units and no variance
+explained, and their orientation is arbitrary.</li>
+<li><strong>Stress</strong> measures how badly the distances on the plot
+match the dissimilarities: below 0.05 excellent, below 0.1 good, below
+0.2 usable, above 0.2 interpret with caution (<strong>Display
+Stress</strong> shows it on the plot).</li>
+<li>Species scores are weighted averages of the observations, so a
+species lies near the observations where it is abundant.</li>
+</ul>
+</div>
 <p>Switch between <strong>Plot</strong> and <strong>Summary</strong> in
 the header of the <strong>Results</strong> box.</p>
 <table>
@@ -7152,6 +7269,22 @@ the header of the <strong>Results</strong> box.</p>
 <h4 class="unnumbered">Plot</h4>
 <p>The plot shows the observation scores on the first two components
 and, optionally, the variable loadings as arrows (biplot).</p>
+<div class="callout-tip">
+<p><strong>How to read a PCA</strong></p>
+<ul>
+<li><strong>Importance</strong>: the proportion of the variance captured
+by each component. The first two or three components usually summarize
+the main gradients; if PC1 and PC2 together capture little (e.g. less
+than 50%), the plot shows only part of the structure.</li>
+<li><strong>Rotation</strong> (loadings): large absolute values show
+which variables define each axis.</li>
+<li><strong>Biplot</strong>: observations lie towards the arrows of the
+variables in which they have high values. Arrows at small angles
+indicate positively correlated variables, opposite arrows negatively
+correlated ones, and perpendicular arrows uncorrelated ones. Long arrows
+are well represented on the plane.</li>
+</ul>
+</div>
 <table>
 <colgroup>
 <col width="50%" />
@@ -7255,6 +7388,20 @@ the Datalists; the analysis uses the observations in common.</li>
 </ul>
 <p>After the run, the plot title is filled in with the adjusted R² of
 the model (<code>RsquareAdj</code>).</p>
+<div class="callout-tip">
+<p><strong>How to read an RDA</strong></p>
+<ul>
+<li>The adjusted R² is the proportion of the variation of Y explained by
+X, corrected for the number of explanatory variables. <strong>Importance
+(constrained)</strong> splits it among the RDA axes; the remaining
+(unconstrained) variation is summarized by the PC axes.</li>
+<li>In the biplot, long arrows of explanatory variables are strongly
+related to the axes; observations and response variables lie towards the
+arrows of the conditions where they have high values.</li>
+<li>iMESc does not test the significance of the RDA (no permutation
+test), so the result is descriptive.</li>
+</ul>
+</div>
 </div>
 <div id="plot-1" class="section level4 unnumbered">
 <h4 class="unnumbered">Plot</h4>
@@ -8001,9 +8148,9 @@ Datalists, matched by observation ID.</p>
 <div class="float">
 <video src="images/module03-biodiversity-tools.mp4"
 style="width: 600px;height: auto" width="400" controls=""><a
-href="images/module03-biodiversity-tools.mp4">Video S8.3 - Biodiversity
+href="images/module03-biodiversity-tools.mp4">Video 5 - Biodiversity
 tools tutorial</a></video>
-<div class="figcaption">Video S8.3 - Biodiversity tools tutorial</div>
+<div class="figcaption">Video 5 - Biodiversity tools tutorial</div>
 </div>
 <div id="bio-diversity-indices" class="section level3" number="8.3.1">
 <h3><span class="header-section-number">8.3.1</span> Diversity
@@ -8017,6 +8164,51 @@ observation and one column per index; it can be downloaded, and
 <strong>Create Datalist</strong> saves it as a Datalist (new or
 overwriting an existing one) that keeps the Factor-, Coords- and
 Temporal-Attributes and the shapes of the source Datalist.</p>
+<p><strong>Which index?</strong></p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Indices</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>How many species?</td>
+<td><strong>S</strong> (richness), <strong>Chao1</strong> (estimated
+richness), <strong>Margalef</strong>, <strong>Fisher</strong></td>
+<td><strong>S</strong> depends on the sampling effort: compare it only
+between similar samples. <strong>Chao1</strong> estimates the unseen
+species from the singletons and doubletons; <strong>Margalef</strong>
+and <strong>Fisher</strong> reduce the effect of the number of
+individuals.</td>
+</tr>
+<tr class="even">
+<td>How evenly are the individuals distributed among the species?</td>
+<td><strong>J’</strong> (Pielou’s evenness)</td>
+<td>0 = one species dominates, 1 = all equally abundant.</td>
+</tr>
+<tr class="odd">
+<td>Diversity combining richness and evenness</td>
+<td><strong>Shannon</strong> (also <strong>Hlog2</strong>,
+<strong>Hlog10</strong>), <strong>Simpson</strong>,
+<strong>InvSimpson</strong></td>
+<td>Shannon is more sensitive to rare species; Simpson and InvSimpson
+are dominated by the common ones.</td>
+</tr>
+<tr class="even">
+<td>How dominant is the most abundant species?</td>
+<td><strong>BP</strong> (Berger-Parker), <strong>Dom_rel</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <p>The data must be non-negative. In the formulas below, <span
 class="math inline">\(n_i\)</span> is the abundance of species <span
 class="math inline">\(i\)</span> in the observation, <span
@@ -8525,9 +8717,9 @@ width="40" /> Spatial Tools</h2>
 <div class="float">
 <video src="images/module04-spatial-tools.mp4"
 style="width: 600px;height: auto" controls=""><a
-href="images/module04-spatial-tools.mp4">Video S8.4 - Spatial tools
+href="images/module04-spatial-tools.mp4">Video 6 - Spatial tools
 tutorial</a></video>
-<div class="figcaption">Video S8.4 - Spatial tools tutorial</div>
+<div class="figcaption">Video 6 - Spatial tools tutorial</div>
 </div>
 <p>The Spatial Tools module maps one variable of a Datalist at its
 sampling locations, interpolates it, tests its spatial autocorrelation
@@ -9002,6 +9194,45 @@ sets the method and its parameters; the help icon next to
 </tr>
 </tbody>
 </table>
+<p><strong>Which method?</strong></p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Numeric variable with enough observations (roughly 30 or more) and
+spatial structure in the semivariogram</td>
+<td><strong>Kriging</strong>: models the spatial autocorrelation; check
+the variogram and the cross-validation table in <strong>Model
+Results</strong>.</td>
+</tr>
+<tr class="even">
+<td>Few observations or a quick first map</td>
+<td><strong>IDW</strong>: no model to fit; reproduces the observed
+values exactly and can create “bull’s-eyes” around isolated points.</td>
+</tr>
+<tr class="odd">
+<td>Factor variable (classes, e.g. sediment type)</td>
+<td><strong>KNN</strong>, <strong>svmRadial</strong>,
+<strong>gaussprRadial</strong> or <strong>svmRadialCost</strong>.</td>
+</tr>
+<tr class="even">
+<td>Smooth, non-linear surfaces with many observations</td>
+<td><strong>svmRadial</strong> or <strong>gaussprRadial</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>All methods except IDW report a cross-validation
+(<strong>K-Folds</strong>) in <strong>Model Results</strong>: compare
+the methods by these errors before choosing one.</p>
 <p>Parameters common to several methods:</p>
 <table>
 <colgroup>
@@ -9345,6 +9576,21 @@ autocorrelation, <span class="math inline">\(E(I)=-1/(n-1)\)</span> and
 <span class="math inline">\(E(C)=1\)</span>. Moran’s I above its
 expectation, or Geary’s C below 1, indicates positive spatial
 autocorrelation.</p>
+<div class="callout-tip">
+<p><strong>What autocorrelation means in practice</strong></p>
+<p>Positive autocorrelation means that nearby observations have similar
+values, so they are not independent. Two consequences: statistical tests
+that assume independence (correlations, ANOVA, regression p-values)
+become too optimistic, and random cross-validation overestimates the
+performance of supervised models, because test observations have similar
+training neighbours. Use the <strong>Correlogram</strong> or the
+<strong>Semivariogram</strong> to find the distance up to which
+observations are similar (the range), and use <a
+href="#spatial-block-cv">Spatial block CV</a> with blocks at least that
+large. Autocorrelation in the residuals of a model (see <a
+href="#predict">Predict</a>) means that the model missed a spatial
+pattern.</p>
+</div>
 <div style="text-align: center">
 <div class="float" id="fig_moran">
 <img src="images/moran-concepts.png" width="820"
@@ -10087,6 +10333,55 @@ Clusters can be saved as new columns of the Factor-Attribute, so they
 can be used to colour plots and maps, to sort or split data, or as a
 response in <a href="#supervised-algorithms">Supervised
 Algorithms</a>.</p>
+<p><strong>Which method?</strong></p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>Suggested method</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Many variables and observations; you want to see the structure of
+the data and the groups together</td>
+<td><a href="#self-organizing-maps">SOM</a>, then <a
+href="#hierarchical-clustering">hierarchical clustering</a> or <a
+href="#k-means">k-means</a> of the SOM codebook</td>
+<td>The SOM summarizes the data on a map of neurons; clustering the
+neurons is more stable than clustering the raw observations.</td>
+</tr>
+<tr class="even">
+<td>Few observations (up to a few hundred); you want nested groups</td>
+<td><a href="#hierarchical-clustering">Hierarchical clustering</a></td>
+<td>The dendrogram shows how groups join; the number of groups is chosen
+by cutting it.</td>
+</tr>
+<tr class="odd">
+<td>Compact groups of similar size, and a rough idea of their
+number</td>
+<td><a href="#k-means">K-means</a></td>
+<td>Fast and simple; assumes roughly spherical groups and needs the
+number of clusters.</td>
+</tr>
+<tr class="even">
+<td>Groups of irregular shape, noise or outliers, unknown number of
+groups</td>
+<td><a href="#density-based-clustering">DBSCAN / HDBSCAN</a></td>
+<td>Finds dense regions and labels the isolated observations as
+noise.</td>
+</tr>
+</tbody>
+</table>
+<p>All four work on distances, so variables in different units must be
+standardized, and community tables transformed (e.g. Hellinger), first
+(<a href="#transformations">Transformations</a>).</p>
 <div id="unsupervised-model-windows" class="section level4 unnumbered">
 <h4 class="unnumbered">Saving, deleting and renaming models</h4>
 <p>A model that has just been trained is kept as an unsaved model (for
@@ -10123,10 +10418,9 @@ width="40" /> Self-Organizing maps</h3>
 <div class="float">
 <video src="images/module05-supersom.mp4"
 style="width: 600px;height: auto" width="400" controls=""><a
-href="images/module05-supersom.mp4">Video S8.5.1 - Self-Organizing maps
+href="images/module05-supersom.mp4">Video 7 - Self-Organizing maps
 tutorial</a></video>
-<div class="figcaption">Video S8.5.1 - Self-Organizing maps
-tutorial</div>
+<div class="figcaption">Video 7 - Self-Organizing maps tutorial</div>
 </div>
 <p>A Self-Organizing Map (SOM; Kohonen, 1982) is a neural network that
 projects multivariate data onto a two-dimensional grid of neurons
@@ -10531,6 +10825,26 @@ unused neurons, i.e. a map too large for the data.</td>
 </tr>
 </tbody>
 </table>
+<div class="callout-tip">
+<p><strong>How to read a SOM</strong></p>
+<ul>
+<li>Each observation is placed on its best matching neuron (BMU);
+neighbouring neurons have similar codebooks, so nearby observations on
+the map are similar.</li>
+<li><strong>U-Matrix</strong> background: high values (distant
+neighbours) mark boundaries between groups of neurons, low values mark
+homogeneous regions. Clusters usually correspond to low-value regions
+separated by high-value ridges.</li>
+<li><strong>Property</strong> background (component plane): the codebook
+value of one variable on each neuron. Comparing the planes of several
+variables shows which variables vary together and which define each
+region of the map.</li>
+<li>Quality measures have no universal thresholds: compare maps of
+different sizes trained on the same data. A good map has a high
+explained variance, a low topographic error (observations’ best and
+second-best neurons are neighbours) and few empty neurons.</li>
+</ul>
+</div>
 </div>
 <div id="som-bmus" class="section level5 unnumbered">
 <h5 class="unnumbered">BMU plot</h5>
@@ -10735,10 +11049,9 @@ width="40" /> Hierarchical clustering</h3>
 <div class="float">
 <video src="images/module06-hierarchical-clustering.mp4"
 style="width: 600px;height: auto" width="400" controls=""><a
-href="images/module06-hierarchical-clustering.mp4">Video S8.5.2 -
+href="images/module06-hierarchical-clustering.mp4">Video 8 -
 Hierarchical Clustering tutorial</a></video>
-<div class="figcaption">Video S8.5.2 - Hierarchical Clustering
-tutorial</div>
+<div class="figcaption">Video 8 - Hierarchical Clustering tutorial</div>
 </div>
 <p>Agglomerative hierarchical clustering (HC) starts with each object in
 its own cluster and repeatedly merges the two closest clusters until one
@@ -10888,6 +11201,20 @@ weighting by size (WPGMA).</td>
 colour, label size and angle, theme, and <strong>Show labels</strong>;
 for the Numeric-Attribute, <strong>Labels</strong> chooses a factor of
 the Factor-Attribute for the leaf labels.</p>
+<div class="callout-tip">
+<p><strong>How to read a dendrogram</strong></p>
+<ul>
+<li>The height at which two branches join is the dissimilarity between
+the groups they contain. Observations are similar only if they join low
+in the tree; two leaves side by side can join only at the top.</li>
+<li>The left-right order of the leaves is arbitrary: each branch can be
+rotated without changing the tree.</li>
+<li>Groups that join low and stay separate for a long vertical stretch
+are well defined. A good place to cut is across a large jump in the
+merge heights; the sub-tabs below help to choose the number of
+clusters.</li>
+</ul>
+</div>
 </div>
 <div id="hc-scree-plot" class="section level4 unnumbered">
 <h4 class="unnumbered">2. Scree Plot</h4>
@@ -11159,9 +11486,8 @@ width="40" /> K-means</h3>
 <div class="float">
 <video src="images/module07-kmeans.mp4"
 style="width: 600px;height: auto" width="400" controls=""><a
-href="images/module07-kmeans.mp4">Video S8.5.3 - K-Means
-tutorial</a></video>
-<div class="figcaption">Video S8.5.3 - K-Means tutorial</div>
+href="images/module07-kmeans.mp4">Video 9 - K-Means tutorial</a></video>
+<div class="figcaption">Video 9 - K-Means tutorial</div>
 </div>
 <p>K-means divides the observations into <em>k</em> clusters so that the
 total within-cluster sum of squares is minimised: each observation
@@ -11277,7 +11603,7 @@ With a single variable, a boxplot of the variable by cluster is drawn
 instead.</li>
 <li><strong>SOM codebook</strong>: the SOM is drawn with the neurons
 coloured by cluster, with the option boxes of the SOM <a
-href="#som-bmus">BMU plot</a> (<strong>Background</strong>,
+href="#som-bmus">BMU plot</a> (<strong>Neurons</strong>,
 <strong>Points</strong>, <strong>Labels</strong>, <strong>Variable
 factor map</strong>, <strong>General options</strong>). <strong>+ Create
 Datalist with the Codebook and kmeans class</strong> creates a Datalist
@@ -11784,10 +12110,9 @@ width="40" /> Supervised Algorithms</h2>
 <div class="float">
 <video src="images/module08-supervised-algorithms.mp4"
 style="width: 600px;height: auto" width="400" controls=""><a
-href="images/module08-supervised-algorithms.mp4">Video S8.6 - Supervised
+href="images/module08-supervised-algorithms.mp4">Video 10 - Supervised
 Algorithms tutorial</a></video>
-<div class="figcaption">Video S8.6 - Supervised Algorithms
-tutorial</div>
+<div class="figcaption">Video 10 - Supervised Algorithms tutorial</div>
 </div>
 <p>The Supervised Algorithms module trains models that predict a
 response (Y) from a set of predictors (X). A model is a regression when
@@ -12091,11 +12416,29 @@ model. If training fails, a <strong>Training failed</strong> box shows
 the error message.</p>
 <div class="callout-note">
 <p>The predictors are passed to <code>caret::train</code> as they are,
-without centring or scaling. Models based on distances or on weighted
-sums of the predictors, such as <code>knn</code> and <code>nnet</code>,
-are sensitive to the units of the variables. Standardize X first with <a
-href="#transformations">Transformations</a> when the variables are on
-different scales.</p>
+without centring or scaling. Whether this matters depends on the
+model:</p>
+<ul>
+<li><strong>Standardize X first</strong> (Transformations →
+<strong>Scale</strong> with <strong>Center</strong>) for models based on
+distances or on weighted sums of the predictors: <code>knn</code>,
+<code>nnet</code>, <code>avNNet</code>, <code>monmlp</code>,
+<code>mlpML</code>, <code>dnn</code> and <code>xyf</code>. Otherwise, a
+variable measured in large units (e.g. depth in m) dominates one
+measured in small units (e.g. organic carbon in %).</li>
+<li><strong>Not needed</strong>: tree-based models (<code>rf</code>,
+<code>gbm</code>, <code>cforest</code>, <code>rpart</code>,
+<code>evtree</code>) and <code>nb</code>, which do not depend on the
+units; <code>svmLinear</code>, <code>svmRadial</code>,
+<code>svmRadialCost</code> and <code>gaussprRadial</code>, which
+standardize internally (kernlab); and <code>pcaNNet</code>, which
+standardizes before its PCA. For <code>glm</code>, scaling changes only
+the size of the coefficients, which then become comparable.</li>
+</ul>
+<p>Scale uses the mean and standard deviation of all the observations,
+including the test ones (see <a href="#pre-processing">Partition before
+pre-processing</a>); with a reasonable training set, the effect on the
+results is small.</p>
 </div>
 <div id="tuning" class="section level4 unnumbered">
 <h4 class="unnumbered">Tuning</h4>
@@ -12144,7 +12487,7 @@ list for non-numeric parameters. All combinations are tested
 </tbody>
 </table>
 <p><strong>Current tuning</strong> shows the number of combinations
-(<strong>Nº Interactions:</strong>, not counting resamples) and the
+(<strong>Nº Combinations:</strong>, not counting resamples) and the
 grid. Training time grows roughly with this number times the number of
 resamples. With <strong>random</strong> search the combinations are only
 drawn when training starts, so the box shows a note instead of the grid.
@@ -12263,6 +12606,53 @@ block CV</a>.</td>
 <td><strong>Spatiotemporal block CV</strong></td>
 <td>Folds that combine spatial blocks and time blocks. See <a
 href="#spatiotemporal-block-cv">Spatiotemporal block CV</a>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Which method?</strong></p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Your data</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Independent observations (e.g. sites far apart relative to the scale
+of the processes)</td>
+<td><strong>Repeated Cross-Validation</strong>, e.g. 5 or 10 folds and 3
+to 5 repeats.</td>
+</tr>
+<tr class="even">
+<td>Very few observations (fewer than about 30)</td>
+<td><strong>Leave one out</strong>, or repeated CV with more repeats;
+all estimates are uncertain with so few data.</td>
+</tr>
+<tr class="odd">
+<td>Many tuning combinations or slow models</td>
+<td><strong>Adaptive CV</strong>, which drops poor combinations
+early.</td>
+</tr>
+<tr class="even">
+<td>Nearby observations are similar (spatial autocorrelation: Moran’s I,
+correlogram, semivariogram in <a href="#spatial-tools">Spatial
+Tools</a>)</td>
+<td><strong>Spatial block CV</strong>, with blocks at least as large as
+the autocorrelation range.</td>
+</tr>
+<tr class="odd">
+<td>Time series or repeated sampling, especially to forecast</td>
+<td><strong>Temporal block CV</strong> (prequential to train only on the
+past).</td>
+</tr>
+<tr class="even">
+<td>The same sites sampled at several dates</td>
+<td><strong>Spatiotemporal block CV</strong>.</td>
 </tr>
 </tbody>
 </table>
@@ -12535,10 +12925,10 @@ Factor-Attribute</strong> (when the X Datalist has factors).</td>
 <tr class="even">
 <td><strong>Block width</strong> and <strong>Block unit</strong></td>
 <td>Fixed time units: blocks of calendar units (<strong>Day</strong>,
-<strong>Week</strong>, <strong>Month</strong>, <strong>Quarter</strong>,
-<strong>Year</strong>). The default unit is estimated from the median
-interval between sampling dates. Units without observations do not form
-blocks.</td>
+<strong>Week</strong>, starting on Monday, <strong>Month</strong>,
+<strong>Quarter</strong>, <strong>Year</strong>). The default unit is
+estimated from the median interval between sampling dates. Units without
+observations do not form blocks.</td>
 </tr>
 <tr class="odd">
 <td><strong>Temporal resolution (blocks)</strong></td>
@@ -12951,8 +13341,141 @@ plot</strong> shows the final random forest. <strong>Create
 Datalist</strong> creates a Datalist with the selected predictors
 only.</p>
 </div>
-<div id="results-3" class="section level3" number="8.6.5">
-<h3><span class="header-section-number">8.6.5</span> Results</h3>
+<div id="reading-model-performance" class="section level3"
+number="8.6.5">
+<h3><span class="header-section-number">8.6.5</span> Reading model
+performance</h3>
+<p>A model is useful if it predicts observations it has
+<strong>not</strong> seen. A flexible model can reproduce the training
+data almost perfectly and still predict new data badly
+(<strong>overfitting</strong>); a rigid model misses real patterns
+(<strong>underfitting</strong>). The hyperparameters set this
+flexibility, and they are chosen by resampling (<a
+href="#validation">Validation</a>).</p>
+<div class="float">
+<img src="images/sl-overview.png" width="820"
+alt="Fig. S8.6.6 - k-nearest neighbours on a toy two-class problem. (a) The training error keeps decreasing as the model becomes more flexible (small k), while the cross-validated error has a minimum. (b-d) Decision regions of an overfitted, a well-tuned and an underfitted model." />
+<div class="figcaption">Fig. S8.6.6 - k-nearest neighbours on a toy
+two-class problem. (a) The training error keeps decreasing as the model
+becomes more flexible (small k), while the cross-validated error has a
+minimum. (b-d) Decision regions of an overfitted, a well-tuned and an
+underfitted model.</div>
+</div>
+<div id="three-estimates-three-meanings"
+class="section level4 unnumbered">
+<h4 class="unnumbered">Three estimates, three meanings</h4>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Estimate</th>
+<th>Where in iMESc</th>
+<th>What it measures</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Training</strong></td>
+<td><strong>2.2. Performance → Metrics</strong> (final model on the
+training data); <strong>2.3. Confusion matrix</strong> with
+<strong>finalModel</strong></td>
+<td>How well the model reproduces the data it was fitted on. Always
+optimistic, except the out-of-bag values of random forests.</td>
+<td>Detect overfitting: compare it with the resampling estimate. Never
+report it as the performance of the model.</td>
+</tr>
+<tr class="even">
+<td><strong>Resampling</strong></td>
+<td><strong>2.1. Summary</strong>, <strong>2.2. Performance</strong>
+(mean over the validation folds), <strong>Compare Models</strong></td>
+<td>Performance on the observations left out of each fit. It chose the
+hyperparameters, so it is slightly optimistic for the selected
+model.</td>
+<td>Choose and compare models. With autocorrelated data, use spatial or
+temporal <a href="#validation">block CV</a>, otherwise it is optimistic
+too.</td>
+</tr>
+<tr class="odd">
+<td><strong>Test</strong></td>
+<td><strong>3. Predict</strong> on the test level of the
+<strong>Partition</strong></td>
+<td>Performance on observations that were never used, neither for
+fitting nor for tuning.</td>
+<td>Report the final performance, once, after the model has been
+chosen.</td>
+</tr>
+</tbody>
+</table>
+<p>A large gap between training and resampling means overfitting: choose
+a less flexible setting or a simpler model. A test performance much
+worse than the resampling performance usually means that the resampling
+was optimistic (autocorrelation, pre-processing with all the data, SMOTE
+rows in the folds) or that the test set differs from the training
+set.</p>
+</div>
+<div id="regression-metrics" class="section level4 unnumbered">
+<h4 class="unnumbered">Regression metrics</h4>
+<ul>
+<li><strong>RMSE</strong> (root mean squared error) and
+<strong>MAE</strong> (mean absolute error) are in the units of Y; lower
+is better. RMSE weights large errors more, so RMSE much larger than MAE
+indicates a few large errors.</li>
+<li><strong>R²</strong> in caret is the squared correlation between
+observed and predicted values; higher is better. It ignores bias:
+predictions that are all 20% too high can have R² = 1. Always look at
+the observed × predicted plot.</li>
+<li><strong>Bias</strong> (in <strong>By Fold</strong>) is the mean of
+predicted − observed: positive values mean overestimation.</li>
+<li><strong>Baseline</strong>: a model that always predicts the mean of
+Y has an RMSE close to the standard deviation of Y. An RMSE not clearly
+below this value means that the predictors add little.</li>
+</ul>
+</div>
+<div id="classification-metrics" class="section level4 unnumbered">
+<h4 class="unnumbered">Classification metrics</h4>
+<ul>
+<li><strong>Accuracy</strong> is the proportion of correct predictions.
+Compare it with the <strong>No Information Rate</strong> (the proportion
+of the most frequent class, printed with the confusion matrix): with 80%
+of the observations in one class, 80% accuracy is reached by always
+predicting that class.</li>
+<li><strong>Kappa</strong> corrects the accuracy for the agreement
+expected by chance: 0 is no better than chance and 1 is perfect. As a
+rough guide, values below 0.4 are weak and values above 0.6 are
+good.</li>
+<li><strong>Balanced accuracy</strong> (in <strong>By Fold</strong> and
+in the confusion matrix statistics) is the mean of the sensitivity and
+specificity, and is preferable with unbalanced classes.</li>
+<li><strong>Sensitivity</strong> (recall) of a class is the proportion
+of its observations that were predicted correctly;
+<strong>specificity</strong> is the proportion of the other observations
+that were not predicted as that class.</li>
+<li><strong>Confusion matrix</strong>: the diagonal holds the correct
+predictions; each off-diagonal cell shows which class was predicted for
+observations of another class. Confusions between neighbouring classes
+(e.g. adjacent depth zones) are less serious than confusions between
+distant ones.</li>
+</ul>
+<div class="callout-tip">
+<p><strong>Checklist for a trained model:</strong> (1) the resampling
+performance is clearly better than the baseline (mean of Y, or the No
+Information Rate); (2) training and resampling performances are not far
+apart; (3) the performance is similar among folds (<strong>By
+Fold</strong>); (4) the errors have no spatial or temporal pattern
+(<strong>2.2.8 Spatial</strong>, <a href="#predict">Predict</a>); (5)
+the important variables make ecological sense (<a
+href="#results">Importance</a>).</p>
+</div>
+</div>
+</div>
+<div id="results-3" class="section level3" number="8.6.6">
+<h3><span class="header-section-number">8.6.6</span> Results</h3>
 <p>The <strong>2. Results</strong> tab shows the model selected in
 <strong>Custom Name</strong> (the newly trained model is called
 <strong>new model</strong> until it is saved).</p>
@@ -13117,6 +13640,21 @@ resolution</strong> sets the number of values of each variable (default
 shows the effect as a coloured surface, the <strong>Table</strong> lists
 the values, and <strong>Create Datalist</strong> saves them as a new
 Datalist.</p>
+<div class="callout-tip">
+<p><strong>How to read a partial dependence plot</strong></p>
+<ul>
+<li>The colours show the average prediction (or class probability) for
+each combination of the two variables, with the other predictors kept as
+observed.</li>
+<li>Colours changing along one axis only: that variable has an effect
+and the other has little. Bands parallel to neither axis: the two
+variables interact (the effect of one depends on the value of the
+other).</li>
+<li>The plot also covers combinations of values that do not occur in the
+data, where the model extrapolates; this is common when the two
+predictors are correlated. Interpret the regions with observations.</li>
+</ul>
+</div>
 </div>
 <div id="ggpairs" class="section level4 unnumbered">
 <h4 class="unnumbered">2.6. GGpairs</h4>
@@ -13269,8 +13807,8 @@ measures, drawn with plotly or ggplot.</li>
 </ul>
 </div>
 </div>
-<div id="predict" class="section level3" number="8.6.6">
-<h3><span class="header-section-number">8.6.6</span> Predict</h3>
+<div id="predict" class="section level3" number="8.6.7">
+<h3><span class="header-section-number">8.6.7</span> Predict</h3>
 <p>The <strong>3. Predict</strong> tab applies the selected model to new
 data. Choose the data to predict:</p>
 <ul>
@@ -13282,7 +13820,7 @@ model has a partition).</li>
 that contains all the predictors of the model.</li>
 </ul>
 <p>The numbers of training and predicted observations are shown. Click
-<strong>RUN&gt;&gt;</strong>; the Datalist to predict must not have
+<strong>RUN &gt;&gt;</strong>; the Datalist to predict must not have
 missing values. To compute the performance on new data, choose the
 Datalist with the observed response (a Factor-Attribute column for
 classification). The results are shown in the tabs:</p>
@@ -13379,9 +13917,9 @@ width="40" /> Compare Models</h2>
 <div class="float">
 <video src="images/module09-compare-models.mp4"
 style="width: 600px;height: auto" width="400" controls=""><a
-href="images/module09-compare-models.mp4">Video S8.9 - Compare Models
+href="images/module09-compare-models.mp4">Video 11 - Compare Models
 tutorial</a></video>
-<div class="figcaption">Video S8.9 - Compare Models tutorial</div>
+<div class="figcaption">Video 11 - Compare Models tutorial</div>
 </div>
 <p>Compares the resampling performance of supervised models saved in the
 same Datalist, using <code>caret::resamples</code>. Models can only be
@@ -13449,7 +13987,7 @@ size of the differences.</td>
 </table>
 <p>The plot tabs have <strong>Plot options</strong> (metrics, fill by
 model name, model type or Y, palette, sizes and theme); click
-<strong>RUN&gt;&gt;</strong> to draw the plot. Tables and plots can be
+<strong>RUN &gt;&gt;</strong> to draw the plot. Tables and plots can be
 downloaded.</p>
 <div class="callout-tip">
 <p>To compare models fairly, train them on the same X and Y, with the
@@ -15245,10 +15783,6 @@ International Joint Conference on Neural Networks (IJCNN’02)</em> (Vol.
 3, pp. 2225–2230). IEEE. <a
 href="https://doi.org/10.1109/IJCNN.2002.1007487"
 class="uri">https://doi.org/10.1109/IJCNN.2002.1007487</a></p>
-<p>Blanchet, F. G., Legendre, P., &amp; Borcard, D. (2008). FORWARD
-SELECTION OF EXPLANATORY VARIABLES. <em>Ecology</em>, <em>89</em>(9),
-2623–2632. <a href="https://doi.org/10.1890/07-0986.1"
-class="uri">https://doi.org/10.1890/07-0986.1</a></p>
 <p>Boelaert, J., Ollion, E., &amp; Sodoge, J. (2022). <em>aweSOM:
 Interactive self-organizing maps</em> (R package version 1.3). <a
 href="https://doi.org/10.32614/CRAN.package.aweSOM"
@@ -15278,12 +15812,6 @@ visualization, and outlier detection. <em>ACM Transactions on Knowledge
 Discovery from Data</em>, <em>10</em>(1), 5. <a
 href="https://doi.org/10.1145/2733381"
 class="uri">https://doi.org/10.1145/2733381</a></p>
-<p>Cervantes, J., Garcia-Lamont, F., Rodríguez-Mazahua, L., &amp; Lopez,
-A. (2020). A comprehensive survey on support vector machine
-classification: Applications, challenges and trends.
-<em>Neurocomputing</em>, <em>408</em>, 189–215. <a
-href="https://doi.org/10.1016/j.neucom.2019.10.118"
-class="uri">https://doi.org/10.1016/j.neucom.2019.10.118</a></p>
 <p>Chawla, N. V., Bowyer, K. W., Hall, L. O., &amp; Kegelmeyer, W. P.
 (2002). SMOTE: Synthetic minority over-sampling technique. <em>Journal
 of Artificial Intelligence Research</em>, <em>16</em>, 321–357. <a
@@ -15326,8 +15854,6 @@ congruence in benthic communities: Searching for surrogates in marine
 sediments. <em>Ecological Indicators</em>, <em>78</em>, 173–182. <a
 href="https://doi.org/10.1016/j.ecolind.2017.03.031"
 class="uri">https://doi.org/10.1016/j.ecolind.2017.03.031</a></p>
-<p>Cortes, C., &amp; Vapnik, V. (1995). Support-vector networks.
-<em>Machine Learning</em>, <em>20</em>(3), 273–297.</p>
 <p>De Cáceres, M., &amp; Legendre, P. (2009). Associations between
 species and groups of sites: indices and statistical inference.
 <em>Ecology</em>, 90(12), 3566–3574. <a
@@ -15344,7 +15870,7 @@ Software</em>, 22(4), 1–20. <a
 href="https://doi.org/10.18637/jss.v022.i04"
 class="uri">https://doi.org/10.18637/jss.v022.i04</a></p>
 <p>Duda, R. O., Hart, P. E., &amp; Stork, D. G. (2012). <em>Pattern
-classification</em> (2nd ed.). John Wiley \&amp; Sons.</p>
+classification</em> (2nd ed.). John Wiley &amp; Sons.</p>
 <p>Dufrêne, M., &amp; Legendre, P. (1997). Species assemblages and
 indicator species: The need for a flexible asymmetrical approach.
 <em>Ecological Monographs</em>, <em>67</em>(3), 345–366. <a
@@ -15385,15 +15911,6 @@ Evolutionary learning of globally optimal classification and regression
 trees in R. <em>Journal of Statistical Software</em>, <em>61</em>(1),
 1–29. <a href="https://doi.org/10.18637/jss.v061.i01"
 class="uri">https://doi.org/10.18637/jss.v061.i01</a></p>
-<p>Guo, G., Wang, H., Bell, D., Bi, Y., &amp; Greer, K. (2003). <em>KNN
-Model-Based Approach in Classification</em> (pp. 986–996). <a
-href="https://doi.org/10.1007/978-3-540-39964-3_62"
-class="uri">https://doi.org/10.1007/978-3-540-39964-3_62</a></p>
-<p>Gupta, B., Rawat, A., Jain, A., Arora, A., &amp; Dhami, N. (2017).
-Analysis of Various Decision Tree Algorithms for Classification in Data
-Mining. <em>International Journal of Computer Applications</em>,
-<em>163</em>(8), 15–19. <a href="https://doi.org/10.5120/ijca2017913660"
-class="uri">https://doi.org/10.5120/ijca2017913660</a></p>
 <p>Han, H., Wang, W.-Y., &amp; Mao, B.-H. (2005). Borderline-SMOTE: A
 new over-sampling method in imbalanced data sets learning. In
 <em>Advances in Intelligent Computing (ICIC 2005)</em>, Lecture Notes in
@@ -15430,11 +15947,6 @@ analysis: A comparison of heuristical and statistical approaches.
 <em>Ecology</em>, <em>74</em>(8), 2204–2214. <a
 href="https://doi.org/10.2307/1939574"
 class="uri">https://doi.org/10.2307/1939574</a></p>
-<p>Kalcheva, N., Todorova, M., &amp; Marinova, G. (2020). <em>NAIVE
-BAYES CLASSIFIER, DECISION TREE AND ADABOOST ENSEMBLE ALGORITHM –
-ADVANTAGES AND DISADVANTAGES</em>. 153–157. <a
-href="https://doi.org/10.31410/ERAZ.2020.153"
-class="uri">https://doi.org/10.31410/ERAZ.2020.153</a></p>
 <p>Karatzoglou, A., Smola, A., Hornik, K., &amp; Zeileis, A. (2004).
 kernlab – An S4 package for kernel methods in R. <em>Journal of
 Statistical Software</em>, <em>11</em>(9), 1–20. <a
@@ -15461,11 +15973,6 @@ class="uri">https://arxiv.org/abs/1405.6974</a></p>
 universal approximators. In <em>Artificial Neural Networks: Formal
 Models and Their Applications – ICANN 2005</em>, Lecture Notes in
 Computer Science 3697 (pp. 31–37). Springer.</p>
-<p>Legendre, P., &amp; Anderson, M. (1999). Distance-based redundancy
-analysis: testing multispecies responses in multifactorial ecological
-experiments. <em>Ecological Monographs</em>, <em>69</em>(1), 1–24. <a
-href="https://doi.org/10.1890/0012-9615(1999)069%5B0001:DBRATM%5D2.0.CO;2"
-class="uri">https://doi.org/10.1890/0012-9615(1999)069[0001:DBRATM]2.0.CO;2</a></p>
 <p>Legendre, P., &amp; Gallagher, E. D. (2001). Ecologically meaningful
 transformations for ordination of species data. <em>Oecologia,
 129</em>(2), 271–280. <a href="https://doi.org/10.1007/s004420100716"
@@ -15531,8 +16038,6 @@ systems of points in space. <em>Philosophical Magazine Series 1</em>,
 <em>2</em>, 559–572. <a
 href="https://api.semanticscholar.org/CorpusID:125037489"
 class="uri">https://api.semanticscholar.org/CorpusID:125037489</a></p>
-<p>Pearson, K. (1920). Notes on the History of Correlation.
-<em>Biometrika</em>, <em>13</em>, 25–45.</p>
 <p>Pebesma, E. J. (2004). Multivariable geostatistics in S: The gstat
 package. <em>Computers &amp; Geosciences</em>, <em>30</em>(7), 683–691.
 <a href="https://doi.org/10.1016/j.cageo.2004.03.012"
@@ -15659,11 +16164,6 @@ representations in a deep network with a local denoising criterion.
 maps in kohonen 3.0. <em>Journal of Statistical Software</em>,
 <em>87</em>(7), 1–18. <a href="https://doi.org/10.18637/jss.v087.i07"
 class="uri">https://doi.org/10.18637/jss.v087.i07</a></p>
-<p>Yao, M., Zhu, Y., Li, J., Wei, H., &amp; He, P. (2019). Research on
-Predicting Line Loss Rate in Low Voltage Distribution Network Based on
-Gradient Boosting Decision Tree. <em>Energies</em>, <em>12</em>(13),
-2522. <a href="https://doi.org/10.3390/en12132522"
-class="uri">https://doi.org/10.3390/en12132522</a></p>
 <p>Yeo, I.-K., &amp; Johnson, R. A. (2000). A new family of power
 transformations to improve normality or symmetry. <em>Biometrika,
 87</em>(4), 954–959. <a href="https://doi.org/10.1093/biomet/87.4.954"

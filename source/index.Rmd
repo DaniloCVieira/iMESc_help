@@ -251,6 +251,32 @@ iMESc manages data through **Datalists** (Fig. S4.1). A Datalist groups sheets, 
 
 : Table S4.1 - Sheets of a Datalist
 
+**What the four files look like.** Each sheet is a separate file whose first column holds the same observation IDs; the rows do not need to be in the same order, and the Numeric-Attribute is the only required one:
+
+```
+numeric.csv (required)      factors.csv
+ID,Depth,Sand,Mud,Chl       ID,Zone,Season
+S1,12,45.2,10.1,3.1         S1,Inner,Summer
+S2,25,60.0,8.4,1.2          S2,Outer,Summer
+S3,18,30.7,15.9,2.7         S3,Inner,Winter
+
+coords.csv                  time.csv
+ID,Lon,Lat                  ID,Date
+S1,-45.38,-23.82            S1,2019-01-15
+S2,-45.40,-23.85            S2,2019-01-15
+S3,-45.39,-23.80            S3,2019-07-20
+```
+
+**Which column goes where?**
+
+-   A **number** to be analysed (a measurement, an abundance, a count): Numeric-Attribute.
+-   A **category** used to group, colour, filter or stratify, or a class to be predicted (zone, station, sediment type, season as a label): Factor-Attribute.
+-   **Where** the observation was taken: Coords-Attribute (longitude and latitude only).
+-   **When** it was taken, if you will use time series, temporal features or temporal cross-validation: Temporal-Attribute, preferably as a full date.
+-   A column can be useful in two roles: a season can group the results (Factor-Attribute) and also be derived from the dates (Temporal-Attribute), as in the FZA example, which has the dates in the Temporal-Attribute and `Season` in the Factor-Attribute. [Exchange Attributes](#exchange-attributes) copies or moves columns between the attributes after upload, converting factors to numbers and vice versa.
+
+**Why several Datalists?** A Datalist is one table of observations with its descriptors. Keeping, for example, the species and the environmental variables in two Datalists with the same IDs lets you transform each one separately (e.g. Hellinger for the species, Scale for the environment), use one as the response and the other as the predictors (RDA, supervised models), and keep the original data next to transformed or filtered versions.
+
 The **Temporal-Attribute** is uploaded in [Create a Datalist](#create-a-datalist). Before the Datalist is inserted, the page **Format Temporal-Attribute** asks how to read each column: **Temporal type** (**Keep as imported**, **Date**, **Date-time**, **Time only**, **Year**, **Month** or **Day**) and **Format** (for example `YYYY-MM-DD`, `DD/MM/YYYY`, `YYYY-MM-DD HH:MM:SS`, `HH:MM`, or a **Custom** format). Date and date-time columns found in the Numeric-Attribute file are also moved to the Temporal-Attribute. It can later be changed with the [Options](#options) tools (**Edit Temporal-Attribute**, **Exchange Attributes**, **Replace Attributes**). The Temporal-Attribute is used by the time filters of [Filter observations](#filter-observations) and [Spatial Tools](#spatial-tools), the **Temporal Descriptives** of the [Descriptive tools](#descriptive-tools), the **Temporal Features**, **Spatio-temporal Features** and **Outlier Handling** tools, the temporal and spatiotemporal block cross-validation of the [Supervised Algorithms](#supervised-algorithms) and the **Temporal** tab of their predictions.
 
 ## Shapes {#datalist-shapes}
@@ -534,7 +560,7 @@ Tables are downloaded as `.xlsx` or `.csv` (**Format:**). For `.csv` files, choo
 
 # Pre-processing Tools {#pre-processing-tools}
 
-![Video S7 - Pre-processing tools tutorial](images/pre-processing.mp4){style="width: 600px;height: auto" width="400"}
+![Video 1 - Pre-processing tools tutorial](images/pre-processing.mp4){style="width: 600px;height: auto" width="400"}
 
 The Pre-processing Tools are the buttons of the toolbar at the top of the page. They create Datalists, edit them and prepare their data before the analyses:
 
@@ -716,7 +742,7 @@ The Factor-, Coords- and Temporal-Attributes of all selected Datalists are merge
 
 ### Exchange Attributes {#exchange-attributes}
 
-![Video S7.2.3 - Exchange Attributes tutorial](images/options-exchange-factors-variables.mp4){style="width: 600px;height: auto" width="400"}
+![Video 2 - Exchange Attributes tutorial](images/options-exchange-factors-variables.mp4){style="width: 600px;height: auto" width="400"}
 
 Copies, moves or converts columns between the Numeric-, Factor-, Coords- and Temporal-Attributes, within a Datalist or between Datalists. The changes are applied directly to the destination Datalist after confirmation.
 
@@ -807,7 +833,7 @@ Swaps the rows and columns of a Datalist: observations become variables and vari
 
 ### SHP toolbox {#shp-toolbox}
 
-![Video S7.2.8 - SHP toolbox tutorial (recorded with an earlier version of the interface; some options differ)](images/options-shp-toolbox.mp4){style="width: 600px;height: auto" width="400"}
+![Video 3 - SHP toolbox tutorial (recorded with an earlier version of the interface; some options differ)](images/options-shp-toolbox.mp4){style="width: 600px;height: auto" width="400"}
 
 Creates the shapes of a Datalist from shapefiles: **Base-Shape**, **Layer-Shape** and **Extra-Shape** (see [Datalist](#datalist)). The new shape can be filtered by its features and cropped before it is saved. The toolbox has two tabs, **Create Shape** and **View and download**.
 
@@ -979,7 +1005,7 @@ For a variable $x$ in a series ordered in time ($t$ = position of the observatio
 -   **Change**: **Difference** $x_t - x_{t-k}$; **Percent change** $(x_t - x_{t-k})/x_{t-k}$, a proportion (0.25 = 25%), NA when $x_{t-k} = 0$.
 -   **Anomaly**: $x_t - \bar{x}_w$, $x_t - \tilde{x}_w$, or the z-score $(x_t - \bar{x}_w)/s_w$, where $\bar{x}_w$, $\tilde{x}_w$ and $s_w$ are the rolling mean, median and SD of the window ending at $t$.
 -   **Cumulative**: sum or mean of the values from the start of the series up to $t$ (missing values are skipped).
--   **Seasonality**: cyclic encodings $\sin(2\pi m/12)$ and $\cos(2\pi m/12)$ for the month $m$, and $\sin(2\pi(d-1)/D)$, $\cos(2\pi(d-1)/D)$ for the day of the year $d$ ($D$ = 365 or 366), so that December is close to January. **Week** is the week of the year (0–53, weeks starting on Sunday) and **Year** the calendar year. **Custom cycles** are periods in observations (e.g. `12` for monthly data with an annual cycle): $\sin(2\pi i/P)$ and $\cos(2\pi i/P)$, with $i$ the position of the observation in its series. Seasonality uses the **Temporal column** selected when the step is added; text dates are read with the detected format (values that cannot be read become NA, with a warning). A numeric temporal column is read as year, month, day of the year, year-month (`YYYYMM`) or date (`YYYYMMDD`) according to its range.
+-   **Seasonality**: cyclic encodings $\sin(2\pi m/12)$ and $\cos(2\pi m/12)$ for the month $m$, and $\sin(2\pi(d-1)/D)$, $\cos(2\pi(d-1)/D)$ for the day of the year $d$ ($D$ = 365 or 366), so that December is close to January. **Week** is the week of the year (ISO week, 1–53, weeks starting on Monday) and **Year** the calendar year. **Custom cycles** are periods in observations (e.g. `12` for monthly data with an annual cycle): $\sin(2\pi i/P)$ and $\cos(2\pi i/P)$, with $i$ the position of the observation in its series. Seasonality uses the **Temporal column** selected when the step is added; text dates are read with the detected format (values that cannot be read become NA, with a warning). A numeric temporal column is read as year, month, day of the year, year-month (`YYYYMM`) or date (`YYYYMMDD`) according to its range.
 
 #### Leakage and the Past values only control {#temporal-features-leakage}
 
@@ -1237,7 +1263,7 @@ Three points apply to every tab:
 
 **Setup** selects the **Datalist** (only Datalists with numeric variables are listed) and the **Significance level** (alpha, default 0.05) used to interpret the p-values. It also shows the number of observations, numeric variables and factors. The tests are in three groups of tabs: **Parametric**, **Non-parametric** and **Multivariate**. Within each group, the tabs follow the usual order of an analysis: check assumptions, compare groups, relate variables, then fit models. Each tab has:
 
--   a **Parameters** box with the options and the **Run** button;
+-   a **Parameters** box with the options and the **RUN** button;
 -   a **Results** box with **Tables** / **Plots**, a **Table** or **Plot** selector, the **Variables** (or **Terms**) to show, **Base size**, and the **Download table** / **Download plot** links. A green box above the results gives a short interpretation, with notes on anything that could not be computed.
 
 Results are cleared when another Datalist is selected. The **?** next to the title opens a summary of every tab, with references.
@@ -1486,7 +1512,7 @@ Uses the function `findCorrelation` of the `caret` package (Kuhn, 2008) on the c
 | **Cutoff** | Pair-wise absolute correlation above which variables are removed (default 0.9). |
 | **Use** | How missing values are handled in the correlations (argument `use` of `cor`; default `complete.obs`). |
 
-Click **RUN \>\>** to list the variables to remove. The correlations themselves can be explored in the correlation plot of the [Descriptive tools](#descriptive-tools).
+Click **RUN >>** to list the variables to remove. The correlations themselves can be explored in the correlation plot of the [Descriptive tools](#descriptive-tools).
 
 #### Near zero variance {.unnumbered}
 
@@ -1502,6 +1528,17 @@ A variable is flagged when its frequency ratio is above **freqCut** and its perc
 ## ![](images/transfs.png){style="border: 1px solid #05668D;max-width: 44px; max-height: 31px" width="40"} Transformations
 
 Transforms, scales and centres the Numeric-Attribute of the selected Datalist. The result is saved with the **Save changes** dialog.
+
+**Which transformation?**
+
+| Goal | Use | Notes |
+|----|----|----|
+| Reduce right skew (a few very large values, as in abundances or concentrations) | **log2**/**log10** (zeros kept), **Log10(x+1)**, **Sqrt2**, **Sqrt4** | **Sqrt2** is the mildest, **Sqrt4** and the logs are stronger. |
+| Bring a variable close to a normal distribution (linear models, correlation, PCA) | **BoxCox** (strictly positive values), **YeoJohnson** (any sign) | Estimated separately for each column. |
+| Put variables with different units on the same scale | **Scale** with **Center** (z-scores), **Range** (0–1) | Needed before PCA of variables in different units, k-means, SOM, kNN and neural networks ([which models](#training)). |
+| Community table (species × observations) for methods based on Euclidean distance (PCA, RDA, k-means, SOM) | **Hellinger** (a good default), **Chi.square**, **Total** | Avoids treating two observations as similar because they share absences (Legendre & Gallagher, 2001). |
+| Compare composition only (which species, not how many) | **Presence/Absence** | |
+| Give the same weight to species with very different abundances | **Max**, **Frequency** | |
 
 | Control | Description |
 |----|----|
@@ -1537,12 +1574,12 @@ A message describes the operations applied (e.g. "Data was first log2 transforme
 
 ## ![](images/imput.png){style="border: 1px solid #05668D;max-width: 44px; max-height: 31px" width="40"} Data imputation
 
-Fills the missing values of the Numeric-Attribute or of the Factor-Attribute of the selected Datalist with values estimated from the observed data. **RUN \>\>** is available only when the chosen attribute has missing values; otherwise a message says that there are none.
+Fills the missing values of the Numeric-Attribute or of the Factor-Attribute of the selected Datalist with values estimated from the observed data. **RUN >>** is available only when the chosen attribute has missing values; otherwise a message says that there are none.
 
 1.  Choose the **Target:** (**Numeric-Attribute** or **Factor-Attribute**).
 2.  Choose the **Method:** (table below). For **knn**, set **K:**, the number of nearest neighbours (default 5).
 3.  Optionally, check **Impute by group** and set its options (below).
-4.  Click **RUN \>\>**. The panel reports how many values were imputed; **Show imputed values** displays the table with the imputed cells highlighted.
+4.  Click **RUN >>**. The panel reports how many values were imputed; **Show imputed values** displays the table with the imputed cells highlighted.
 5.  Save the result with the **Save changes** dialog (see [Saving the result of a tool](#saving-pre-processing-results)).
 
 | Method | Function | Attribute | Description |
@@ -1615,12 +1652,12 @@ Click **RUN** to aggregate. The summary compares the number of rows and columns 
 ## ![](images/palette.png){style="border: 1px solid #05668D;max-width: 44px; max-height: 31px" width="40"} Create Palette
 
 ::::: {style="padding-left: 20px; display: flex"}
-::: {style="width: 70%"}
+::: {style="width: 60%"}
 Creates colour palettes for the graphical outputs.
 
-1.  **1. Pick a color:** click the colour field to choose a colour (`colourpicker` package).
-2.  **2. Add:** adds the colour to the new palette, previewed in **New palette**. Repeat to add more colours.
-3.  **3. Create:** creates the palette, which is interpolated between the chosen colours with `colorRampPalette`.
+-   **1. Pick a color:** click the colour field to choose a colour (`colourpicker` package).
+-   **2. Add:** adds the colour to the new palette, previewed in **New palette**. Repeat to add more colours.
+-   **3. Create:** creates the palette, which is interpolated between the chosen colours with `colorRampPalette`.
 
 The new palette, named `palette N`, appears in **Created palettes** and in all colour inputs of iMESc. **[restart]** clears the colours of the new palette. The trash button next to **Created palettes** deletes the selected palette; only palettes created with this tool can be deleted, not the built-in palettes. Created palettes are stored in the [Savepoint](#savepoint).
 :::
@@ -1634,7 +1671,7 @@ The new palette, named `palette N`, appears in **Created palettes** and in all c
 ## ![](images/savepoint.png){style="border: 1px solid #05668D;max-width: 44px; max-height: 31px" width="40"} Savepoint
 
 ::::: {style="padding-left: 20px; display: flex"}
-::: {style="width: 70%"}
+::: {style="width: 55%"}
 A savepoint is a single R object (.rds file) that stores the workspace, to be reloaded later or shared with others.
 
 -   **Create a savepoint:** **Download** saves the savepoint as `Savepoint_<date>.rds`.
@@ -1642,7 +1679,7 @@ A savepoint is a single R object (.rds file) that stores the workspace, to be re
 -   **Active Savepoint:** shows the name and size of the loaded file.
 :::
 
-::: {style="width: 50%"}
+::: {style="width: 45%"}
 ![Fig. S7.10.1 - Savepoint panel](images/pre_8.png)
 :::
 :::::
@@ -1748,7 +1785,7 @@ These buttons appear only when the Datalist has saved models of their type:
 
 The Descriptive tools module summarizes and visualizes the data of the Datalists before (or alongside) the modelling steps: distributions, relationships between variables, ordinations and temporal patterns. It is organized in twelve numbered tabs, described below in the same order (**1. Summaries** to **12. Histogram**).
 
-![Video S8.2 - Descriptive tools tutorial](images/module02-descriptive-tools.mp4){style="width: 600px;height: auto" width="400"}
+![Video 4 - Descriptive tools tutorial](images/module02-descriptive-tools.mp4){style="width: 600px;height: auto" width="400"}
 
 Elements shared by most tabs:
 
@@ -1907,6 +1944,14 @@ Nonmetric multidimensional scaling (NMDS) of the Numeric-Attribute with `metaMDS
 `metaMDS` runs with its default arguments: two dimensions and several random starts. With non-negative data, it transforms the data automatically before computing the dissimilarities: square root when the maximum value is above 50, and Wisconsin double standardization when it is above 9. To control the transformation, transform the data first in [Transformations](#transformations).
 :::
 
+::: callout-tip
+**How to read an NMDS plot**
+
+-   Observations close together are similar in composition; only the relative positions matter. The axes have no units and no variance explained, and their orientation is arbitrary.
+-   **Stress** measures how badly the distances on the plot match the dissimilarities: below 0.05 excellent, below 0.1 good, below 0.2 usable, above 0.2 interpret with caution (**Display Stress** shows it on the plot).
+-   Species scores are weighted averages of the observations, so a species lies near the observations where it is abundant.
+:::
+
 Switch between **Plot** and **Summary** in the header of the **Results** box.
 
 | Box | Controls |
@@ -1929,6 +1974,14 @@ Switch between **Plot** and **Summary** in the header of the **Results** box.
 #### Plot {.unnumbered}
 
 The plot shows the observation scores on the first two components and, optionally, the variable loadings as arrows (biplot).
+
+::: callout-tip
+**How to read a PCA**
+
+-   **Importance**: the proportion of the variance captured by each component. The first two or three components usually summarize the main gradients; if PC1 and PC2 together capture little (e.g. less than 50%), the plot shows only part of the structure.
+-   **Rotation** (loadings): large absolute values show which variables define each axis.
+-   **Biplot**: observations lie towards the arrows of the variables in which they have high values. Arrows at small angles indicate positively correlated variables, opposite arrows negatively correlated ones, and perpendicular arrows uncorrelated ones. Long arrows are well represented on the plane.
+:::
 
 | Box | Controls |
 |----|----|
@@ -1961,6 +2014,14 @@ Before running, the setup is checked:
 -   Neither Datalist can contain missing values.
 
 After the run, the plot title is filled in with the adjusted R² of the model (`RsquareAdj`).
+
+::: callout-tip
+**How to read an RDA**
+
+-   The adjusted R² is the proportion of the variation of Y explained by X, corrected for the number of explanatory variables. **Importance (constrained)** splits it among the RDA axes; the remaining (unconstrained) variation is summarized by the PC axes.
+-   In the biplot, long arrows of explanatory variables are strongly related to the axes; observations and response variables lie towards the arrows of the conditions where they have high values.
+-   iMESc does not test the significance of the RDA (no permutation test), so the result is descriptive.
+:::
 
 #### Plot {.unnumbered}
 
@@ -2143,11 +2204,20 @@ The **Summary** table gives, for each variable (and group): n, mean, SD, median,
 
 The Biodiversity Tools module gathers classic analyses of ecological community data: diversity indices, niche analysis, the contribution of species to the dissimilarity between groups (SIMPER) and indicator species. The community data are the Numeric-Attribute of a Datalist, with observations (sites, samples) in rows and species (or other taxa) in columns; groups and environmental variables can come from other Datalists, matched by observation ID.
 
-![Video S8.3 - Biodiversity tools tutorial](images/module03-biodiversity-tools.mp4){style="width: 600px;height: auto" width="400"}
+![Video 5 - Biodiversity tools tutorial](images/module03-biodiversity-tools.mp4){style="width: 600px;height: auto" width="400"}
 
 ### Diversity indices {#bio-diversity-indices}
 
 Computes diversity indices for each observation of the selected Datalist. Choose the Datalist in the **Setup** bar and check the indices in the **Diversity indices** box (all are checked by default; the **?** icon next to each one shows its definition). The **Table** box shows one row per observation and one column per index; it can be downloaded, and **Create Datalist** saves it as a Datalist (new or overwriting an existing one) that keeps the Factor-, Coords- and Temporal-Attributes and the shapes of the source Datalist.
+
+**Which index?**
+
+| Question | Indices | Notes |
+|----|----|----|
+| How many species? | **S** (richness), **Chao1** (estimated richness), **Margalef**, **Fisher** | **S** depends on the sampling effort: compare it only between similar samples. **Chao1** estimates the unseen species from the singletons and doubletons; **Margalef** and **Fisher** reduce the effect of the number of individuals. |
+| How evenly are the individuals distributed among the species? | **J'** (Pielou's evenness) | 0 = one species dominates, 1 = all equally abundant. |
+| Diversity combining richness and evenness | **Shannon** (also **Hlog2**, **Hlog10**), **Simpson**, **InvSimpson** | Shannon is more sensitive to rare species; Simpson and InvSimpson are dominated by the common ones. |
+| How dominant is the most abundant species? | **BP** (Berger-Parker), **Dom_rel** | |
 
 The data must be non-negative. In the formulas below, $n_i$ is the abundance of species $i$ in the observation, $N$ the total abundance, $p_i = n_i/N$, $S$ the number of species present, $F_1$ and $F_2$ the numbers of species with exactly one and two individuals, and $S_{obs}$ the number of observed species.
 
@@ -2297,7 +2367,7 @@ The p-values of `multipatt` are not corrected for multiple testing (one test per
 
 ## ![](images/side3_map.png){style="max-width: 54px; max-height: 30px" width="40"} Spatial Tools
 
-![Video S8.4 - Spatial tools tutorial](images/module04-spatial-tools.mp4){style="width: 600px;height: auto"}
+![Video 6 - Spatial tools tutorial](images/module04-spatial-tools.mp4){style="width: 600px;height: auto"}
 
 The Spatial Tools module maps one variable of a Datalist at its sampling locations, interpolates it, tests its spatial autocorrelation and combines saved maps in 3D views. It requires a Datalist with a Coords-Attribute (longitude and latitude in decimal degrees, see [Datalist](#datalist)). Base-Shape, Layer-Shape and Extra-Shape of the Datalist are used as map context and, for rasters, as a clipping mask.
 
@@ -2440,6 +2510,17 @@ The Interpolation tab predicts the variable on a regular grid that covers the ob
 | **gaussprRadial** | yes | yes | `caret` |
 | **svmRadialCost** | yes | yes | `caret` |
 
+**Which method?**
+
+| Situation | Method |
+|----|----|
+| Numeric variable with enough observations (roughly 30 or more) and spatial structure in the semivariogram | **Kriging**: models the spatial autocorrelation; check the variogram and the cross-validation table in **Model Results**. |
+| Few observations or a quick first map | **IDW**: no model to fit; reproduces the observed values exactly and can create "bull's-eyes" around isolated points. |
+| Factor variable (classes, e.g. sediment type) | **KNN**, **svmRadial**, **gaussprRadial** or **svmRadialCost**. |
+| Smooth, non-linear surfaces with many observations | **svmRadial** or **gaussprRadial**. |
+
+All methods except IDW report a cross-validation (**K-Folds**) in **Model Results**: compare the methods by these errors before choosing one.
+
 Parameters common to several methods:
 
 | Parameter | Methods | Description |
@@ -2542,6 +2623,12 @@ Computes Moran's I (Moran, 1950) and Geary's C (Geary, 1954) for the whole map:
 $$I=\frac{n}{S_0}\,\frac{\sum_i\sum_j w_{ij}\,z_i z_j}{\sum_i z_i^2}, \qquad C=\frac{(n-1)\sum_i\sum_j w_{ij}\,(x_i-x_j)^2}{2\,S_0\sum_i z_i^2}$$
 
 where $x_i$ are the values, $z_i = x_i - \bar{x}$, $w_{ij}$ are the spatial weights and $S_0=\sum_i\sum_j w_{ij}$. Under no autocorrelation, $E(I)=-1/(n-1)$ and $E(C)=1$. Moran's I above its expectation, or Geary's C below 1, indicates positive spatial autocorrelation.
+
+::: callout-tip
+**What autocorrelation means in practice**
+
+Positive autocorrelation means that nearby observations have similar values, so they are not independent. Two consequences: statistical tests that assume independence (correlations, ANOVA, regression p-values) become too optimistic, and random cross-validation overestimates the performance of supervised models, because test observations have similar training neighbours. Use the **Correlogram** or the **Semivariogram** to find the distance up to which observations are similar (the range), and use [Spatial block CV](#spatial-block-cv) with blocks at least that large. Autocorrelation in the residuals of a model (see [Predict](#predict)) means that the model missed a spatial pattern.
+:::
 
 ::: {style="text-align: center"}
 ![Fig. S8.4.2 - Moran's I, computed with the functions of the Autocorrelation tab. (a) The same 225 values in three arrangements: I is positive when similar values are close together, close to its expectation when they are arranged at random, and negative when neighbours differ. (b) The correlogram of the clustered map: I falls to about zero at the approximate size of the patches.](images/moran-concepts.png){#fig_moran width="820"}
@@ -2762,7 +2849,7 @@ Each panel uses the options of the side boxes (colours, shapes, titles and axes,
 | **Subtitles** | **Add tag** adds a tag before each subtitle: a), b)... z), aa), ab)...; A), B)...; or 1), 2), 3). Each panel subtitle (the level name by default) can be edited, and the panels can be reordered by dragging. **hadj** aligns the subtitles. |
 | **Breaks** | **Unify breaks** (default on): all panels use breaks computed over all the data of the grid, so colours are comparable; unchecked, each panel uses the range of its own data. **Number of breaks** and **Round** (decimal places of the breaks). |
 
-The **Preview** shows the layout, subtitles and breaks of each panel; the panels, order and subtitles of the preview are the ones used by **RUN \>\>**.
+The **Preview** shows the layout, subtitles and breaks of each panel; the panels, order and subtitles of the preview are the ones used by **RUN >>**.
 
 ::: callout-tip
 Keep **Unify breaks** on when the maps are to be compared: with separate breaks, the same colour means a different value in each panel.
@@ -2773,6 +2860,17 @@ Keep **Unify breaks** on when the maps are to be compared: with separate breaks,
 ## ![](images/side5_unsup.png){style="max-width: 54px; max-height: 30px" width="40"} Unsupervised Algorithms
 
 The Unsupervised Algorithms menu groups four clustering tools: **Self-Organizing Maps**, **Hierarchical Clustering**, **K-Means** and **Density-based (DBSCAN)**. All of them work on the Numeric-Attribute of a Datalist; hierarchical clustering, K-means and density-based clustering can also cluster the codebook of a SOM model saved in the Datalist. Clusters can be saved as new columns of the Factor-Attribute, so they can be used to colour plots and maps, to sort or split data, or as a response in [Supervised Algorithms](#supervised-algorithms).
+
+**Which method?**
+
+| Situation | Suggested method | Why |
+|----|----|----|
+| Many variables and observations; you want to see the structure of the data and the groups together | [SOM](#self-organizing-maps), then [hierarchical clustering](#hierarchical-clustering) or [k-means](#k-means) of the SOM codebook | The SOM summarizes the data on a map of neurons; clustering the neurons is more stable than clustering the raw observations. |
+| Few observations (up to a few hundred); you want nested groups | [Hierarchical clustering](#hierarchical-clustering) | The dendrogram shows how groups join; the number of groups is chosen by cutting it. |
+| Compact groups of similar size, and a rough idea of their number | [K-means](#k-means) | Fast and simple; assumes roughly spherical groups and needs the number of clusters. |
+| Groups of irregular shape, noise or outliers, unknown number of groups | [DBSCAN / HDBSCAN](#density-based-clustering) | Finds dense regions and labels the isolated observations as noise. |
+
+All four work on distances, so variables in different units must be standardized, and community tables transformed (e.g. Hellinger), first ([Transformations](#transformations)).
 
 #### Saving, deleting and renaming models {#unsupervised-model-windows .unnumbered}
 
@@ -2786,7 +2884,7 @@ Saved models are stored inside the Datalist, so they are kept in savepoints. The
 
 ### ![](images/side6_som.png){style="max-width: 54px; max-height: 30px" width="40"} Self-Organizing maps {#self-organizing-maps}
 
-![Video S8.5.1 - Self-Organizing maps tutorial](images/module05-supersom.mp4){style="width: 600px;height: auto" width="400"}
+![Video 7 - Self-Organizing maps tutorial](images/module05-supersom.mp4){style="width: 600px;height: auto" width="400"}
 
 A Self-Organizing Map (SOM; Kohonen, 1982) is a neural network that projects multivariate data onto a two-dimensional grid of neurons (units). Each neuron has a codebook vector, a prototype with one value per variable. During training each observation is assigned to its best-matching unit (BMU), the neuron with the most similar codebook vector, and the codebook vectors of the BMU and its grid neighbours are moved towards the observation. At the end, similar observations fall on the same or on nearby neurons, so the map summarises the main gradients of the data and can be clustered with [Hierarchical clustering](#hierarchical-clustering), [K-means](#k-means) or [Density-based clustering](#density-based-clustering).
 
@@ -2889,6 +2987,15 @@ Computed with the `aweSOM` package (Boelaert et al., 2022). With several layers,
 | **Kaski-Lagus error** | Combines the quantization and the topographic errors: the mean distance between the observations and their BMU plus the mean distance from the BMU to the second-best matching neuron along the shortest path on the grid, summing the codebook distances between neighbouring neurons. Lower is better. |
 | **Neuron utilization** (`neu.uti`) | Proportion of neurons that are not the BMU of any observation (empty neurons). Despite the name, lower is better: a high value means many unused neurons, i.e. a map too large for the data. |
 
+::: callout-tip
+**How to read a SOM**
+
+-   Each observation is placed on its best matching neuron (BMU); neighbouring neurons have similar codebooks, so nearby observations on the map are similar.
+-   **U-Matrix** background: high values (distant neighbours) mark boundaries between groups of neurons, low values mark homogeneous regions. Clusters usually correspond to low-value regions separated by high-value ridges.
+-   **Property** background (component plane): the codebook value of one variable on each neuron. Comparing the planes of several variables shows which variables vary together and which define each region of the map.
+-   Quality measures have no universal thresholds: compare maps of different sizes trained on the same data. A good map has a high explained variance, a low topographic error (observations' best and second-best neurons are neighbours) and few empty neurons.
+:::
+
 ##### BMU plot {#som-bmus .unnumbered}
 
 The **2.3. BMUs** tab draws the map with the observations on their BMUs. The option boxes on the left are:
@@ -2956,7 +3063,7 @@ For **Partition** and **Training**, choose the layers used. Click **RUN >>**.
 
 ### ![](images/side7_hc.png){style="max-width: 54px; max-height: 30px" width="40"} Hierarchical clustering
 
-![Video S8.5.2 - Hierarchical Clustering tutorial](images/module06-hierarchical-clustering.mp4){style="width: 600px;height: auto" width="400"}
+![Video 8 - Hierarchical Clustering tutorial](images/module06-hierarchical-clustering.mp4){style="width: 600px;height: auto" width="400"}
 
 Agglomerative hierarchical clustering (HC) starts with each object in its own cluster and repeatedly merges the two closest clusters until one cluster remains. After each merge the distances between clusters are updated according to the linkage method (Lance-Williams formula). The result is a tree (dendrogram) that is cut at a chosen number of clusters. HC can be applied to the Numeric-Attribute of a Datalist or to the codebook of a saved SOM model; in the second case each observation receives the cluster of its BMU.
 
@@ -2996,6 +3103,14 @@ iMESc uses the `hcut` function of the `factoextra` package, which calls `hclust`
 #### 1. Dendrogram {#hc-dendrogram .unnumbered}
 
 Click **RUN >>** to draw the full dendrogram. The **Options** box sets title, axis labels, line width and colour, label size and angle, theme, and **Show labels**; for the Numeric-Attribute, **Labels** chooses a factor of the Factor-Attribute for the leaf labels.
+
+::: callout-tip
+**How to read a dendrogram**
+
+-   The height at which two branches join is the dissimilarity between the groups they contain. Observations are similar only if they join low in the tree; two leaves side by side can join only at the top.
+-   The left-right order of the leaves is arbitrary: each branch can be rotated without changing the tree.
+-   Groups that join low and stay separate for a long vertical stretch are well defined. A good place to cut is across a large jump in the merge heights; the sub-tabs below help to choose the number of clusters.
+:::
 
 #### 2. Scree Plot {#hc-scree-plot .unnumbered}
 
@@ -3085,7 +3200,7 @@ The codebook is split by the HC cluster of each neuron. For each cluster, the co
 
 ### ![](images/side8_kmeans.png){style="max-width: 54px; max-height: 30px" width="40"} K-means
 
-![Video S8.5.3 - K-Means tutorial](images/module07-kmeans.mp4){style="width: 600px;height: auto" width="400"}
+![Video 9 - K-Means tutorial](images/module07-kmeans.mp4){style="width: 600px;height: auto" width="400"}
 
 K-means divides the observations into *k* clusters so that the total within-cluster sum of squares is minimised: each observation belongs to the cluster with the nearest centre, and each centre is the mean of its observations. iMESc uses `stats::kmeans` on the Numeric-Attribute or on the codebook of a saved SOM model. For the SOM codebook, K-means is run on the coordinates of a classical multidimensional scaling of the codebook distances (so the SOM distance is preserved), and each observation receives the cluster of its BMU; observations left out of the SOM training by a partition get `NA`.
 
@@ -3118,7 +3233,7 @@ K-means uses Euclidean distances on the Numeric-Attribute as it is. When variabl
 #### 1. K-means clustering {#kmeans-clustering .unnumbered}
 
 -   **Numeric-Attribute**: the observations are drawn on the first two axes of a PCA of the Numeric-Attribute (variables with zero variance are left out), coloured by cluster with a convex hull around each cluster. **Display** shows **symbols** or **labels** (from a factor). With a single variable, a boxplot of the variable by cluster is drawn instead.
--   **SOM codebook**: the SOM is drawn with the neurons coloured by cluster, with the option boxes of the SOM [BMU plot](#som-bmus) (**Background**, **Points**, **Labels**, **Variable factor map**, **General options**). **+ Create Datalist with the Codebook and kmeans class** creates a Datalist of the codebook with the cluster of each neuron.
+-   **SOM codebook**: the SOM is drawn with the neurons coloured by cluster, with the option boxes of the SOM [BMU plot](#som-bmus) (**Neurons**, **Points**, **Labels**, **Variable factor map**, **General options**). **+ Create Datalist with the Codebook and kmeans class** creates a Datalist of the codebook with the cluster of each neuron.
 
 In the **Options** box, the save button (**Save Clusters in Datalist X**) saves the cluster of each observation in the Factor-Attribute of the training Datalist (**Create** a new column or **Overwrite** one), **Sort clusters** (Numeric-Attribute) renumbers the clusters by the mean of a variable (cluster 1 has the lowest mean), and **+ Download model** downloads the K-means result as `.rds`. **Download plot** saves the figure.
 
@@ -3244,7 +3359,7 @@ The **Predictions** box shows the number and percentage of observations per clus
 
 ## ![](images/side9_sup.png){style="max-width: 54px; max-height: 30px" width="40"} Supervised Algorithms
 
-![Video S8.6 - Supervised Algorithms tutorial](images/module08-supervised-algorithms.mp4){style="width: 600px;height: auto" width="400"}
+![Video 10 - Supervised Algorithms tutorial](images/module08-supervised-algorithms.mp4){style="width: 600px;height: auto" width="400"}
 
 The Supervised Algorithms module trains models that predict a response (Y) from a set of predictors (X). A model is a regression when Y is a numeric variable of the Numeric-Attribute, and a classification when Y is a factor of the Factor-Attribute. Training, hyperparameter tuning and resampling are done with the `caret` package (Kuhn, 2008); details of each algorithm are in the caret documentation (<https://topepo.github.io/caret/>).
 
@@ -3330,7 +3445,12 @@ Training chooses the hyperparameters of the algorithm and fits the final model. 
 The **1. Training** tab has the **Tuning**, **Model parameters** and **Validation** boxes on the left. On the right are **Use weights** (only for models that accept weights), **Summary** and **Current tuning**. Click **Train** to fit the model. If training fails, a **Training failed** box shows the error message.
 
 ::: callout-note
-The predictors are passed to `caret::train` as they are, without centring or scaling. Models based on distances or on weighted sums of the predictors, such as `knn` and `nnet`, are sensitive to the units of the variables. Standardize X first with [Transformations](#transformations) when the variables are on different scales.
+The predictors are passed to `caret::train` as they are, without centring or scaling. Whether this matters depends on the model:
+
+-   **Standardize X first** (Transformations → **Scale** with **Center**) for models based on distances or on weighted sums of the predictors: `knn`, `nnet`, `avNNet`, `monmlp`, `mlpML`, `dnn` and `xyf`. Otherwise, a variable measured in large units (e.g. depth in m) dominates one measured in small units (e.g. organic carbon in %).
+-   **Not needed**: tree-based models (`rf`, `gbm`, `cforest`, `rpart`, `evtree`) and `nb`, which do not depend on the units; `svmLinear`, `svmRadial`, `svmRadialCost` and `gaussprRadial`, which standardize internally (kernlab); and `pcaNNet`, which standardizes before its PCA. For `glm`, scaling changes only the size of the coefficients, which then become comparable.
+
+Scale uses the mean and standard deviation of all the observations, including the test ones (see [Partition before pre-processing](#pre-processing)); with a reasonable training set, the effect on the results is small.
 :::
 
 #### Tuning {.unnumbered}
@@ -3345,7 +3465,7 @@ Hyperparameters are settings of the algorithm that are not learned from the data
 
 : Tuning search
 
-**Current tuning** shows the number of combinations (**Nº Interactions:**, not counting resamples) and the grid. Training time grows roughly with this number times the number of resamples. With **random** search the combinations are only drawn when training starts, so the box shows a note instead of the grid. The tested combinations are shown in **2. Results**.
+**Current tuning** shows the number of combinations (**Nº Combinations:**, not counting resamples) and the grid. Training time grows roughly with this number times the number of resamples. With **random** search the combinations are only drawn when training starts, so the box shows a note instead of the grid. The tested combinations are shown in **2. Results**.
 
 #### Model parameters {.unnumbered}
 
@@ -3381,6 +3501,18 @@ The **Validation** box sets how the performance of each tuning combination is es
 | **Spatiotemporal block CV** | Folds that combine spatial blocks and time blocks. See [Spatiotemporal block CV](#spatiotemporal-block-cv). |
 
 : Validation methods
+
+**Which method?**
+
+| Your data | Method |
+|----|----|
+| Independent observations (e.g. sites far apart relative to the scale of the processes) | **Repeated Cross-Validation**, e.g. 5 or 10 folds and 3 to 5 repeats. |
+| Very few observations (fewer than about 30) | **Leave one out**, or repeated CV with more repeats; all estimates are uncertain with so few data. |
+| Many tuning combinations or slow models | **Adaptive CV**, which drops poor combinations early. |
+| Nearby observations are similar (spatial autocorrelation: Moran's I, correlogram, semivariogram in [Spatial Tools](#spatial-tools)) | **Spatial block CV**, with blocks at least as large as the autocorrelation range. |
+| Time series or repeated sampling, especially to forecast | **Temporal block CV** (prequential to train only on the past). |
+| The same sites sampled at several dates | **Spatiotemporal block CV**. |
+
 
 The first five methods ignore where and when the observations were taken: Leave one out tests each observation in turn and the others draw the folds at random (Fig. S8.6.1); the block methods are shown in Figs. S8.6.2, S8.6.3 and S8.6.5.
 
@@ -3462,7 +3594,7 @@ Groups the observations into blocks of time and uses whole blocks for testing. T
 | **Time source:** | **Temporal-Attribute** (default when the X Datalist has one) or **Numeric-Attribute**. Use the Numeric-Attribute when the time column is also a predictor, and the Temporal-Attribute when it should only define the folds. |
 | **Time variable:** | Column that defines the temporal order. With the Temporal-Attribute, the full date column is selected by default; a warning appears if the selected column is only a part of the date (e.g. day or month), because ordering by it is not chronological. |
 | **Temporal block definition:** | **Fixed time units** (Temporal-Attribute with dates only), **Observed time levels**, or **Blocks from Factor-Attribute** (when the X Datalist has factors). |
-| **Block width** and **Block unit** | Fixed time units: blocks of calendar units (**Day**, **Week**, **Month**, **Quarter**, **Year**). The default unit is estimated from the median interval between sampling dates. Units without observations do not form blocks. |
+| **Block width** and **Block unit** | Fixed time units: blocks of calendar units (**Day**, **Week**, starting on Monday, **Month**, **Quarter**, **Year**). The default unit is estimated from the median interval between sampling dates. Units without observations do not form blocks. |
 | **Temporal resolution (blocks)** | Observed time levels: the ordered time values are cut into this number of blocks with the same number of time levels (default 5). |
 | **Temporal block size** | Observed time levels (optional): number of time levels per block; overrides the resolution. |
 | **Block column** | Blocks from Factor-Attribute: a column of blocks, e.g. `tcv_block` saved from another scheme. Blocks are ordered by the numbers in their names (T1, T2... T10). |
@@ -3584,6 +3716,41 @@ Choosing among many subsets with the same data overestimates how good the chosen
 
 Click **RUN >>**. The **Results** box prints the result or any of its components, **Performance plot** shows the performance across generations and **Fit plot** shows the final random forest. **Create Datalist** creates a Datalist with the selected predictors only.
 
+### Reading model performance {#reading-model-performance}
+
+A model is useful if it predicts observations it has **not** seen. A flexible model can reproduce the training data almost perfectly and still predict new data badly (**overfitting**); a rigid model misses real patterns (**underfitting**). The hyperparameters set this flexibility, and they are chosen by resampling ([Validation](#validation)).
+
+![Fig. S8.6.6 - k-nearest neighbours on a toy two-class problem. (a) The training error keeps decreasing as the model becomes more flexible (small k), while the cross-validated error has a minimum. (b-d) Decision regions of an overfitted, a well-tuned and an underfitted model.](images/sl-overview.png){width="820"}
+
+#### Three estimates, three meanings {.unnumbered}
+
+| Estimate | Where in iMESc | What it measures | Use it to |
+|---|---|---|---|
+| **Training** | **2.2. Performance → Metrics** (final model on the training data); **2.3. Confusion matrix** with **finalModel** | How well the model reproduces the data it was fitted on. Always optimistic, except the out-of-bag values of random forests. | Detect overfitting: compare it with the resampling estimate. Never report it as the performance of the model. |
+| **Resampling** | **2.1. Summary**, **2.2. Performance** (mean over the validation folds), **Compare Models** | Performance on the observations left out of each fit. It chose the hyperparameters, so it is slightly optimistic for the selected model. | Choose and compare models. With autocorrelated data, use spatial or temporal [block CV](#validation), otherwise it is optimistic too. |
+| **Test** | **3. Predict** on the test level of the **Partition** | Performance on observations that were never used, neither for fitting nor for tuning. | Report the final performance, once, after the model has been chosen. |
+
+A large gap between training and resampling means overfitting: choose a less flexible setting or a simpler model. A test performance much worse than the resampling performance usually means that the resampling was optimistic (autocorrelation, pre-processing with all the data, SMOTE rows in the folds) or that the test set differs from the training set.
+
+#### Regression metrics {.unnumbered}
+
+-   **RMSE** (root mean squared error) and **MAE** (mean absolute error) are in the units of Y; lower is better. RMSE weights large errors more, so RMSE much larger than MAE indicates a few large errors.
+-   **R²** in caret is the squared correlation between observed and predicted values; higher is better. It ignores bias: predictions that are all 20% too high can have R² = 1. Always look at the observed × predicted plot.
+-   **Bias** (in **By Fold**) is the mean of predicted − observed: positive values mean overestimation.
+-   **Baseline**: a model that always predicts the mean of Y has an RMSE close to the standard deviation of Y. An RMSE not clearly below this value means that the predictors add little.
+
+#### Classification metrics {.unnumbered}
+
+-   **Accuracy** is the proportion of correct predictions. Compare it with the **No Information Rate** (the proportion of the most frequent class, printed with the confusion matrix): with 80% of the observations in one class, 80% accuracy is reached by always predicting that class.
+-   **Kappa** corrects the accuracy for the agreement expected by chance: 0 is no better than chance and 1 is perfect. As a rough guide, values below 0.4 are weak and values above 0.6 are good.
+-   **Balanced accuracy** (in **By Fold** and in the confusion matrix statistics) is the mean of the sensitivity and specificity, and is preferable with unbalanced classes.
+-   **Sensitivity** (recall) of a class is the proportion of its observations that were predicted correctly; **specificity** is the proportion of the other observations that were not predicted as that class.
+-   **Confusion matrix**: the diagonal holds the correct predictions; each off-diagonal cell shows which class was predicted for observations of another class. Confusions between neighbouring classes (e.g. adjacent depth zones) are less serious than confusions between distant ones.
+
+::: callout-tip
+**Checklist for a trained model:** (1) the resampling performance is clearly better than the baseline (mean of Y, or the No Information Rate); (2) training and resampling performances are not far apart; (3) the performance is similar among folds (**By Fold**); (4) the errors have no spatial or temporal pattern (**2.2.8 Spatial**, [Predict](#predict)); (5) the important variables make ecological sense ([Importance](#results)).
+:::
+
 ### Results
 
 The **2. Results** tab shows the model selected in **Custom Name** (the newly trained model is called **new model** until it is saved).
@@ -3639,6 +3806,14 @@ Click **RUN** (with **+ Seed:** for reproducibility). The sub-tab **4.1. Feature
 
 Shows the marginal effect of two predictors on the prediction, averaging over the other predictors (Friedman, 2001), computed with `pdp::partial` (Greenwell, 2017). **Use:** **Custom Variables** (choose **Variable 1** and **Variable 2**) or **Interaction Frame** (one of the interactions found in the randomForestExplainer tab, for random forests). For classification, **+ Class** selects the class(es) whose probability is shown. **Grid resolution** sets the number of values of each variable (default 8). Click **RUN >>**: the **Biplot** shows the effect as a coloured surface, the **Table** lists the values, and **Create Datalist** saves them as a new Datalist.
 
+::: callout-tip
+**How to read a partial dependence plot**
+
+-   The colours show the average prediction (or class probability) for each combination of the two variables, with the other predictors kept as observed.
+-   Colours changing along one axis only: that variable has an effect and the other has little. Bands parallel to neither axis: the two variables interact (the effect of one depends on the value of the other).
+-   The plot also covers combinations of values that do not occur in the data, where the model extrapolates; this is common when the two predictors are correlated. Interpret the regions with observations.
+:::
+
 #### 2.6. GGpairs {.unnumbered}
 
 Scatterplot matrix of the selected **Variables:** and the model predictions, with correlations (**Correlation method:** `none`, `pearson`, `kendall` or `spearman`).
@@ -3692,7 +3867,7 @@ The **3. Predict** tab applies the selected model to new data. Choose the data t
 -   **Training**: the training observations.
 -   **New Data**: any Datalist (**->**) that contains all the predictors of the model.
 
-The numbers of training and predicted observations are shown. Click **RUN>>**; the Datalist to predict must not have missing values. To compute the performance on new data, choose the Datalist with the observed response (a Factor-Attribute column for classification). The results are shown in the tabs:
+The numbers of training and predicted observations are shown. Click **RUN >>**; the Datalist to predict must not have missing values. To compute the performance on new data, choose the Datalist with the observed response (a Factor-Attribute column for classification). The results are shown in the tabs:
 
 -   **3.1. Metrics**: RMSE, R², MAE and MAPE for regression, plus `RMSESD`, `RsquaredSD` and `MAESD`, the standard deviations of the residuals, of the squared residuals and of the absolute residuals (the spread of the errors among observations, not the uncertainty of the metrics); the `caret::multiClassSummary` metrics and the multiclass AUC (`pROC::multiclass.roc`) for classification.
 -   **3.2. Predictions**: the prediction for each observation; download it or click **Create Datalist** to save it as a new Datalist. **Predict all ... models** combines the predictions of several saved models of the same algorithm in one Datalist.
@@ -3718,7 +3893,7 @@ Shows the predictions through time, using **Time column:** from the Temporal-Att
 
 ## ![](images/side15_comp.png){style="max-width: 54px; max-height: 30px" width="40"} Compare Models
 
-![Video S8.9 - Compare Models tutorial](images/module09-compare-models.mp4){style="width: 600px;height: auto" width="400"}
+![Video 11 - Compare Models tutorial](images/module09-compare-models.mp4){style="width: 600px;height: auto" width="400"}
 
 Compares the resampling performance of supervised models saved in the same Datalist, using `caret::resamples`. Models can only be compared when they were validated in the same way. The folds are the same only when the models were trained with the same **Seed** or with the same fixed folds (see the tip below).
 
@@ -3737,7 +3912,7 @@ Compares the resampling performance of supervised models saved in the same Datal
 
 : Compare Models results
 
-The plot tabs have **Plot options** (metrics, fill by model name, model type or Y, palette, sizes and theme); click **RUN>>** to draw the plot. Tables and plots can be downloaded.
+The plot tabs have **Plot options** (metrics, fill by model name, model type or Y, palette, sizes and theme); click **RUN >>** to draw the plot. Tables and plots can be downloaded.
 
 ::: callout-tip
 To compare models fairly, train them on the same X and Y, with the same validation method and the same **Seed**, or with the same folds read from the Factor-Attribute.
@@ -4137,8 +4312,6 @@ Bergmeir, C., & Benítez, J. M. (2012). Neural networks in R using the Stuttgart
 
 Bezdek, J. C., & Hathaway, R. J. (2002). VAT: A tool for visual assessment of (cluster) tendency. In *Proceedings of the 2002 International Joint Conference on Neural Networks (IJCNN'02)* (Vol. 3, pp. 2225–2230). IEEE. <https://doi.org/10.1109/IJCNN.2002.1007487>
 
-Blanchet, F. G., Legendre, P., & Borcard, D. (2008). FORWARD SELECTION OF EXPLANATORY VARIABLES. *Ecology*, *89*(9), 2623--2632. <https://doi.org/10.1890/07-0986.1>
-
 Boelaert, J., Ollion, E., & Sodoge, J. (2022). *aweSOM: Interactive self-organizing maps* (R package version 1.3). <https://doi.org/10.32614/CRAN.package.aweSOM>
 
 Box, G. E. P., & Cox, D. R. (1964). An analysis of transformations. *Journal of the Royal Statistical Society: Series B (Methodological), 26*(2), 211–252. <https://doi.org/10.1111/j.2517-6161.1964.tb00553.x>
@@ -4152,8 +4325,6 @@ Brown, M. B., & Forsythe, A. B. (1974). Robust tests for the equality of varianc
 Campello, R. J. G. B., Moulavi, D., & Sander, J. (2013). Density-based clustering based on hierarchical density estimates. In *Advances in Knowledge Discovery and Data Mining (PAKDD 2013)*, Lecture Notes in Computer Science 7819 (pp. 160–172). Springer. <https://doi.org/10.1007/978-3-642-37456-2_14>
 
 Campello, R. J. G. B., Moulavi, D., Zimek, A., & Sander, J. (2015). Hierarchical density estimates for data clustering, visualization, and outlier detection. *ACM Transactions on Knowledge Discovery from Data*, *10*(1), 5. <https://doi.org/10.1145/2733381>
-
-Cervantes, J., Garcia-Lamont, F., Rodríguez-Mazahua, L., & Lopez, A. (2020). A comprehensive survey on support vector machine classification: Applications, challenges and trends. *Neurocomputing*, *408*, 189--215. <https://doi.org/10.1016/j.neucom.2019.10.118>
 
 Chawla, N. V., Bowyer, K. W., Hall, L. O., & Kegelmeyer, W. P. (2002). SMOTE: Synthetic minority over-sampling technique. *Journal of Artificial Intelligence Research*, *16*, 321–357. <https://doi.org/10.1613/jair.953>
 
@@ -4173,15 +4344,13 @@ Cornfield, J., & Tukey, J. W. (1956). Average values of mean squares in factoria
 
 Corte, G. N., Checon, H. H., Fonseca, G., Vieira, D. C., Gallucci, F., Domenico, M. Di, & Amaral, A. C. Z. (2017). Cross-taxon congruence in benthic communities: Searching for surrogates in marine sediments. *Ecological Indicators*, *78*, 173--182. <https://doi.org/10.1016/j.ecolind.2017.03.031>
 
-Cortes, C., & Vapnik, V. (1995). Support-vector networks. *Machine Learning*, *20*(3), 273--297.
-
 De Cáceres, M., & Legendre, P. (2009). Associations between species and groups of sites: indices and statistical inference. *Ecology*, 90(12), 3566–3574. <https://doi.org/10.1890/08-1823.1>
 
 Dolédec, S., Chessel, D., & Gimaret-Carpentier, C. (2000). Niche separation in community analysis: A new method. *Ecology*, *81*(10), 2914–2927. <https://doi.org/10.1890/0012-9658(2000)081[2914:NSICAA]2.0.CO;2>
 
 Dray, S., & Dufour, A.-B. (2007). The ade4 package: implementing the duality diagram for ecologists. *Journal of Statistical Software*, 22(4), 1–20. <https://doi.org/10.18637/jss.v022.i04>
 
-Duda, R. O., Hart, P. E., & Stork, D. G. (2012). *Pattern classification* (2nd ed.). John Wiley \\& Sons.
+Duda, R. O., Hart, P. E., & Stork, D. G. (2012). *Pattern classification* (2nd ed.). John Wiley & Sons.
 
 Dufrêne, M., & Legendre, P. (1997). Species assemblages and indicator species: The need for a flexible asymmetrical approach. *Ecological Monographs*, *67*(3), 345–366. <https://doi.org/10.1890/0012-9615(1997)067[0345:SAAIST]2.0.CO;2>
 
@@ -4203,10 +4372,6 @@ Greenwell, B. M. (2017). pdp: An R package for constructing partial dependence p
 
 Grubinger, T., Zeileis, A., & Pfeiffer, K.-P. (2014). evtree: Evolutionary learning of globally optimal classification and regression trees in R. *Journal of Statistical Software*, *61*(1), 1–29. <https://doi.org/10.18637/jss.v061.i01>
 
-Guo, G., Wang, H., Bell, D., Bi, Y., & Greer, K. (2003). *KNN Model-Based Approach in Classification* (pp. 986--996). <https://doi.org/10.1007/978-3-540-39964-3_62>
-
-Gupta, B., Rawat, A., Jain, A., Arora, A., & Dhami, N. (2017). Analysis of Various Decision Tree Algorithms for Classification in Data Mining. *International Journal of Computer Applications*, *163*(8), 15--19. <https://doi.org/10.5120/ijca2017913660>
-
 Han, H., Wang, W.-Y., & Mao, B.-H. (2005). Borderline-SMOTE: A new over-sampling method in imbalanced data sets learning. In *Advances in Intelligent Computing (ICIC 2005)*, Lecture Notes in Computer Science 3644 (pp. 878–887). Springer. <https://doi.org/10.1007/11538059_91>
 
 Hartigan, J. A., & Wong, M. A. (1979). Algorithm AS 136: A K-means clustering algorithm. *Journal of the Royal Statistical Society, Series C (Applied Statistics)*, *28*(1), 100–108. <https://doi.org/10.2307/2346830>
@@ -4223,8 +4388,6 @@ Iglewicz, B., & Hoaglin, D. C. (1993). *How to detect and handle outliers*. ASQC
 
 Jackson, D. A. (1993). Stopping rules in principal components analysis: A comparison of heuristical and statistical approaches. *Ecology*, *74*(8), 2204–2214. <https://doi.org/10.2307/1939574>
 
-Kalcheva, N., Todorova, M., & Marinova, G. (2020). *NAIVE BAYES CLASSIFIER, DECISION TREE AND ADABOOST ENSEMBLE ALGORITHM -- ADVANTAGES AND DISADVANTAGES*. 153--157. <https://doi.org/10.31410/ERAZ.2020.153>
-
 Karatzoglou, A., Smola, A., Hornik, K., & Zeileis, A. (2004). kernlab – An S4 package for kernel methods in R. *Journal of Statistical Software*, *11*(9), 1–20. <https://doi.org/10.18637/jss.v011.i09>
 
 Kaufman, L., & Rousseeuw, P. J. (1990). *Finding groups in data: An introduction to cluster analysis*. John Wiley & Sons. <https://doi.org/10.1002/9780470316801>
@@ -4238,8 +4401,6 @@ Kuhn, M. (2008). Building Predictive Models in R Using the caret Package. *Journ
 Kuhn, M. (2014). Futility analysis in the cross-validation of machine learning models. *arXiv:1405.6974*. <https://arxiv.org/abs/1405.6974>
 
 Lang, B. (2005). Monotonic multi-layer perceptron networks as universal approximators. In *Artificial Neural Networks: Formal Models and Their Applications – ICANN 2005*, Lecture Notes in Computer Science 3697 (pp. 31–37). Springer.
-
-Legendre, P., & Anderson, M. (1999). Distance-based redundancy analysis: testing multispecies responses in multifactorial ecological experiments. *Ecological Monographs*, *69*(1), 1--24. <https://doi.org/10.1890/0012-9615(1999)069[0001:DBRATM]2.0.CO;2>
 
 Legendre, P., & Gallagher, E. D. (2001). Ecologically meaningful transformations for ordination of species data. *Oecologia, 129*(2), 271–280. <https://doi.org/10.1007/s004420100716>
 
@@ -4270,8 +4431,6 @@ Nelder, J. A., & Wedderburn, R. W. M. (1972). Generalized linear models. *Journa
 Pearson, K. (1895). Note on regression and inheritance in the case of two parents. *Proceedings of the Royal Society of London*, *58*, 240–242.
 
 Pearson, K. (1901). LIII. On lines and planes of closest fit to systems of points in space. *Philosophical Magazine Series 1*, *2*, 559--572. <https://api.semanticscholar.org/CorpusID:125037489>
-
-Pearson, K. (1920). Notes on the History of Correlation. *Biometrika*, *13*, 25--45.
 
 Pebesma, E. J. (2004). Multivariable geostatistics in S: The gstat package. *Computers & Geosciences*, *30*(7), 683–691. <https://doi.org/10.1016/j.cageo.2004.03.012>
 
@@ -4328,7 +4487,5 @@ Vieira, D. C., Paula, F. S., Yaginuma, L. E., & Fonseca, G. (2025). iMESc – an
 Vincent, P., Larochelle, H., Lajoie, I., Bengio, Y., & Manzagol, P.-A. (2010). Stacked denoising autoencoders: Learning useful representations in a deep network with a local denoising criterion. *Journal of Machine Learning Research*, *11*, 3371–3408.
 
 Wehrens, R., & Kruisselbrink, J. (2018). Flexible self-organizing maps in kohonen 3.0. *Journal of Statistical Software*, *87*(7), 1–18. <https://doi.org/10.18637/jss.v087.i07>
-
-Yao, M., Zhu, Y., Li, J., Wei, H., & He, P. (2019). Research on Predicting Line Loss Rate in Low Voltage Distribution Network Based on Gradient Boosting Decision Tree. *Energies*, *12*(13), 2522. <https://doi.org/10.3390/en12132522>
 
 Yeo, I.-K., & Johnson, R. A. (2000). A new family of power transformations to improve normality or symmetry. *Biometrika, 87*(4), 954–959. <https://doi.org/10.1093/biomet/87.4.954>

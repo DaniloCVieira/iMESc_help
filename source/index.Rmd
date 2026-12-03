@@ -818,7 +818,7 @@ Creates the shapes of a Datalist from shapefiles: **Base-Shape**, **Layer-Shape*
 
 | Option | Description |
 |----|----|
-| **Simplify:** | Tolerance used to simplify the geometries shown in the plot, for faster drawing. |
+| **Simplify:** | Tolerance used to simplify the geometries shown in the plot, for faster drawing: in metres for longitude/latitude shapes, in the units of the CRS otherwise (default: 0.05% of the diagonal of the shape extent). |
 | **Filter by:** | A column of the shapefile attribute table; then choose one of its values to keep only those features. |
 | **Crop to:** | Crops the new shape to the bounding rectangle of the chosen shapes (shapes of the Datalist or the **New Shape**), drawn as a dashed red rectangle. With **Custom**, the crop area is the area shown in the plot: zoom the plot to set it. |
 | **Show:** | Shapes drawn together in the plot. |
@@ -1036,7 +1036,8 @@ With longitude and latitude in decimal degrees, the distances, the **Radius** an
 | **Space-time lag** | **Lag basis**: **Observed time levels** (default) or **Real time interval**; **Temporal lags** (1); **Match tolerance** (0, real interval only); **Neighbors** (k nearest, 5, or radius); **Summaries**: **Mean** (default), **Median**, **SD** | `var_st_lag1_mean`, `var_st_interval30_mean`, ... |
 | **Distance** | **Types**: **Nearest-neighbor distance**, **Distance to centroid** (both by default) | `coords_nearest_dist`, `coords_centroid_dist` |
 
--   **Spatial context** summarizes the values of the k nearest neighbours, or of all neighbours within the radius. With **Same time**, only neighbours with the same value in the temporal column are used.
+-   **Nearest** and the **k nearest** neighbours count distinct locations: a site sampled at several dates (or with replicates) counts once. **Nearest** returns the value at the site of the chosen rank (the mean of its observations when it has several) and the distance to it; it is empty when there are fewer other sites than the rank.
+-   **Spatial context** summarizes the values of the observations at the k nearest sites, or of all neighbours within the radius. With **Same time**, only neighbours with the same value in the temporal column are used.
 -   **Local anomaly** is the current value minus the mean or median of its neighbourhood (neighbours at other locations, at any time).
 -   **Space-time lag** summarizes the neighbours observed at an earlier time. With **Observed time levels**, lag 1 is the previous time value present in the Datalist (the distinct values of the temporal column, sorted). With **Real time interval**, the lag is subtracted from the time value itself and the neighbours at that target time (± **Match tolerance**) are used: units are days for dates, seconds for date-times and the column's own units for numeric times. The location's own record at the earlier time is included when it exists. Use a temporal column stored as a date, date-time or number, so that its values sort chronologically.
 -   **Distance** uses only the geometry: the distance to the closest observation at another location and the distance to the mean of the coordinates.
@@ -2852,12 +2853,12 @@ The starting codebook is a random sample of `xdim` × `ydim` training observatio
 
 #### Suggested topology\* {#suggested-topology .unnumbered}
 
-The suggested grid follows Vesanto et al. (2000):
+The suggested grid follows Vesanto et al. (2000), as reviewed by Clark et al. (2020):
 
 1.  The number of map units is set by the heuristic $$M=5\sqrt{N}$$ where $N$ is the number of training observations.
-2.  The eigenvalues of the data are computed.
-3.  The ratio between the two sides of the grid is set to the ratio between the two largest eigenvalues.
-4.  The side lengths are scaled so that their product (`xdim` × `ydim`) is as close as possible to $M$.
+2.  A principal component analysis of the scaled training data gives the eigenvalues $\lambda_1 \ge \lambda_2$ of the first two components.
+3.  The ratio between the two sides of the grid is set to $\sqrt{\lambda_1/\lambda_2}$, the ratio of the standard deviations along those components, as in the SOM Toolbox. Elongated data give an elongated grid; data with similar spread in both directions give a nearly square grid.
+4.  The side lengths are scaled so that their product (`xdim` × `ydim`) is as close as possible to $M$, with `xdim` as the longer side.
 
 If the data have problems such as constant columns, the suggestion is disabled and a message is shown under the grid preview.
 
@@ -4147,6 +4148,8 @@ Cervantes, J., Garcia-Lamont, F., Rodríguez-Mazahua, L., & Lopez, A. (2020). A 
 Chawla, N. V., Bowyer, K. W., Hall, L. O., & Kegelmeyer, W. P. (2002). SMOTE: Synthetic minority over-sampling technique. *Journal of Artificial Intelligence Research*, *16*, 321–357. <https://doi.org/10.1613/jair.953>
 
 Checon, H. H., Vieira, D. C., Corte, G. N., Sousa, E. C. P. M., Fonseca, G., & Amaral, A. C. Z. (2018). Defining soft bottom habitats and potential indicator species as tools for monitoring coastal systems: A case study in a subtropical bay. *Ocean & Coastal Management*, *164*, 68--78. <https://doi.org/10.1016/j.ocecoaman.2018.03.035>
+
+Clark, S., Sisson, S. A., & Sharma, A. (2020). Tools for enhancing the application of self-organizing maps in water resources research and engineering. *Advances in Water Resources*, *143*, 103676. <https://doi.org/10.1016/j.advwatres.2020.103676>
 
 Clarke, K. R. (1993). Non-parametric multivariate analyses of changes in community structure. *Australian Journal of Ecology*, *18*(1), 117–143. <https://doi.org/10.1111/j.1442-9993.1993.tb00438.x>
 

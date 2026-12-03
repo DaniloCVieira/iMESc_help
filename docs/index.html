@@ -3253,7 +3253,9 @@ it.</li>
 <tr class="odd">
 <td><strong>Simplify:</strong></td>
 <td>Tolerance used to simplify the geometries shown in the plot, for
-faster drawing.</td>
+faster drawing: in metres for longitude/latitude shapes, in the units of
+the CRS otherwise (default: 0.05% of the diagonal of the shape
+extent).</td>
 </tr>
 <tr class="even">
 <td><strong>Filter by:</strong></td>
@@ -4143,10 +4145,16 @@ only); <strong>Neighbors</strong> (k nearest, 5, or radius);
 </tbody>
 </table>
 <ul>
-<li><strong>Spatial context</strong> summarizes the values of the k
-nearest neighbours, or of all neighbours within the radius. With
-<strong>Same time</strong>, only neighbours with the same value in the
-temporal column are used.</li>
+<li><strong>Nearest</strong> and the <strong>k nearest</strong>
+neighbours count distinct locations: a site sampled at several dates (or
+with replicates) counts once. <strong>Nearest</strong> returns the value
+at the site of the chosen rank (the mean of its observations when it has
+several) and the distance to it; it is empty when there are fewer other
+sites than the rank.</li>
+<li><strong>Spatial context</strong> summarizes the values of the
+observations at the k nearest sites, or of all neighbours within the
+radius. With <strong>Same time</strong>, only neighbours with the same
+value in the temporal column are used.</li>
 <li><strong>Local anomaly</strong> is the current value minus the mean
 or median of its neighbourhood (neighbours at other locations, at any
 time).</li>
@@ -10349,18 +10357,25 @@ map; the model appears as <strong>new som (unsaved)</strong> in
 </div>
 <div id="suggested-topology" class="section level4 unnumbered">
 <h4 class="unnumbered">Suggested topology*</h4>
-<p>The suggested grid follows Vesanto et al. (2000):</p>
+<p>The suggested grid follows Vesanto et al. (2000), as reviewed by
+Clark et al. (2020):</p>
 <ol style="list-style-type: decimal">
 <li>The number of map units is set by the heuristic <span
 class="math display">\[M=5\sqrt{N}\]</span> where <span
 class="math inline">\(N\)</span> is the number of training
 observations.</li>
-<li>The eigenvalues of the data are computed.</li>
-<li>The ratio between the two sides of the grid is set to the ratio
-between the two largest eigenvalues.</li>
+<li>A principal component analysis of the scaled training data gives the
+eigenvalues <span class="math inline">\(\lambda_1 \ge \lambda_2\)</span>
+of the first two components.</li>
+<li>The ratio between the two sides of the grid is set to <span
+class="math inline">\(\sqrt{\lambda_1/\lambda_2}\)</span>, the ratio of
+the standard deviations along those components, as in the SOM Toolbox.
+Elongated data give an elongated grid; data with similar spread in both
+directions give a nearly square grid.</li>
 <li>The side lengths are scaled so that their product (<code>xdim</code>
 × <code>ydim</code>) is as close as possible to <span
-class="math inline">\(M\)</span>.</li>
+class="math inline">\(M\)</span>, with <code>xdim</code> as the longer
+side.</li>
 </ol>
 <p>If the data have problems such as constant columns, the suggestion is
 disabled and a message is shown under the grid preview.</p>
@@ -15194,6 +15209,12 @@ systems: A case study in a subtropical bay. <em>Ocean &amp; Coastal
 Management</em>, <em>164</em>, 68–78. <a
 href="https://doi.org/10.1016/j.ocecoaman.2018.03.035"
 class="uri">https://doi.org/10.1016/j.ocecoaman.2018.03.035</a></p>
+<p>Clark, S., Sisson, S. A., &amp; Sharma, A. (2020). Tools for
+enhancing the application of self-organizing maps in water resources
+research and engineering. <em>Advances in Water Resources</em>,
+<em>143</em>, 103676. <a
+href="https://doi.org/10.1016/j.advwatres.2020.103676"
+class="uri">https://doi.org/10.1016/j.advwatres.2020.103676</a></p>
 <p>Clarke, K. R. (1993). Non-parametric multivariate analyses of changes
 in community structure. <em>Australian Journal of Ecology</em>,
 <em>18</em>(1), 117–143. <a

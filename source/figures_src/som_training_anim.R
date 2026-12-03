@@ -72,8 +72,8 @@ draw<-function(codes,title,sub,x=NULL,bmu=NULL,h=NULL,moved=NULL,seen=NULL,last=
   par(family="sans",col.axis=MUTED,col.lab=MUTED,fg=MUTED)
   # ---- data space
   par(mar=c(2.2,2.2,3.2,0.8))
-  plot(X,pch=16,cex=0.55,col="#c9d1d7",xlab="",ylab="",asp=1,xlim=c(0,8),ylim=c(0.2,8),axes=FALSE)
-  if(!is.null(seen)) points(X[seen,,drop=FALSE],pch=16,cex=0.6,col="#6f7d87")
+  plot(X,pch=16,cex=0.65,col="#98a4ad",xlab="",ylab="",asp=1,xlim=c(0,8),ylim=c(0.2,8),axes=FALSE)
+  if(!is.null(seen)) points(X[seen,,drop=FALSE],pch=16,cex=0.7,col="#2f3d47")
   box(col="#d5dde3")
   mtext("x1",1,0.6,cex=0.8); mtext("x2",2,0.6,cex=0.8)
   mtext("Data space",3,1.6,adj=0,font=2,cex=1.05,col=INK)

@@ -535,14 +535,16 @@
       class="toc-section-number">8.6.1</span> Model setup</a></li>
       <li><a href="#training" id="toc-training"><span
       class="toc-section-number">8.6.2</span> Training</a></li>
+      <li><a href="#validation" id="toc-validation"><span
+      class="toc-section-number">8.6.3</span> Validation</a></li>
       <li><a href="#feature-selection-with-rfga"
       id="toc-feature-selection-with-rfga"><span
-      class="toc-section-number">8.6.3</span> Feature selection with
+      class="toc-section-number">8.6.4</span> Feature selection with
       rfGA</a></li>
       <li><a href="#results-3" id="toc-results-3"><span
-      class="toc-section-number">8.6.4</span> Results</a></li>
+      class="toc-section-number">8.6.5</span> Results</a></li>
       <li><a href="#predict" id="toc-predict"><span
-      class="toc-section-number">8.6.5</span> Predict</a></li>
+      class="toc-section-number">8.6.6</span> Predict</a></li>
       </ul></li>
       <li><a href="#compare-models" id="toc-compare-models"><span
       class="toc-section-number">8.7</span> <img
@@ -713,8 +715,8 @@ algorithm.</p></li>
 </div>
 <p><strong>Contact:</strong> questions, bug reports and suggestions to
 <a href="mailto:imescapp@gmail.com">imescapp@gmail.com</a> (see <a
-href="#layout">what to include in a bug report</a>). Source code: <a
-href="https://github.com/DaniloCVieira/iMESc"
+href="#layout-footer">what to include in a bug report</a>). Source code:
+<a href="https://github.com/DaniloCVieira/iMESc"
 class="uri">https://github.com/DaniloCVieira/iMESc</a>.</p>
 <p><strong>How to cite:</strong> if you use iMESc in your work, please
 cite Vieira, D. C., Paula, F. S., Yaginuma, L. E., &amp; Fonseca, G.
@@ -731,11 +733,13 @@ the simplest.</p>
 <div id="requirements" class="section level2" number="1.1">
 <h2><span class="header-section-number">1.1</span> Requirements</h2>
 <ul>
-<li>A recent version of <a href="https://cran.r-project.org/">R</a> and
-<a href="https://posit.co/download/rstudio-desktop/">RStudio</a> (not
+<li><a href="https://cran.r-project.org/">R</a> 4.1.0 or later and <a
+href="https://posit.co/download/rstudio-desktop/">RStudio</a> (not
 needed with Docker).</li>
-<li>An internet connection on the first launch, when the required R
-packages are installed.</li>
+<li>An internet connection: on the first launch, when the required R
+packages are installed, and, with <a
+href="#option-1-from-github-recommended">Option 1</a>, at every launch,
+since <code>runGitHub</code> downloads the app each time.</li>
 <li>A screen resolution of at least <strong>1377 x 768 pixels</strong>
 (see <a href="#layout">Layout</a>).</li>
 <li>A modern web browser (Chrome, Firefox or Edge). iMESc also runs in
@@ -993,60 +997,67 @@ are:</p>
 <table style="width:99%;">
 <caption>Table S3.1 - iMESc widgets</caption>
 <colgroup>
-<col width="11%" />
-<col width="60%" />
-<col width="27%" />
+<col width="10%" />
+<col width="55%" />
+<col width="24%" />
+<col width="8%" />
 </colgroup>
-<thead>
-<tr class="header">
-<th>Widgets</th>
-<th>Task</th>
-<th></th>
-</tr>
-</thead>
 <tbody>
 <tr class="odd">
-<td>Button</td>
-<td>Performs an action when clicked</td>
-<td><img src="gif/wid_button.gif" width="286" /></td>
+<td rowspan="2"><h1 id="widgets-1">Widgets</h1>
+<p>Button</p></td>
+<td rowspan="2"><h1 id="task">Task</h1>
+<p>Performs an action when clicked</p></td>
+<td rowspan="2">========================================== <img
+src="gif/wid_button.gif" width="286" /></td>
+<td></td>
 </tr>
 <tr class="even">
-<td>Picker/Dropdown</td>
-<td>Allows the user to select only one of a predefined set of mutually
-exclusive options</td>
-<td><img src="gif/wid_picker.gif" width="67" /></td>
+<td></td>
 </tr>
 <tr class="odd">
+<td>Picker/Dropdown</td>
+<td colspan="3">Opens a list of options; some pickers accept one option,
+others several (with a count of the selected ones) | <img
+src="gif/wid_picker.gif" width="67" /></td>
+</tr>
+<tr class="even">
 <td>Checkbox</td>
 <td>Interactive box that can be toggled by the user to indicate an
 affirmative or negative choice</td>
 <td><img src="gif/wid_check.gif" width="49" /></td>
+<td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Checkbox group</td>
 <td>A group of check boxes</td>
 <td><img src="gif/wid_checkgroup.gif" width="115" /></td>
+<td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Radiobuttons</td>
 <td>Allows the user to choose only one of a predefined set of mutually
 exclusive options</td>
 <td><img src="gif/wid_radio.gif" width="366" /></td>
+<td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>File</td>
 <td>A file upload control wizard</td>
 <td><img src="gif/wid_file.gif" width="328" /></td>
+<td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Numeric</td>
 <td>A field to enter numbers</td>
 <td><img src="gif/wid_num.gif" width="90" /></td>
+<td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Text</td>
 <td>A field to enter text</td>
 <td><img src="gif/wid_text.gif" width="110" /></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1072,8 +1083,10 @@ every sheet that describes the same observation.</p>
 <div class="callout-important">
 <p><strong>When uploading a sheet, put a unique ID for each observation
 in the first column.</strong> iMESc removes this column and uses it as
-the row names of the attribute. Decimals must use a dot (e.g. 1/2 =
-0.5); check this before uploading a file.</p>
+the row names of the attribute. The column separator and the decimal
+mark are detected automatically: decimal commas (0,5) are read correctly
+in files separated by semicolons, as Excel saves them in many languages.
+A dot (0.5) is still the safest choice.</p>
 </div>
 <div style="text-align: center">
 <div class="float" id="fig_datalist">
@@ -1867,7 +1880,8 @@ pair plots, pairwise differences)</td>
 </tr>
 <tr class="even">
 <td>Data partition</td>
-<td>Random or stratified partition into training and test sets</td>
+<td>Random or balanced (by class) partition into training and test
+sets</td>
 <td>-</td>
 <td>caret</td>
 <td>Kuhn (2008)</td>
@@ -2524,8 +2538,10 @@ HH:MM:SS), <strong>Year</strong>, <strong>Month</strong>,
 <tr class="even">
 <td><strong>Format:</strong></td>
 <td><strong>Auto / already formatted</strong>, YYYY-MM-DD, DD/MM/YYYY,
-DD-MM-YYYY, MM/DD/YYYY, YYYY/MM/DD, the same date formats followed by
-HH:MM:SS, HH:MM:SS, HH:MM, or <strong>Custom</strong>.</td>
+DD-MM-YYYY, MM/DD/YYYY, YYYY/MM/DD, YYYY-MM-DD HH:MM:SS, DD/MM/YYYY
+HH:MM:SS, DD-MM-YYYY HH:MM:SS, YYYY/MM/DD HH:MM:SS, HH:MM:SS, HH:MM, or
+<strong>Custom</strong> (e.g. <code>%m/%d/%Y %H:%M:%S</code> for
+month-first date-times).</td>
 </tr>
 <tr class="odd">
 <td><strong>Custom format:</strong></td>
@@ -2535,6 +2551,10 @@ codes, as in <code>strptime</code> (e.g. <code>%d/%m/%Y</code>,
 </tr>
 </tbody>
 </table>
+<p>When every value fits both DD/MM/YYYY and MM/DD/YYYY (all the day and
+month numbers are 12 or less), the values alone cannot tell the two
+apart and iMESc suggests <strong>DD/MM/YYYY</strong>: choose
+<strong>MM/DD/YYYY</strong> if your dates are written month first.</p>
 <p>Below the cards, iMESc reports “Time settings look valid.” or, for
 each column, how many values became NA with the chosen settings. The
 Datalist cannot be inserted when a column cannot be converted at all.
@@ -2553,7 +2573,8 @@ in all the files of a Datalist.</li>
 <li>Use unique column names; avoid blank spaces, special symbols and
 names that begin with a number. R is case-sensitive: “name”, “Name” and
 “NAME” are different.</li>
-<li>Use dots as decimal separators (0.5, not 0,5).</li>
+<li>Prefer dots as decimal separators (0.5). Decimal commas (0,5) are
+read only when the columns are separated by semicolons.</li>
 <li>Leave missing values empty or write NA; avoid blank rows and
 columns.</li>
 <li>Write dates in an unambiguous format, preferably YYYY-MM-DD.</li>
@@ -2889,12 +2910,9 @@ Attributes</h3>
 <video src="images/options-exchange-factors-variables.mp4"
 style="width: 600px;height: auto" width="400" controls=""><a
 href="images/options-exchange-factors-variables.mp4">Video S7.2.3 -
-Exchange Attributes tutorial (recorded with an earlier version of the
-interface, when the tool was called Exchange Factors/Variables; some
-options differ)</a></video>
-<div class="figcaption">Video S7.2.3 - Exchange Attributes tutorial
-(recorded with an earlier version of the interface, when the tool was
-called Exchange Factors/Variables; some options differ)</div>
+Exchange Attributes tutorial</a></video>
+<div class="figcaption">Video S7.2.3 - Exchange Attributes
+tutorial</div>
 </div>
 <p>Copies, moves or converts columns between the Numeric-, Factor-,
 Coords- and Temporal-Attributes, within a Datalist or between Datalists.
@@ -3036,9 +3054,9 @@ without the <strong>Keep as imported</strong> option.</li>
 <li><strong>Temporal → Numeric</strong>: dates become days since
 1970-01-01, date-times become seconds since 1970-01-01 (UTC), and HH:MM
 or HH:MM:SS become decimal hours. Text values are converted only from
-unambiguous formats (YYYY-MM-DD, YYYY-MM-DD HH:MM<span
-class="math display">\[:SS\]</span>, YYYY-MM); values that cannot be
-converted become NA and a warning lists them.</li>
+unambiguous formats (YYYY-MM-DD, YYYY-MM-DD HH:MM, YYYY-MM-DD HH:MM:SS,
+YYYY-MM); values that cannot be converted become NA and a warning lists
+them.</li>
 </ul>
 <p>Click <strong>Next &gt;</strong> to see the original and the new data
 side by side, and <strong>Confirm</strong> to apply the exchange. A
@@ -3193,9 +3211,14 @@ variables and variables become observations. Choose the
 <strong>Datalist</strong> and click <strong>Apply</strong>; the
 <strong>Save changes</strong> dialog saves the result as a new Datalist
 (default name <code>Transpose</code>, or a variant not yet in use; a
-name that already exists is refused). The Numeric- and Factor-Attributes
-are transposed; the Coords- and Temporal-Attributes describe the
-original rows, cannot be transposed and are removed, with a warning.</p>
+name that already exists is refused). The Numeric-Attribute is
+transposed. The Factor-, Coords- and Temporal-Attributes describe the
+original rows, which are now columns: the Coords- and
+Temporal-Attributes are removed, and the Factor-Attribute is replaced by
+a single <code>id</code> column with the new row names, with a warning.
+Add new factors with <a href="#replace-attributes">Replace
+Attributes</a>. Typical use: a species × stations sheet entered with the
+species as rows.</p>
 </div>
 <div id="shp-toolbox" class="section level3" number="7.2.8">
 <h3><span class="header-section-number">7.2.8</span> SHP toolbox</h3>
@@ -3586,9 +3609,12 @@ January has no past (NA), February starts from the first observed value
 \times 1.20 = 1.29\)</span>. The most recent month weighs 30%, the one
 before 21%, then 15%, and so on; the value of the month itself is never
 used, so the bloom of April only appears in May.</li>
-<li>Features that look at the past have NA at the <strong>start</strong>
-of the series (no history yet); only <strong>Lead</strong>, which looks
-at the future, has NA at the <strong>end</strong>.</li>
+<li>Lags, LED and differences have NA at the <strong>start</strong> of
+the series (no history yet), as do the first values of the features
+computed with <strong>Past values only</strong>; rolling windows and
+Cumulative start with partial windows (below). Only
+<strong>Lead</strong>, which looks at the future, has NA at the
+<strong>end</strong>.</li>
 <li><code>chl_roll3_mean</code> of April (2.80) includes April’s own
 value (4.10): as a predictor of chlorophyll it carries part of the
 answer. With <strong>Past values only</strong>, April receives 1.83, the
@@ -4528,8 +4554,14 @@ use them only to train a model. Create them from the <strong>training
 observations only</strong> (e.g. <a href="#data-partition">partition</a>
 the data and <a href="#filter-observations">filter</a> the training rows
 first): synthetic rows built from test observations, or evaluated in the
-test set or in cross-validation folds, make the validation
-optimistic.</p>
+test set or in cross-validation folds, make the validation optimistic.
+The Supervised Algorithms do not separate synthetic from original rows
+(<code>SMOTE_source</code>) in the validation folds, so the resampling
+performance of a model trained on a SMOTE Datalist is optimistic. A safe
+workflow: <a href="#data-partition">partition</a> the data; keep the
+training rows in a new Datalist; apply SMOTE to it; train the model; and
+judge it by its performance on the untouched test rows (<strong>3.
+Predict</strong>), not by the resampling.</p>
 </div>
 <div id="setup-3" class="section level4" number="7.2.13.1">
 <h4><span class="header-section-number">7.2.13.1</span> Setup</h4>
@@ -5721,8 +5753,15 @@ all observations) is less than the given percentage of the total of the
 Numeric-Attribute (default 0.1%). Useful to exclude variables with a low
 overall contribution.</li>
 <li><strong>Freq&lt;</strong>: removes variables present (non-zero) in
-no more than the given percentage of the observations (default 0.1%).
-Useful to exclude rarely occurring variables.</li>
+no more than round(n × percentage / 100) observations, where n is the
+number of observations. For example, 5% of 40 observations removes the
+variables present in 2 observations or fewer. With the default 0.1% and
+fewer than 500 observations, the limit rounds to 0 and only the all-zero
+variables are removed: raise the percentage to remove rare variables.
+Useful to exclude rarely occurring variables; removing rare species
+before computing <a href="#bio-diversity-indices">diversity indices</a>
+lowers the richness and the estimators based on rare species
+(e.g. Chao1).</li>
 <li><strong>Singletons</strong>: removes variables present (non-zero) in
 only one observation. Requires count data (non-negative values); with
 negative values, a message is shown instead of the list of
@@ -5893,7 +5932,8 @@ class="math inline">\(\log(x+1)\)</span>.</td>
 </tr>
 <tr class="odd">
 <td><strong>Total</strong></td>
-<td>Divides by the row (observation) total.</td>
+<td>Divides by the row (observation) total, computed over the selected
+columns only (also for Hellinger and Chi.square).</td>
 <td><code>vegan::decostand</code></td>
 </tr>
 <tr class="even">
@@ -5950,8 +5990,10 @@ class="math inline">\(\log_{10}(x+1)\)</span>.</td>
 </tr>
 <tr class="odd">
 <td><strong>BoxCox</strong></td>
-<td>Box-Cox power transformation (Box &amp; Cox, 1964), for non-negative
-data: makes skewed distributions closer to normal.</td>
+<td>Box-Cox power transformation (Box &amp; Cox, 1964), estimated for
+each column: makes skewed distributions closer to normal. Requires
+strictly positive values: columns with zeros or negative values are left
+unchanged (use <strong>YeoJohnson</strong> for them).</td>
 <td><code>caret::preProcess</code></td>
 </tr>
 <tr class="even">
@@ -7100,8 +7142,9 @@ the column means are not zero, a warning appears under
 reflects the variable means rather than the variation among
 observations. Center the data (and, for variables in different units,
 also scale them) in Pre-processing &gt; <a
-href="#transformations">Transformations</a> &gt; <strong>Scale and
-Centering</strong>, then select the resulting Datalist.</p>
+href="#transformations">Transformations</a> &gt; <strong>Scale</strong>
+(with <strong>Center</strong> checked), then select the resulting
+Datalist.</p>
 </div>
 <p>Switch between <strong>Plot</strong> and <strong>Summary</strong> in
 the header of the <strong>Results</strong> box.</p>
@@ -7179,6 +7222,19 @@ not center or scale the data).</p>
 package: the variation of a response Datalist (<strong>Y</strong>)
 constrained by the variables of an explanatory Datalist
 (<strong>X</strong>), fitted as <code>rda(Y ~ ., data = X)</code>.</p>
+<div class="callout-note">
+<p>The RDA in iMESc is descriptive: no permutation test is run, so there
+is no p-value for the model, the axes or the variables. To test the
+effect of a factor on the response variables, use <a
+href="#classic-statistics">PERMANOVA</a> in Classic Statistics; for
+continuous explanatory variables, use <code>vegan::anova.cca</code> in R
+(e.g. with <a href="#run-script">Run Script</a>). Each explanatory
+variable added increases the R² even without a real effect: report the
+adjusted R², which corrects for the number of variables, and avoid many
+or strongly correlated X variables. For species data, a <a
+href="#transformations">Hellinger</a> transformation of Y is usually
+advisable.</p>
+</div>
 <div id="model-setup" class="section level4 unnumbered">
 <h4 class="unnumbered">Model Setup</h4>
 <p>Choose the response Datalist on the left (<strong>Y</strong>) and the
@@ -9034,10 +9090,11 @@ uses all observations. With more than 10,000 observations it is set to
 </tr>
 <tr class="even">
 <td><strong>+ Show Variogram tuning</strong></td>
-<td>Shows <strong>nugget</strong>, <strong>psill</strong>,
-<strong>range</strong> and <strong>kappa</strong> (smoothness of the
-Matern models). The fit fills nugget, psill and range; you can then edit
-them. The kriging model uses the values in these fields.</td>
+<td>Shows <strong>nugget</strong>, <strong>psill</strong> (both in units
+of the variable squared), <strong>range</strong> (km) and
+<strong>kappa</strong> (smoothness of the Matern models). The fit fills
+nugget, psill and range; you can then edit them. The kriging model uses
+the values in these fields.</td>
 </tr>
 </tbody>
 </table>
@@ -9095,8 +9152,8 @@ all).</td>
 </tr>
 <tr class="even">
 <td><strong>maxdist</strong></td>
-<td>Only observations within this distance of the cell are used (empty =
-no limit).</td>
+<td>Only observations within this distance (km) of the cell are used
+(empty = no limit).</td>
 </tr>
 <tr class="odd">
 <td><strong>idp</strong></td>
@@ -10460,14 +10517,17 @@ Lower is better.</td>
 </tr>
 <tr class="even">
 <td><strong>Kaski-Lagus error</strong></td>
-<td>Sum of the mean distance between observations and their BMU and the
-mean distance along the grid between the observations and their
-second-best matching neuron. Lower is better.</td>
+<td>Combines the quantization and the topographic errors: the mean
+distance between the observations and their BMU plus the mean distance
+from the BMU to the second-best matching neuron along the shortest path
+on the grid, summing the codebook distances between neighbouring
+neurons. Lower is better.</td>
 </tr>
 <tr class="odd">
 <td><strong>Neuron utilization</strong> (<code>neu.uti</code>)</td>
 <td>Proportion of neurons that are not the BMU of any observation (empty
-neurons).</td>
+neurons). Despite the name, lower is better: a high value means many
+unused neurons, i.e. a map too large for the data.</td>
 </tr>
 </tbody>
 </table>
@@ -11856,7 +11916,9 @@ tuned.</td>
 <td>Kernel</td>
 <td><code>svmRadialCost</code></td>
 <td>Support Vector Machines with Radial Basis Function Kernel</td>
-<td>SVM with a radial kernel; only <code>C</code> is tuned.</td>
+<td>SVM with a radial kernel; <code>sigma</code> is estimated from the
+data (<code>kernlab::sigest</code>) and only <code>C</code> is
+tuned.</td>
 <td><code>kernlab</code></td>
 </tr>
 <tr class="even">
@@ -11885,15 +11947,16 @@ fine-tuned.</td>
 <td>Neural network</td>
 <td><code>pcaNNet</code></td>
 <td>Neural Networks with Feature Extraction</td>
-<td>Single-hidden-layer network fitted to the principal components of
-X.</td>
+<td>Single-hidden-layer network fitted to the principal components that
+explain 99% of the variance of X.</td>
 <td><code>nnet</code></td>
 </tr>
 <tr class="even">
 <td>Neural network</td>
 <td><code>monmlp</code></td>
 <td>Monotone Multi-Layer Perceptron Neural Network</td>
-<td>Multi-layer perceptron that can enforce monotone relations.</td>
+<td>Ensemble of multi-layer perceptrons; the package can enforce
+monotone relations, but this is not set in iMESc.</td>
 <td><code>monmlp</code></td>
 </tr>
 <tr class="odd">
@@ -12007,7 +12070,8 @@ hold models you want to keep with the same names.</p>
 <p>Training chooses the hyperparameters of the algorithm and fits the
 final model. Each candidate combination of hyperparameter values is
 fitted several times and evaluated on observations left out of each fit,
-as set in the <strong>Validation</strong> box. The combination chosen by
+as set in the <strong>Validation</strong> box (see <a
+href="#validation">Validation</a>). The combination chosen by
 <strong>Select Final</strong> is then refitted on all training
 observations. By default this is the combination with the best mean
 performance: the highest Accuracy for classification, the lowest RMSE
@@ -12126,8 +12190,9 @@ shows:</p>
 <li>the caret tags of the model.</li>
 </ul>
 </div>
-<div id="validation" class="section level4 unnumbered">
-<h4 class="unnumbered">Validation</h4>
+</div>
+<div id="validation" class="section level3" number="8.6.3">
+<h3><span class="header-section-number">8.6.3</span> Validation</h3>
 <p>The <strong>Validation</strong> box sets how the performance of each
 tuning combination is estimated. Part of the training data is held out
 in turn, the model is fitted on the rest and evaluated on the held-out
@@ -12201,9 +12266,10 @@ href="#spatiotemporal-block-cv">Spatiotemporal block CV</a>.</td>
 </tr>
 </tbody>
 </table>
-<p>The first five methods split the observations at random (Fig.
-S8.6.1); the block methods are shown in Figs. S8.6.2, S8.6.3 and
-S8.6.5.</p>
+<p>The first five methods ignore where and when the observations were
+taken: Leave one out tests each observation in turn and the others draw
+the folds at random (Fig. S8.6.1); the block methods are shown in Figs.
+S8.6.2, S8.6.3 and S8.6.5.</p>
 <div style="text-align: center">
 <div class="float" id="fig_validation_resampling">
 <img src="images/validation-resampling-schemes.png" width="820"
@@ -12219,8 +12285,8 @@ resamples.</div>
 <li><strong>Select Final</strong> sets how the final tuning combination
 is chosen: <code>best</code> (best performance), <code>oneSE</code> (the
 simplest combination within one standard error of the best, Breiman et
-al., 1984) or <code>tolerance</code> (the simplest combination within a
-percentage of the best). Click the <strong>?</strong> next to it for
+al., 1984) or <code>tolerance</code> (the simplest combination within
+1.5% of the best). Click the <strong>?</strong> next to it for
 details.</li>
 <li><strong>Seed</strong> fixes the random number generator before
 training, so that random steps (resampling, random search, model
@@ -12284,7 +12350,6 @@ or partition; a notification says so) and when one of the parameters
 used to create it is changed (for spatial schemes, the parameters of
 <strong>Create Spatial Folds</strong>). Selecting other columns of X or
 changing the tuning keeps the scheme.</p>
-</div>
 <div id="spatial-block-cv" class="section level4 unnumbered">
 <h4 class="unnumbered">Spatial block CV</h4>
 <p>Requires the Coords-Attribute in the Training Datalist, with
@@ -12808,8 +12873,8 @@ size</strong>.</p>
 </div>
 </div>
 <div id="feature-selection-with-rfga" class="section level3"
-number="8.6.3">
-<h3><span class="header-section-number">8.6.3</span> Feature selection
+number="8.6.4">
+<h3><span class="header-section-number">8.6.4</span> Feature selection
 with rfGA</h3>
 <p>Feature selection looks for a smaller set of predictors that predicts
 as well as, or better than, the full set. A smaller set gives a simpler
@@ -12886,8 +12951,8 @@ plot</strong> shows the final random forest. <strong>Create
 Datalist</strong> creates a Datalist with the selected predictors
 only.</p>
 </div>
-<div id="results-3" class="section level3" number="8.6.4">
-<h3><span class="header-section-number">8.6.4</span> Results</h3>
+<div id="results-3" class="section level3" number="8.6.5">
+<h3><span class="header-section-number">8.6.5</span> Results</h3>
 <p>The <strong>2. Results</strong> tab shows the model selected in
 <strong>Custom Name</strong> (the newly trained model is called
 <strong>new model</strong> until it is saved).</p>
@@ -12975,13 +13040,16 @@ of each predictor with <code>caret::varImp</code>. <strong>Use
 Model:</strong> uses the importance measure of the model itself,
 available for <code>rf</code>, <code>gbm</code>, <code>glm</code>,
 <code>cforest</code>, <code>avNNet</code>, <code>nnet</code> and
-<code>rpart</code>; otherwise a model-independent measure is used.
-<strong>+ nvars:</strong> sets the number of variables shown. <strong>+
-X</strong> selects the importance column that is ranked and plotted
-(e.g. one class, or <code>MeanDecreaseAccuracy</code> for a random
-forest; the first column by default). For classification, <strong>+
-Multi-Importance</strong> shows the importance for each class, and
-<strong>+ Influence Score</strong> multiplies it by the sign of the
+<code>rpart</code>; otherwise caret uses a model-independent filter that
+ignores the fitted model and scores each predictor alone: the area under
+the ROC curve of the predictor for each class (classification) or the R²
+of a loess fit of the response on the predictor (regression), scaled
+from 0 to 100. <strong>+ nvars:</strong> sets the number of variables
+shown. <strong>+ X</strong> selects the importance column that is ranked
+and plotted (e.g. one class, or <code>MeanDecreaseAccuracy</code> for a
+random forest; the first column by default). For classification,
+<strong>+ Multi-Importance</strong> shows the importance for each class,
+and <strong>+ Influence Score</strong> multiplies it by the sign of the
 correlation between the variable and the class probability, showing
 whether higher values favour or disfavour the class. <strong>Create
 Datalist</strong> creates a Datalist with the top variables.</p>
@@ -13014,6 +13082,15 @@ class="math inline">\(\bar{M}_{perm}\)</span>) and standard deviation
 <strong>+ Sig</strong> (default 0.05) are marked with
 <code>*</code>.</li>
 </ol>
+<div class="callout-important">
+<p>Except for random forests (out-of-bag predictions), the metric is
+computed on the training data, which the model has already seen: an
+overfitted model can show large drops for predictors that do not help on
+new data. The p-value comes from a normal approximation, not from the
+exact permutation distribution. Correlated predictors share their
+importance (shuffling one leaves the information in the other), and
+importance does not mean causation.</p>
+</div>
 <p>Click <strong>RUN</strong> (with <strong>+ Seed:</strong> for
 reproducibility). The sub-tab <strong>4.1. Feature Importance</strong>
 shows the performance decay of each predictor as a boxplot, with
@@ -13192,8 +13269,8 @@ measures, drawn with plotly or ggplot.</li>
 </ul>
 </div>
 </div>
-<div id="predict" class="section level3" number="8.6.5">
-<h3><span class="header-section-number">8.6.5</span> Predict</h3>
+<div id="predict" class="section level3" number="8.6.6">
+<h3><span class="header-section-number">8.6.6</span> Predict</h3>
 <p>The <strong>3. Predict</strong> tab applies the selected model to new
 data. Choose the data to predict:</p>
 <ul>
@@ -13210,8 +13287,11 @@ missing values. To compute the performance on new data, choose the
 Datalist with the observed response (a Factor-Attribute column for
 classification). The results are shown in the tabs:</p>
 <ul>
-<li><strong>3.1. Metrics</strong>: RMSE, R² and MAE (with their standard
-deviations) and MAPE for regression; the
+<li><strong>3.1. Metrics</strong>: RMSE, R², MAE and MAPE for
+regression, plus <code>RMSESD</code>, <code>RsquaredSD</code> and
+<code>MAESD</code>, the standard deviations of the residuals, of the
+squared residuals and of the absolute residuals (the spread of the
+errors among observations, not the uncertainty of the metrics); the
 <code>caret::multiClassSummary</code> metrics and the multiclass AUC
 (<code>pROC::multiclass.roc</code>) for classification.</li>
 <li><strong>3.2. Predictions</strong>: the prediction for each
@@ -13305,14 +13385,16 @@ tutorial</a></video>
 </div>
 <p>Compares the resampling performance of supervised models saved in the
 same Datalist, using <code>caret::resamples</code>. Models can only be
-compared when they were validated in the same way, so that their
-performance is measured on the same folds.</p>
+compared when they were validated in the same way. The folds are the
+same only when the models were trained with the same
+<strong>Seed</strong> or with the same fixed folds (see the tip
+below).</p>
 <ol style="list-style-type: decimal">
 <li>In <strong>Model Group Selection</strong>, choose the
 <strong>Datalist</strong> with saved models. <strong>Available
 comparisons</strong> lists the groups of comparable models: models of
-the same type (classification or regression) with the same resampling
-method, number of folds and repeats.</li>
+the same type (classification or regression) and the same response (Y),
+with the same resampling method, number of folds and repeats.</li>
 <li>In <strong>Model selection</strong>, tick the models to compare (at
 least two).</li>
 <li>Explore the results:</li>
@@ -13358,7 +13440,10 @@ models are paired by resample.</td>
 <td><strong>3.6. Pairwise</strong></td>
 <td>Pairwise differences between models (<code>diff</code>): the upper
 diagonal gives the estimated differences and the lower diagonal the
-p-values of paired t-tests (Bonferroni adjusted).</td>
+p-values of paired t-tests (Bonferroni adjusted). The resamples share
+most of their training observations, so they are not independent and
+these p-values are too small: read them as a guide, together with the
+size of the differences.</td>
 </tr>
 </tbody>
 </table>
@@ -14260,11 +14345,11 @@ Self-Organizing Maps</h2>
 <tbody>
 <tr class="odd">
 <td><code>xdim</code></td>
-<td>Number of rows of the map.</td>
+<td>Number of neurons along the x axis of the map (horizontal).</td>
 </tr>
 <tr class="even">
 <td><code>ydim</code></td>
-<td>Number of columns of the map.</td>
+<td>Number of neurons along the y axis of the map (vertical).</td>
 </tr>
 <tr class="odd">
 <td><code>user.weights</code></td>
@@ -14661,6 +14746,10 @@ class="section level2" number="10.12">
 <h2><span class="header-section-number">10.12</span> svmRadialCost -
 Support Vector Machines with Radial Basis Function Kernel</h2>
 <table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
 <thead>
 <tr class="header">
 <th>Tuning parameter</th>
@@ -14670,7 +14759,8 @@ Support Vector Machines with Radial Basis Function Kernel</h2>
 <tbody>
 <tr class="odd">
 <td><code>C</code></td>
-<td>Cost of constraint violation. <code>sigma</code> is not tuned.</td>
+<td>Cost of constraint violation. <code>sigma</code> is not tuned: it is
+estimated from the data with <code>kernlab::sigest</code>.</td>
 </tr>
 </tbody>
 </table>

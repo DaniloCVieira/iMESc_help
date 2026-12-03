@@ -61,7 +61,7 @@ This guide is organized into the following sections:
 <img id="intro_fig" src="images/intro.jpg" alt="iMESc: clustering, spatial layers, 3D surfaces, self-organizing maps and regression around a globe">
 ::::
 
-**Contact:** questions, bug reports and suggestions to [imescapp\@gmail.com](mailto:imescapp@gmail.com) (see [what to include in a bug report](#layout)). Source code: <https://github.com/DaniloCVieira/iMESc>.
+**Contact:** questions, bug reports and suggestions to [imescapp\@gmail.com](mailto:imescapp@gmail.com) (see [what to include in a bug report](#layout-footer)). Source code: <https://github.com/DaniloCVieira/iMESc>.
 
 **How to cite:** if you use iMESc in your work, please cite Vieira, D. C., Paula, F. S., Yaginuma, L. E., & Fonseca, G. (2025). iMESc – an interactive machine learning app for environmental sciences. *Frontiers in Environmental Science*, *13*, 1533292. <https://doi.org/10.3389/fenvs.2025.1533292>
 
@@ -71,8 +71,8 @@ iMESc runs in R and opens in your web browser. It can be installed in three ways
 
 ## Requirements
 
--   A recent version of [R](https://cran.r-project.org/) and [RStudio](https://posit.co/download/rstudio-desktop/) (not needed with Docker).
--   An internet connection on the first launch, when the required R packages are installed.
+-   [R](https://cran.r-project.org/) 4.1.0 or later and [RStudio](https://posit.co/download/rstudio-desktop/) (not needed with Docker).
+-   An internet connection: on the first launch, when the required R packages are installed, and, with [Option 1](#option-1-from-github-recommended), at every launch, since `runGitHub` downloads the app each time.
 -   A screen resolution of at least **1377 x 768 pixels** (see [Layout](#layout)).
 -   A modern web browser (Chrome, Firefox or Edge). iMESc also runs in the RStudio viewer, but a full browser window gives more space.
 
@@ -206,7 +206,7 @@ The app is built using widgets: web elements that users interact with. The stand
 +=================+===============================================================================================+==========================================+
 | Button          | Performs an action when clicked                                                               | ![](gif/wid_button.gif){width="286"}     |
 +-----------------+-----------------------------------------------------------------------------------------------+------------------------------------------+
-| Picker/Dropdown | Allows the user to select only one of a predefined set of mutually exclusive options          | ![](gif/wid_picker.gif){width="67"}      |
+| Picker/Dropdown | Opens a list of options; some pickers accept one option, others several (with a count of the selected ones) | ![](gif/wid_picker.gif){width="67"}      |
 +-----------------+-----------------------------------------------------------------------------------------------+------------------------------------------+
 | Checkbox        | Interactive box that can be toggled by the user to indicate an affirmative or negative choice | ![](gif/wid_check.gif){width="49"}       |
 +-----------------+-----------------------------------------------------------------------------------------------+------------------------------------------+
@@ -233,7 +233,7 @@ Two other elements appear in all modules:
 iMESc manages data through **Datalists** (Fig. S4.1). A Datalist groups sheets, shapes and trained models that refer to the same set of observations. The sheets are treated internally as R `data.frame` objects, where rows are observations and columns are variables. Observations are matched among attributes, and among Datalists, by their IDs (the row names), so the IDs must be the same in every sheet that describes the same observation.
 
 ::: callout-important
-**When uploading a sheet, put a unique ID for each observation in the first column.** iMESc removes this column and uses it as the row names of the attribute. Decimals must use a dot (e.g. 1/2 = 0.5); check this before uploading a file.
+**When uploading a sheet, put a unique ID for each observation in the first column.** iMESc removes this column and uses it as the row names of the attribute. The column separator and the decimal mark are detected automatically: decimal commas (0,5) are read correctly in files separated by semicolons, as Excel saves them in many languages. A dot (0.5) is still the safest choice.
 :::
 
 ::: {style="text-align: center"}
@@ -378,7 +378,7 @@ The supervised models are trained with the `caret` package (Kuhn, 2008), which c
 | Transformations | Transformations and standardizations (e.g. log, Hellinger) | \- | vegan, base R | \- |
 | Data imputation | `knn`, `bagImpute`, `medianImpute` | \- | caret | Kuhn (2008) |
 | | `pmm`, `rf`, `cart` | \- | mice | \- |
-| Data partition | Random or stratified partition into training and test sets | \- | caret | Kuhn (2008) |
+| Data partition | Random or balanced (by class) partition into training and test sets | \- | caret | Kuhn (2008) |
 | Options \> Temporal Features | Lags, leads, moving-window statistics, changes, anomalies, cumulative values and seasonal terms | \- | iMESc | \- |
 | Options \> Spatio-temporal Features | Nearest-neighbour values, spatial context, local anomalies, space-time lags and distances | \- | iMESc | \- |
 | Options \> Outlier Handling | Robust z (MAD), IQR (Tukey fences), z-score, percentiles, generalized ESD, Hampel filter, Mahalanobis distance (classical and robust) | \- | iMESc | Tukey (1977); Iglewicz & Hoaglin (1993); Rosner (1983) |
@@ -606,8 +606,10 @@ When the new Datalist has a Temporal-Attribute, the **Format Temporal-Attribute*
 | Control | Options |
 |----|----|
 | **Temporal type:** | **Keep as imported**, **Date**, **Date-time**, **Time only** (stored as HH:MM:SS), **Year**, **Month**, **Day** (the last three stored as integers). |
-| **Format:** | **Auto / already formatted**, YYYY-MM-DD, DD/MM/YYYY, DD-MM-YYYY, MM/DD/YYYY, YYYY/MM/DD, the same date formats followed by HH:MM:SS, HH:MM:SS, HH:MM, or **Custom**. |
+| **Format:** | **Auto / already formatted**, YYYY-MM-DD, DD/MM/YYYY, DD-MM-YYYY, MM/DD/YYYY, YYYY/MM/DD, YYYY-MM-DD HH:MM:SS, DD/MM/YYYY HH:MM:SS, DD-MM-YYYY HH:MM:SS, YYYY/MM/DD HH:MM:SS, HH:MM:SS, HH:MM, or **Custom** (e.g. `%m/%d/%Y %H:%M:%S` for month-first date-times). |
 | **Custom format:** | Shown with **Custom**: a format written with R date codes, as in `strptime` (e.g. `%d/%m/%Y`, `%Y-%m-%d %H:%M`). |
+
+When every value fits both DD/MM/YYYY and MM/DD/YYYY (all the day and month numbers are 12 or less), the values alone cannot tell the two apart and iMESc suggests **DD/MM/YYYY**: choose **MM/DD/YYYY** if your dates are written month first.
 
 Below the cards, iMESc reports "Time settings look valid." or, for each column, how many values became NA with the chosen settings. The Datalist cannot be inserted when a column cannot be converted at all. The same page is used when a Temporal-Attribute is replaced ([Replace Attributes](#replace-attributes)) or when columns are sent to it ([Exchange Attributes](#exchange-attributes)).
 
@@ -616,7 +618,7 @@ Below the cards, iMESc reports "Time settings look valid." or, for each column, 
 -   Use the first row for the column names and the first column for the observation IDs, in every file.
 -   Give each observation a unique, non-empty ID, and use the same IDs in all the files of a Datalist.
 -   Use unique column names; avoid blank spaces, special symbols and names that begin with a number. R is case-sensitive: "name", "Name" and "NAME" are different.
--   Use dots as decimal separators (0.5, not 0,5).
+-   Prefer dots as decimal separators (0.5). Decimal commas (0,5) are read only when the columns are separated by semicolons.
 -   Leave missing values empty or write NA; avoid blank rows and columns.
 -   Write dates in an unambiguous format, preferably YYYY-MM-DD.
 
@@ -714,7 +716,7 @@ The Factor-, Coords- and Temporal-Attributes of all selected Datalists are merge
 
 ### Exchange Attributes {#exchange-attributes}
 
-![Video S7.2.3 - Exchange Attributes tutorial (recorded with an earlier version of the interface, when the tool was called Exchange Factors/Variables; some options differ)](images/options-exchange-factors-variables.mp4){style="width: 600px;height: auto" width="400"}
+![Video S7.2.3 - Exchange Attributes tutorial](images/options-exchange-factors-variables.mp4){style="width: 600px;height: auto" width="400"}
 
 Copies, moves or converts columns between the Numeric-, Factor-, Coords- and Temporal-Attributes, within a Datalist or between Datalists. The changes are applied directly to the destination Datalist after confirmation.
 
@@ -749,7 +751,7 @@ The second page depends on the conversion:
     -   **Binary**: one 0/1 column per level, with 1 marking the class of the observation.
     -   **Integer**: one numeric column; drag the levels to order them and type the numeric value of each level (1, 2, 3... by default).
 -   **To Temporal** (from Numeric or Factor): the [Format Temporal-Attribute](#format-temporal-attribute) page, without the **Keep as imported** option.
--   **Temporal → Numeric**: dates become days since 1970-01-01, date-times become seconds since 1970-01-01 (UTC), and HH:MM or HH:MM:SS become decimal hours. Text values are converted only from unambiguous formats (YYYY-MM-DD, YYYY-MM-DD HH:MM\[:SS\], YYYY-MM); values that cannot be converted become NA and a warning lists them.
+-   **Temporal → Numeric**: dates become days since 1970-01-01, date-times become seconds since 1970-01-01 (UTC), and HH:MM or HH:MM:SS become decimal hours. Text values are converted only from unambiguous formats (YYYY-MM-DD, YYYY-MM-DD HH:MM, YYYY-MM-DD HH:MM:SS, YYYY-MM); values that cannot be converted become NA and a warning lists them.
 
 Click **Next \>** to see the original and the new data side by side, and **Confirm** to apply the exchange. A summary of the destination Datalist is then shown.
 
@@ -801,7 +803,7 @@ Renames the models saved in a Datalist. **Datalist:** lists only the Datalists w
 
 ### Transpose Datalist {#transpose-datalist}
 
-Swaps the rows and columns of a Datalist: observations become variables and variables become observations. Choose the **Datalist** and click **Apply**; the **Save changes** dialog saves the result as a new Datalist (default name `Transpose`, or a variant not yet in use; a name that already exists is refused). The Numeric- and Factor-Attributes are transposed; the Coords- and Temporal-Attributes describe the original rows, cannot be transposed and are removed, with a warning.
+Swaps the rows and columns of a Datalist: observations become variables and variables become observations. Choose the **Datalist** and click **Apply**; the **Save changes** dialog saves the result as a new Datalist (default name `Transpose`, or a variant not yet in use; a name that already exists is refused). The Numeric-Attribute is transposed. The Factor-, Coords- and Temporal-Attributes describe the original rows, which are now columns: the Coords- and Temporal-Attributes are removed, and the Factor-Attribute is replaced by a single `id` column with the new row names, with a warning. Add new factors with [Replace Attributes](#replace-attributes). Typical use: a species × stations sheet entered with the species as rows.
 
 ### SHP toolbox {#shp-toolbox}
 
@@ -905,7 +907,7 @@ Monthly chlorophyll-a (`chl`, mg m^-3^) at one station, with a bloom in April. T
 
 -   `chl_lag1` and `chl_lead1` are the series shifted by one observation; the first lag and the last lead are NA.
 -   `chl_led` is a weighted memory of the previous months: $L_t = 0.3\,x_{t-1} + 0.7\,L_{t-1}$. January has no past (NA), February starts from the first observed value (1.20), and March is $0.3 \times 1.50 + 0.7 \times 1.20 = 1.29$. The most recent month weighs 30%, the one before 21%, then 15%, and so on; the value of the month itself is never used, so the bloom of April only appears in May.
--   Features that look at the past have NA at the **start** of the series (no history yet); only **Lead**, which looks at the future, has NA at the **end**.
+-   Lags, LED and differences have NA at the **start** of the series (no history yet), as do the first values of the features computed with **Past values only**; rolling windows and Cumulative start with partial windows (below). Only **Lead**, which looks at the future, has NA at the **end**.
 -   `chl_roll3_mean` of April (2.80) includes April's own value (4.10): as a predictor of chlorophyll it carries part of the answer. With **Past values only**, April receives 1.83, the mean of January to March.
 -   At the start of the series the windows are partial: `chl_roll3_mean` of January is January's value alone.
 -   `chl_lead1` of March is April's value. Used as the response, it lets a model predict next month's chlorophyll from what is known in March.
@@ -1140,7 +1142,7 @@ For the multivariate methods the actions are **Replace the observation values by
 Creates synthetic observations of rare cases. When a class (e.g. a rare habitat, presence of a species) or a range of a response (e.g. very high chlorophyll) is under-represented, a model learns mostly from the common cases and predicts the rare ones poorly. SMOTE adds new rows by interpolating between an observed row and one of its nearest neighbours of the same group; SMOTER does the same inside the rare low and/or high values of a numeric response. The help windows (**?**) next to the title and to several options explain each choice and give the references.
 
 ::: callout-important
-Synthetic rows are not new field samples or satellite observations: use them only to train a model. Create them from the **training observations only** (e.g. [partition](#data-partition) the data and [filter](#filter-observations) the training rows first): synthetic rows built from test observations, or evaluated in the test set or in cross-validation folds, make the validation optimistic.
+Synthetic rows are not new field samples or satellite observations: use them only to train a model. Create them from the **training observations only** (e.g. [partition](#data-partition) the data and [filter](#filter-observations) the training rows first): synthetic rows built from test observations, or evaluated in the test set or in cross-validation folds, make the validation optimistic. The Supervised Algorithms do not separate synthetic from original rows (`SMOTE_source`) in the validation folds, so the resampling performance of a model trained on a SMOTE Datalist is optimistic. A safe workflow: [partition](#data-partition) the data; keep the training rows in a new Datalist; apply SMOTE to it; train the model; and judge it by its performance on the untouched test rows (**3. Predict**), not by the resampling.
 :::
 
 #### Setup
@@ -1471,7 +1473,7 @@ Removes variables (columns) of the Numeric-Attribute of the selected Datalist. A
 #### Value-based removal {.unnumbered}
 
 -   **Abund\<**: removes variables whose total (sum over all observations) is less than the given percentage of the total of the Numeric-Attribute (default 0.1%). Useful to exclude variables with a low overall contribution.
--   **Freq\<**: removes variables present (non-zero) in no more than the given percentage of the observations (default 0.1%). Useful to exclude rarely occurring variables.
+-   **Freq\<**: removes variables present (non-zero) in no more than round(n × percentage / 100) observations, where n is the number of observations. For example, 5% of 40 observations removes the variables present in 2 observations or fewer. With the default 0.1% and fewer than 500 observations, the limit rounds to 0 and only the all-zero variables are removed: raise the percentage to remove rare variables. Useful to exclude rarely occurring variables; removing rare species before computing [diversity indices](#bio-diversity-indices) lowers the richness and the estimators based on rare species (e.g. Chao1).
 -   **Singletons**: removes variables present (non-zero) in only one observation. Requires count data (non-negative values); with negative values, a message is shown instead of the list of variables.
 
 #### Correlation based {.unnumbered}
@@ -1515,7 +1517,7 @@ A message describes the operations applied (e.g. "Data was first log2 transforme
 |----|----|----|
 | **None** | No transformation. | |
 | **log2**, **log10** | $\log_b(x) + 1$ for $x > 0$, with base $b$ = 2 or 10; zeros are left as zeros (Anderson et al., 2006). Higher bases give less weight to quantities and more to presences. This is not $\log(x+1)$. | `vegan::decostand` |
-| **Total** | Divides by the row (observation) total. | `vegan::decostand` |
+| **Total** | Divides by the row (observation) total, computed over the selected columns only (also for Hellinger and Chi.square). | `vegan::decostand` |
 | **Max** | Divides by the column (variable) maximum. | `vegan::decostand` |
 | **Frequency** | Divides by the column total and multiplies by the number of non-zero items, so that the mean of the non-zero entries is one. | `vegan::decostand` |
 | **Range** | Rescales each column to the range 0–1. Constant columns (maximum = minimum) cannot be rescaled and give NaN; a warning below the message lists them. | `vegan::decostand` |
@@ -1525,7 +1527,7 @@ A message describes the operations applied (e.g. "Data was first log2 transforme
 | **Sqrt2** | Square root, $\sqrt{x}$. | base R |
 | **Sqrt4** | Fourth root, $\sqrt[4]{x}$. | base R |
 | **Log2(x+1)**, **Log10(x+1)** | $\log_2(x+1)$ and $\log_{10}(x+1)$. | base R |
-| **BoxCox** | Box-Cox power transformation (Box & Cox, 1964), for non-negative data: makes skewed distributions closer to normal. | `caret::preProcess` |
+| **BoxCox** | Box-Cox power transformation (Box & Cox, 1964), estimated for each column: makes skewed distributions closer to normal. Requires strictly positive values: columns with zeros or negative values are left unchanged (use **YeoJohnson** for them). | `caret::preProcess` |
 | **YeoJohnson** | Yeo-Johnson power transformation (Yeo & Johnson, 2000): similar to Box-Cox, but accepts zero and negative values. | `caret::preProcess` |
 | **expoTrans** | Exponential transformation. | `caret::preProcess` |
 
@@ -1919,7 +1921,7 @@ Switch between **Plot** and **Summary** in the header of the **Results** box.
 Principal component analysis of the Numeric-Attribute with `prcomp` (R `stats`). Click **RUN** to compute it; the plot is drawn only after **RUN** and must be recomputed when another Datalist is selected. The data cannot contain missing values: with NAs, **RUN** is refused and a message suggests imputing or removing them first ([Data imputation](#data-imputation)).
 
 ::: callout-important
-The PCA uses the data exactly as they are: `prcomp` runs with `center = FALSE` and `scale. = FALSE`. When the column means are not zero, a warning appears under **RUN**: without centering, the first component mostly reflects the variable means rather than the variation among observations. Center the data (and, for variables in different units, also scale them) in Pre-processing > [Transformations](#transformations) > **Scale and Centering**, then select the resulting Datalist.
+The PCA uses the data exactly as they are: `prcomp` runs with `center = FALSE` and `scale. = FALSE`. When the column means are not zero, a warning appears under **RUN**: without centering, the first component mostly reflects the variable means rather than the variation among observations. Center the data (and, for variables in different units, also scale them) in Pre-processing > [Transformations](#transformations) > **Scale** (with **Center** checked), then select the resulting Datalist.
 :::
 
 Switch between **Plot** and **Summary** in the header of the **Results** box.
@@ -1943,6 +1945,10 @@ The plot shows the observation scores on the first two components and, optionall
 ### RDA {#desc-rda}
 
 Redundancy analysis with `rda` from the `vegan` package: the variation of a response Datalist (**Y**) constrained by the variables of an explanatory Datalist (**X**), fitted as `rda(Y ~ ., data = X)`.
+
+::: callout-note
+The RDA in iMESc is descriptive: no permutation test is run, so there is no p-value for the model, the axes or the variables. To test the effect of a factor on the response variables, use [PERMANOVA](#classic-statistics) in Classic Statistics; for continuous explanatory variables, use `vegan::anova.cca` in R (e.g. with [Run Script](#run-script)). Each explanatory variable added increases the R² even without a real effect: report the adjusted R², which corrects for the number of variables, and avoid many or strongly correlated X variables. For species data, a [Hellinger](#transformations) transformation of Y is usually advisable.
+:::
 
 #### Model Setup {.unnumbered}
 
@@ -2455,7 +2461,7 @@ Kriging predicts each cell from a model of how the semivariance between observat
 | **Model type** | Variogram model of `gstat::vgm()`: exponential, spherical, Gaussian (default), exponential class/stable, Matern, Matern (M. Stein's parameterization), circular, linear, Bessel, pentaspherical, periodic, wave, hole, logarithmic, power, spline and Legendre. |
 | **Variogram autofit** | When on, the variogram is fitted automatically (`automap::autofitVariogram`) each time the data or the model type change. When off, click **\>\>RUN\>\>** to fit it. |
 | **Subsample** | Number of observations randomly drawn for the variogram fit. Empty uses all observations. With more than 10,000 observations it is set to 10,000 and **Variogram autofit** is switched off. |
-| **+ Show Variogram tuning** | Shows **nugget**, **psill**, **range** and **kappa** (smoothness of the Matern models). The fit fills nugget, psill and range; you can then edit them. The kriging model uses the values in these fields. |
+| **+ Show Variogram tuning** | Shows **nugget**, **psill** (both in units of the variable squared), **range** (km) and **kappa** (smoothness of the Matern models). The fit fills nugget, psill and range; you can then edit them. The kriging model uses the values in these fields. |
 
 The automatic fit starts from a sill equal to the mean of the maximum and the median semivariance, a range equal to 0.10 times the diagonal of the data bounding box, and a nugget equal to the minimum semivariance (`autofitVariogram` defaults; Hiemstra et al., 2009). Only one observation per location is kept, and the observations used for the variogram fit (the subsample, when **Subsample** is set) are also the data of the kriging predictions.
 
@@ -2476,7 +2482,7 @@ where $d_i$ is the distance from the cell $s_0$ to observation $i$ and $p$ is **
 | **nmax** | Maximum number of nearest observations used for each cell (empty = all). |
 | **nmin** | If fewer than **nmin** observations are found within **maxdist**, the cell is left empty. |
 | **omax** | Maximum number of observations per quadrant; used only when **maxdist** is set. |
-| **maxdist** | Only observations within this distance of the cell are used (empty = no limit). |
+| **maxdist** | Only observations within this distance (km) of the cell are used (empty = no limit). |
 | **idp** | Inverse distance power $p$ (default 2). Higher values give more weight to the nearest observations. |
 
 #### KNN, SVM and Gaussian process
@@ -2880,8 +2886,8 @@ Computed with the `aweSOM` package (Boelaert et al., 2022). With several layers,
 | **Quantization error** | Average squared distance between the observations and the codebook vectors of their BMUs. Lower is better. |
 | **Percentage of explained variance** | Share of the total variance explained by the map, equal to 1 minus the ratio of the quantization error to the total variance. Higher is better. |
 | **Topographic error** | Share of observations whose best and second-best matching neurons are not neighbours on the grid. From 0 (topology fully preserved) to 1. Lower is better. |
-| **Kaski-Lagus error** | Sum of the mean distance between observations and their BMU and the mean distance along the grid between the observations and their second-best matching neuron. Lower is better. |
-| **Neuron utilization** (`neu.uti`) | Proportion of neurons that are not the BMU of any observation (empty neurons). |
+| **Kaski-Lagus error** | Combines the quantization and the topographic errors: the mean distance between the observations and their BMU plus the mean distance from the BMU to the second-best matching neuron along the shortest path on the grid, summing the codebook distances between neighbouring neurons. Lower is better. |
+| **Neuron utilization** (`neu.uti`) | Proportion of neurons that are not the BMU of any observation (empty neurons). Despite the name, lower is better: a high value means many unused neurons, i.e. a map too large for the data. |
 
 ##### BMU plot {#som-bmus .unnumbered}
 
@@ -3258,12 +3264,12 @@ The **Model** selector groups the algorithms as below. The model tag is the `met
 | Kernel | `gaussprRadial` | Gaussian Process with Radial Basis Function Kernel | Non-parametric kernel model. | `kernlab` |
 | Kernel | `svmLinear` | Support Vector Machines with Linear Kernel | SVM with a linear kernel. | `kernlab` |
 | Kernel | `svmRadial` | Support Vector Machines with Radial Basis Function Kernel | SVM with a radial kernel; `sigma` and `C` are tuned. | `kernlab` |
-| Kernel | `svmRadialCost` | Support Vector Machines with Radial Basis Function Kernel | SVM with a radial kernel; only `C` is tuned. | `kernlab` |
+| Kernel | `svmRadialCost` | Support Vector Machines with Radial Basis Function Kernel | SVM with a radial kernel; `sigma` is estimated from the data (`kernlab::sigest`) and only `C` is tuned. | `kernlab` |
 | Neural network | `dnn` | Stacked AutoEncoder Deep Neural Network | Network pre-trained layer by layer with autoencoders, then fine-tuned. | `deepnet` |
 | Neural network | `avNNet` | Model Averaged Neural Network | Average of several single-hidden-layer networks. | `nnet` |
 | Neural network | `nnet` | Neural Network | Single-hidden-layer network. | `nnet` |
-| Neural network | `pcaNNet` | Neural Networks with Feature Extraction | Single-hidden-layer network fitted to the principal components of X. | `nnet` |
-| Neural network | `monmlp` | Monotone Multi-Layer Perceptron Neural Network | Multi-layer perceptron that can enforce monotone relations. | `monmlp` |
+| Neural network | `pcaNNet` | Neural Networks with Feature Extraction | Single-hidden-layer network fitted to the principal components that explain 99% of the variance of X. | `nnet` |
+| Neural network | `monmlp` | Monotone Multi-Layer Perceptron Neural Network | Ensemble of multi-layer perceptrons; the package can enforce monotone relations, but this is not set in iMESc. | `monmlp` |
 | Neural network | `mlpML` | Multi-Layer Perceptron, with multiple layers | Perceptron with up to three hidden layers. | `RSNNS` |
 | Feature selection | `rfGA` | Feature Selection using randomForest Genetic Algorithm | Searches for the subset of predictors that gives the best random forest. | `caret`, `randomForest` |
 
@@ -3319,7 +3325,7 @@ Training several models can take long. Use a Datalist that does not hold models 
 
 ### Training
 
-Training chooses the hyperparameters of the algorithm and fits the final model. Each candidate combination of hyperparameter values is fitted several times and evaluated on observations left out of each fit, as set in the **Validation** box. The combination chosen by **Select Final** is then refitted on all training observations. By default this is the combination with the best mean performance: the highest Accuracy for classification, the lowest RMSE for regression. The mean performance over the held-out observations (the resampling performance) estimates how the model will perform on new data. The estimate is only reliable when the validation method matches how the model will be used (see the validation methods below). Observations kept out with a [partition](#defining-partition) take no part in training or tuning, so **3. Predict** can test the model on them independently.
+Training chooses the hyperparameters of the algorithm and fits the final model. Each candidate combination of hyperparameter values is fitted several times and evaluated on observations left out of each fit, as set in the **Validation** box (see [Validation](#validation)). The combination chosen by **Select Final** is then refitted on all training observations. By default this is the combination with the best mean performance: the highest Accuracy for classification, the lowest RMSE for regression. The mean performance over the held-out observations (the resampling performance) estimates how the model will perform on new data. The estimate is only reliable when the validation method matches how the model will be used (see the validation methods below). Observations kept out with a [partition](#defining-partition) take no part in training or tuning, so **3. Predict** can test the model on them independently.
 
 The **1. Training** tab has the **Tuning**, **Model parameters** and **Validation** boxes on the left. On the right are **Use weights** (only for models that accept weights), **Summary** and **Current tuning**. Click **Train** to fit the model. If training fails, a **Training failed** box shows the error message.
 
@@ -3359,7 +3365,7 @@ Use this box to check the current choice before training. It shows:
 -   whether the model has its own variable-importance measure (if not, **2.4. Importance** uses a model-independent one);
 -   the caret tags of the model.
 
-#### Validation {.unnumbered}
+### Validation {#validation}
 
 The **Validation** box sets how the performance of each tuning combination is estimated. Part of the training data is held out in turn, the model is fitted on the rest and evaluated on the held-out part, so the estimate reflects data not used to fit the model. **Method:** offers the methods below.
 
@@ -3376,13 +3382,13 @@ The **Validation** box sets how the performance of each tuning combination is es
 
 : Validation methods
 
-The first five methods split the observations at random (Fig. S8.6.1); the block methods are shown in Figs. S8.6.2, S8.6.3 and S8.6.5.
+The first five methods ignore where and when the observations were taken: Leave one out tests each observation in turn and the others draw the folds at random (Fig. S8.6.1); the block methods are shown in Figs. S8.6.2, S8.6.3 and S8.6.5.
 
 ::: {style="text-align: center"}
 ![Fig. S8.6.1 - Training and test observations of each resample (rows) in the random methods, for 12 observations. In Boot, the numbers are the copies of an observation drawn for training. In Adaptive CV, the rows are tuning combinations and the columns are resamples.](images/validation-resampling-schemes.png){#fig_validation_resampling width="820"}
 :::
 
--   **Select Final** sets how the final tuning combination is chosen: `best` (best performance), `oneSE` (the simplest combination within one standard error of the best, Breiman et al., 1984) or `tolerance` (the simplest combination within a percentage of the best). Click the **?** next to it for details.
+-   **Select Final** sets how the final tuning combination is chosen: `best` (best performance), `oneSE` (the simplest combination within one standard error of the best, Breiman et al., 1984) or `tolerance` (the simplest combination within 1.5% of the best). Click the **?** next to it for details.
 -   **Seed** fixes the random number generator before training, so that random steps (resampling, random search, model initialisation) give the same result each time. Use the same seed to compare models or settings.
 
 ::: callout-important
@@ -3608,7 +3614,7 @@ Classification only. **+ Type:** **Resampling** builds the matrix from the held-
 
 #### 2.4. Importance {.unnumbered}
 
-**2.4.1. Variable Importance** computes the importance of each predictor with `caret::varImp`. **Use Model:** uses the importance measure of the model itself, available for `rf`, `gbm`, `glm`, `cforest`, `avNNet`, `nnet` and `rpart`; otherwise a model-independent measure is used. **+ nvars:** sets the number of variables shown. **+ X** selects the importance column that is ranked and plotted (e.g. one class, or `MeanDecreaseAccuracy` for a random forest; the first column by default). For classification, **+ Multi-Importance** shows the importance for each class, and **+ Influence Score** multiplies it by the sign of the correlation between the variable and the class probability, showing whether higher values favour or disfavour the class. **Create Datalist** creates a Datalist with the top variables.
+**2.4.1. Variable Importance** computes the importance of each predictor with `caret::varImp`. **Use Model:** uses the importance measure of the model itself, available for `rf`, `gbm`, `glm`, `cforest`, `avNNet`, `nnet` and `rpart`; otherwise caret uses a model-independent filter that ignores the fitted model and scores each predictor alone: the area under the ROC curve of the predictor for each class (classification) or the R² of a loess fit of the response on the predictor (regression), scaled from 0 to 100. **+ nvars:** sets the number of variables shown. **+ X** selects the importance column that is ranked and plotted (e.g. one class, or `MeanDecreaseAccuracy` for a random forest; the first column by default). For classification, **+ Multi-Importance** shows the importance for each class, and **+ Influence Score** multiplies it by the sign of the correlation between the variable and the class probability, showing whether higher values favour or disfavour the class. **Create Datalist** creates a Datalist with the top variables.
 
 **2.4.2. Permutation Importance** runs the [permutation importance](#permutation-feature-importance) test.
 
@@ -3622,6 +3628,10 @@ Permutation importance measures how much the performance drops when the values o
 4.  The p-value is the probability of a value at least as large as the observed metric under a normal distribution with the mean ($\bar{M}_{perm}$) and standard deviation ($s_{perm}$) of the permuted metrics:
     $$p = 1 - \Phi\left(\frac{M_{obs} - \bar{M}_{perm}}{s_{perm}}\right)$$
 5.  Predictors with $p$ below **+ Sig** (default 0.05) are marked with `*`.
+
+::: callout-important
+Except for random forests (out-of-bag predictions), the metric is computed on the training data, which the model has already seen: an overfitted model can show large drops for predictors that do not help on new data. The p-value comes from a normal approximation, not from the exact permutation distribution. Correlated predictors share their importance (shuffling one leaves the information in the other), and importance does not mean causation.
+:::
 
 Click **RUN** (with **+ Seed:** for reproducibility). The sub-tab **4.1. Feature Importance** shows the performance decay of each predictor as a boxplot, with significant predictors coloured and marked with `*`. For classification, **Group:** shows all observations (**All**) or only those of one class, with the significance tested within that class. **4.2. Confusion Matrix Post-Shuffling** shows the confusion matrix after shuffling a chosen variable, and **4.3. Results** gives the table of metrics and p-values.
 
@@ -3684,7 +3694,7 @@ The **3. Predict** tab applies the selected model to new data. Choose the data t
 
 The numbers of training and predicted observations are shown. Click **RUN>>**; the Datalist to predict must not have missing values. To compute the performance on new data, choose the Datalist with the observed response (a Factor-Attribute column for classification). The results are shown in the tabs:
 
--   **3.1. Metrics**: RMSE, R² and MAE (with their standard deviations) and MAPE for regression; the `caret::multiClassSummary` metrics and the multiclass AUC (`pROC::multiclass.roc`) for classification.
+-   **3.1. Metrics**: RMSE, R², MAE and MAPE for regression, plus `RMSESD`, `RsquaredSD` and `MAESD`, the standard deviations of the residuals, of the squared residuals and of the absolute residuals (the spread of the errors among observations, not the uncertainty of the metrics); the `caret::multiClassSummary` metrics and the multiclass AUC (`pROC::multiclass.roc`) for classification.
 -   **3.2. Predictions**: the prediction for each observation; download it or click **Create Datalist** to save it as a new Datalist. **Predict all ... models** combines the predictions of several saved models of the same algorithm in one Datalist.
 -   **3.3. Confusion Matrix** (classification).
 -   **Temporal** (last tab; only when the Training Datalist has a Temporal-Attribute): see below.
@@ -3710,9 +3720,9 @@ Shows the predictions through time, using **Time column:** from the Temporal-Att
 
 ![Video S8.9 - Compare Models tutorial](images/module09-compare-models.mp4){style="width: 600px;height: auto" width="400"}
 
-Compares the resampling performance of supervised models saved in the same Datalist, using `caret::resamples`. Models can only be compared when they were validated in the same way, so that their performance is measured on the same folds.
+Compares the resampling performance of supervised models saved in the same Datalist, using `caret::resamples`. Models can only be compared when they were validated in the same way. The folds are the same only when the models were trained with the same **Seed** or with the same fixed folds (see the tip below).
 
-1.  In **Model Group Selection**, choose the **Datalist** with saved models. **Available comparisons** lists the groups of comparable models: models of the same type (classification or regression) with the same resampling method, number of folds and repeats.
+1.  In **Model Group Selection**, choose the **Datalist** with saved models. **Available comparisons** lists the groups of comparable models: models of the same type (classification or regression) and the same response (Y), with the same resampling method, number of folds and repeats.
 2.  In **Model selection**, tick the models to compare (at least two).
 3.  Explore the results:
 
@@ -3723,7 +3733,7 @@ Compares the resampling performance of supervised models saved in the same Datal
 | **3.3.densityplot** | Density curves of the metrics by model. |
 | **3.4. dotplot** | Mean and spread of the metrics by model. |
 | **3.5. GGpairs** | Scatterplot matrix of the models for one metric (the first one selected in **Metrics:**): each point is a resample, so the models are paired by resample. |
-| **3.6. Pairwise** | Pairwise differences between models (`diff`): the upper diagonal gives the estimated differences and the lower diagonal the p-values of paired t-tests (Bonferroni adjusted). |
+| **3.6. Pairwise** | Pairwise differences between models (`diff`): the upper diagonal gives the estimated differences and the lower diagonal the p-values of paired t-tests (Bonferroni adjusted). The resamples share most of their training observations, so they are not independent and these p-values are too small: read them as a guide, together with the size of the differences. |
 
 : Compare Models results
 
@@ -3900,8 +3910,8 @@ For each model, **Tuning parameters** are the hyperparameters searched by the **
 
 | Tuning parameter | Description |
 |---|---|
-| `xdim` | Number of rows of the map. |
-| `ydim` | Number of columns of the map. |
+| `xdim` | Number of neurons along the x axis of the map (horizontal). |
+| `ydim` | Number of neurons along the y axis of the map (vertical). |
 | `user.weights` | Weight of the Y layer relative to the X layer. |
 | `topo` | Topology: `hexagonal` or `rectangular`. |
 
@@ -3996,7 +4006,7 @@ Model parameters: as in [svmLinear](#model-svmlinear).
 
 | Tuning parameter | Description |
 |---|---|
-| `C` | Cost of constraint violation. `sigma` is not tuned. |
+| `C` | Cost of constraint violation. `sigma` is not tuned: it is estimated from the data with `kernlab::sigest`. |
 
 Model parameters: as in [svmLinear](#model-svmlinear).
 

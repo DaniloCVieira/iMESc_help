@@ -587,7 +587,7 @@ All analyses in iMESc use Datalists (see [Datalist](#datalist)). The **Create Da
 | **Base shape** | No | .rds/.rda, or a shapefile | Main polygon of the maps: it defines the map extent and the study area, and clips interpolated surfaces. |
 | **Layer shape** | No | .rds/.rda, or a shapefile | Additional layer drawn over the maps, such as land, coastline or islands. |
 
-![Gif S7.1.1 - Creating a Datalist from Upload (recorded with an earlier version of the dialog)](images/imesc-essentials-create-datalist.gif){width="600"}
+![Gif S7.1.1 - Creating a Datalist from Upload](images/imesc-essentials-create-datalist.gif){width="600"}
 
 #### How the files are read {.unnumbered}
 
@@ -675,7 +675,7 @@ Monthly gridded oceanographic, biogeochemical, optical, wind and sea-surface tem
 | `analysed_sst` | Analysed sea surface temperature | °C |
 | `PAR_mean` | Photosynthetically available radiation | einstein m^-2^ day^-1^ |
 
-![Gif S7.1.2 - Creating a Datalist from Example Data (recorded with an earlier version of the dialog)](images/imesc-create-datalist-example.gif){width="600"}
+![Gif S7.1.2 - Creating a Datalist from Example Data](images/imesc-create-datalist-example.gif){width="600"}
 
 ## ![](images/cog_button.png){style="border: 1px solid #05668D;max-width: 44px; max-height: 31px" width="40"} Options
 

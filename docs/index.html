@@ -418,25 +418,36 @@
       <li><a href="#parametric-6.-glm" id="toc-parametric-6.-glm"><span
       class="toc-section-number">7.11.8</span> Parametric: 6.
       GLM</a></li>
+      <li><a href="#parametric-7.-mixed-models"
+      id="toc-parametric-7.-mixed-models"><span
+      class="toc-section-number">7.11.9</span> Parametric: 7. Mixed
+      models</a></li>
+      <li><a href="#parametric-8.-gam" id="toc-parametric-8.-gam"><span
+      class="toc-section-number">7.11.10</span> Parametric: 8.
+      GAM</a></li>
+      <li><a href="#parametric-9.-compare-models"
+      id="toc-parametric-9.-compare-models"><span
+      class="toc-section-number">7.11.11</span> Parametric: 9. Compare
+      models</a></li>
       <li><a href="#non-parametric-tests"
       id="toc-non-parametric-tests"><span
-      class="toc-section-number">7.11.9</span> Non-parametric
+      class="toc-section-number">7.11.12</span> Non-parametric
       tests</a></li>
       <li><a href="#multivariate-tests"
       id="toc-multivariate-tests"><span
-      class="toc-section-number">7.11.10</span> Multivariate
+      class="toc-section-number">7.11.13</span> Multivariate
       tests</a></li>
       <li><a href="#multivariate-1.-permanova"
       id="toc-multivariate-1.-permanova"><span
-      class="toc-section-number">7.11.11</span> Multivariate: 1.
+      class="toc-section-number">7.11.14</span> Multivariate: 1.
       PERMANOVA</a></li>
       <li><a href="#multivariate-2.-anosim"
       id="toc-multivariate-2.-anosim"><span
-      class="toc-section-number">7.11.12</span> Multivariate: 2.
+      class="toc-section-number">7.11.15</span> Multivariate: 2.
       ANOSIM</a></li>
       <li><a href="#multivariate-3.-mantel"
       id="toc-multivariate-3.-mantel"><span
-      class="toc-section-number">7.11.13</span> Multivariate: 3.
+      class="toc-section-number">7.11.16</span> Multivariate: 3.
       Mantel</a></li>
       </ul></li>
       </ul></li>
@@ -852,17 +863,51 @@ class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1
 <div id="option-3-docker" class="section level3" number="1.2.3">
 <h3><span class="header-section-number">1.2.3</span> Option 3:
 Docker</h3>
-<p>The Docker image already contains R and all the packages iMESc needs,
-so nothing else has to be installed.</p>
+<p>The Docker image contains R, all the packages iMESc needs and the app
+itself, so only Docker has to be installed, and the system-specific
+steps of Options 1 and 2 (compiling packages and installing system
+libraries on Linux, the Xcode tools on macOS) are not needed. The first
+run downloads the image (about 2 GB); after that, iMESc starts in a few
+seconds, without installing any R package. A new image is published
+automatically whenever iMESc is updated.</p>
 <ol style="list-style-type: decimal">
-<li><p>Install <a href="https://www.docker.com/">Docker</a>.</p></li>
-<li><p>Download and start the image:</p>
+<li><p>Install Docker: <a
+href="https://www.docker.com/products/docker-desktop/">Docker
+Desktop</a> on Windows and macOS, or <a
+href="https://docs.docker.com/engine/install/">Docker Engine</a> on
+Linux. A Docker account is not needed.</p></li>
+<li><p>Open Docker Desktop and leave it running (on Linux, the Docker
+service must be running).</p></li>
+<li><p>In a terminal (PowerShell on Windows, Terminal on macOS and
+Linux), download and start the image:</p>
 <div class="sourceCode" id="cb4"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="ex">docker</span> pull vieiradc/imesc</span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-d</span> <span class="at">-p</span> 3838:3838 vieiradc/imesc</span></code></pre></div></li>
-<li><p>Open <a href="http://localhost:3838"
-class="uri">http://localhost:3838</a> in your browser.</p></li>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">--pull</span> always <span class="at">--name</span> imesc <span class="at">-p</span> 3838:3838 vieiradc/imesc</span></code></pre></div>
+<p><code>--pull always</code> checks Docker Hub before starting and
+downloads only the parts of the image that changed, so you always run
+the latest version: if nothing changed, nothing is downloaded; after an
+app update it is usually a few MB, and only when R packages are added is
+the package layer (about 1.5 GB) downloaded again. Without
+<code>--pull always</code>, <code>docker run</code> keeps using the copy
+already on your computer.</p></li>
+<li><p>When the terminal shows
+<code>Access iMESc in http://127.0.0.1:3838/</code>, open <a
+href="http://localhost:3838" class="uri">http://localhost:3838</a> in
+your browser (not the <code>0.0.0.0</code> address).</p></li>
+<li><p>To stop iMESc, press <strong>Ctrl+C</strong> in the terminal, or
+run <code>docker stop imesc</code> in another terminal.
+<code>--rm</code> removes the container when it stops; the image stays
+on your computer for the next run.</p></li>
 </ol>
+<p>If Docker reports “port is already allocated”, another container is
+using port 3838: stop it (<code>docker ps</code> lists the running
+containers, <code>docker stop &lt;name&gt;</code> stops one) or use
+another port, e.g. <code>-p 3839:3838</code> and <a
+href="http://localhost:3839" class="uri">http://localhost:3839</a>.</p>
+<p>Docker Hub limits downloads without an account per network address.
+In a class where many computers share the same network, the download may
+be refused with “toomanyrequests”; create a free account at <a
+href="https://hub.docker.com/">Docker Hub</a> and run
+<code>docker login</code> once on each computer.</p>
 </div>
 </div>
 <div id="the-first-launch" class="section level2" number="1.3">
@@ -1526,7 +1571,8 @@ href="#desc-segrda">segRDA</a></td>
 <td><a href="#biodiversity-tools">Biodiversity Tools</a></td>
 </tr>
 <tr class="even">
-<td>Test whether groups differ or variables are related</td>
+<td>Test whether groups differ or variables are related; fit regression,
+GLM, mixed or additive models and compare them</td>
 <td><a href="#classic-statistics">Classic Statistics</a></td>
 </tr>
 <tr class="odd">
@@ -2552,7 +2598,7 @@ only).</td>
 <td>15</td>
 <td><a href="#classic-statistics">Classic Statistics</a></td>
 <td>Analysis</td>
-<td>Hypothesis tests.</td>
+<td>Hypothesis tests and statistical models, compared by AIC.</td>
 <td>Results only</td>
 </tr>
 <tr class="even">
@@ -4629,11 +4675,13 @@ Datalists.</p>
 number="7.2.15">
 <h3><span class="header-section-number">7.2.15</span> Classic
 Statistics</h3>
-<p>Hypothesis tests on the variables of a Datalist: assumptions, t
-tests, ANOVA, correlation, regression, GLM, non-parametric tests,
-PERMANOVA, ANOSIM and Mantel. The tool is opened from this menu and is
-described in its own section, <a href="#classic-statistics">Classic
-Statistics</a>.</p>
+<p>Hypothesis tests and statistical models on the variables of
+Datalists: assumptions, t tests (also one-sample, against a reference
+value), ANOVA, correlation, regression, GLM, mixed models, GAM,
+comparison of models by AIC, non-parametric tests (with Dunn’s post-hoc
+test), PERMANOVA, ANOSIM and Mantel. The tool is opened from this menu
+and is described in its own section, <a
+href="#classic-statistics">Classic Statistics</a>.</p>
 </div>
 <div id="datalist-manager" class="section level3" number="7.2.16">
 <h3><span class="header-section-number">7.2.16</span> Datalist
@@ -5566,13 +5614,16 @@ saved Datalist and model.</p>
 Statistics</h2>
 <p><em>Opened from</em> <strong><em>Options</em></strong> <em>(item 15
 of the cog menu).</em></p>
-<p>Classic Statistics runs standard hypothesis tests on the variables of
-a Datalist. The tests answer questions such as: do the groups of a
-sampling design differ (e.g. zones and seasons)? Are two variables
-related? How does a response depend on a set of predictors? Use them to
-test hypotheses planned with the sampling design, or to check patterns
-found with the descriptive and machine-learning tools. Results are not
-saved in the Datalist, so download the tables and plots you need.</p>
+<p>Classic Statistics runs standard hypothesis tests and fits
+statistical models on the variables of Datalists. They answer questions
+such as: do the groups of a sampling design differ (e.g. zones and
+seasons)? Are two variables related? How does a response depend on a set
+of predictors, along a gradient, or with stations sampled repeatedly?
+Which of several candidate models is best supported by the data? Use
+them to test hypotheses planned with the sampling design, or to check
+patterns found with the descriptive and machine-learning tools. Results
+are not saved in the Datalist, so download the tables and plots you
+need.</p>
 <p>A p-value is the probability of a result at least as extreme as the
 one observed if the null hypothesis (no difference, no association) were
 true. It is not the probability that the hypothesis is true, and it does
@@ -5589,9 +5640,17 @@ same station, or samples close in space or time, are not independent
 replicates. Analysing them as if they were makes the p-values too small.
 Declare the structure in the design whenever the tab allows it.</li>
 <li><strong>Multiple tests.</strong> The tabs that accept several
-variables run one test per variable, with no correction across
-variables. With 20 variables tested at alpha = 0.05, about one is
-expected to be significant by chance. Corrections are applied only
+variables (t tests, ANOVA, Two groups, Several groups) run one test per
+variable. With 20 variables tested at alpha = 0.05, about one is
+expected to be significant by chance. <strong>Correction across
+variables</strong> (Parameters; <strong>Holm</strong> by default,
+<strong>Benjamini-Hochberg (FDR)</strong>, <strong>Bonferroni</strong>
+or <strong>None</strong>) adjusts these p-values for the number of
+variables: the adjusted values are in the column <strong>p adj
+(variables)</strong>, and they are the ones used in the interpretation.
+Holm controls the chance of any false positive; Benjamini-Hochberg
+controls the proportion of false positives among the significant
+results, and is less strict with many taxa. Corrections are also applied
 within a test: to the pairs of variables in the two correlation tabs,
 and to the pairwise comparisons after Welch’s ANOVA, Kruskal-Wallis,
 Friedman and ANOSIM.</li>
@@ -5603,29 +5662,62 @@ involved, so N can differ between tests.</li>
 <div id="setup-and-results" class="section level3" number="7.11.1">
 <h3><span class="header-section-number">7.11.1</span> Setup and
 results</h3>
-<p><strong>Setup</strong> selects the <strong>Datalist</strong> (only
-Datalists with numeric variables are listed) and the
-<strong>Significance level</strong> (alpha, default 0.05) used to
-interpret the p-values. It also shows the number of observations,
-numeric variables and factors. The tests are in three groups of tabs:
+<p>The analyses are in three groups of tabs:
 <strong>Parametric</strong>, <strong>Non-parametric</strong> and
 <strong>Multivariate</strong>. Within each group, the tabs follow the
 usual order of an analysis: check assumptions, compare groups, relate
-variables, then fit models. Each tab has:</p>
+variables, then fit and compare models. Every tab has its own Datalist
+and settings, so several analyses can be prepared side by side. Each tab
+has:</p>
 <ul>
-<li>a <strong>Parameters</strong> box with the options and the
-<strong>RUN</strong> button;</li>
-<li>a <strong>Results</strong> box with <strong>Tables</strong> /
+<li>a <strong>Setup</strong> box, where the analysis is built in rows
+tagged <strong>Y</strong> (the Datalist and the response variables; only
+Datalists with numeric variables are listed, with their number of
+observations, numeric variables and factors below), <strong>X</strong>
+(the groups, the design or the predictors) and, where needed,
+<strong>Z</strong> (random factors in Mixed models, a control matrix in
+Mantel). The tabs that relate two sets of variables without a response
+(Correlation, Rank correlation, Contingency tables) have a single row. A
+box below the rows shows the model or the comparison that will be run,
+e.g. <code>MUD ~ season + depth.area + seasonxdepth.area</code>. The
+link <strong>About <analysis></strong> next to the title opens a short
+explanation of the analysis with a concept figure, how to set it up and
+how to read the results, with references;</li>
+<li>a <strong>Parameters</strong> box with the <strong>Significance
+level</strong> (alpha, default 0.05) used to interpret the p-values and
+the options of the method;</li>
+<li>a <strong>Plot options</strong> box, shown with the plots:
+<strong>Palette</strong> (the iMESc palettes, including your own),
+<strong>Theme</strong>, <strong>Base size</strong>, <strong>Point
+size</strong>, <strong>Legend</strong>, <strong>Panels per row</strong>,
+<strong>Height (px)</strong>, <strong>Grid lines</strong>,
+<strong>Title</strong> and axis labels. These options change only the
+look of the plot, not the results;</li>
+<li>a <strong>Results</strong> box with the <strong>RUN
+&gt;&gt;</strong> button, <strong>Tables</strong> /
 <strong>Plots</strong>, a <strong>Table</strong> or
 <strong>Plot</strong> selector, the <strong>Variables</strong> (or
-<strong>Terms</strong>) to show, <strong>Base size</strong>, and the
-<strong>Download table</strong> / <strong>Download plot</strong> links.
-A green box above the results gives a short interpretation, with notes
-on anything that could not be computed.</li>
+<strong>Terms</strong>) to show, and the <strong>Download table</strong>
+/ <strong>Download plot</strong> links. A green box gives a short
+interpretation, with notes on anything that could not be computed. In
+Regression, GLM, Mixed models and GAM, <strong>Save model</strong> keeps
+the fitted model for <a href="#parametric-9.-compare-models">9. Compare
+models</a>.</li>
 </ul>
-<p>Results are cleared when another Datalist is selected. The
-<strong>?</strong> next to the title opens a summary of every tab, with
-references.</p>
+<p><strong>RUN &gt;&gt;</strong> blinks until the analysis is run, and
+again when the Setup or the Parameters change, because the results are
+then cleared. After a run, a <strong>Next step</strong> box (yellow)
+suggests what to do with that result, with buttons that apply the
+suggestion: post-hoc or pair-wise tests for the significant terms
+(within the levels of the other factor when an interaction is
+significant), Welch’s tests, transformations or rank tests when the
+assumptions fail, another family when a GLM is overdispersed, a larger k
+in a GAM, a simpler model when the extra complexity is not needed,
+PERMDISP after a significant PERMANOVA, and SIMPER and Indicator species
+(<a href="#biodiversity-tools">Biodiversity Tools</a>) to find the
+species behind a difference in composition after PERMANOVA or ANOSIM.
+The <strong>?</strong> next to the title of the tool opens a summary of
+every tab.</p>
 </div>
 <div id="parametric-tests" class="section level3" number="7.11.2">
 <h3><span class="header-section-number">7.11.2</span> Parametric
@@ -5660,7 +5752,7 @@ tests.</p>
 </tr>
 <tr class="even">
 <td><strong>2. t tests</strong></td>
-<td>Compare two groups</td>
+<td>Compare two groups, or one group with a reference value</td>
 <td>Normal values (or large samples); independence</td>
 </tr>
 <tr class="odd">
@@ -5683,6 +5775,23 @@ tests.</p>
 <td>Generalized linear model</td>
 <td>Distribution and link chosen for the response</td>
 </tr>
+<tr class="odd">
+<td><strong>7. Mixed models</strong></td>
+<td>Regression or GLM with random factors, for units sampled
+repeatedly</td>
+<td>As in Regression or GLM; normal random effects</td>
+</tr>
+<tr class="even">
+<td><strong>8. GAM</strong></td>
+<td>Regression or GLM with smooth (non-linear) effects along
+gradients</td>
+<td>Distribution chosen for the response; smooth effects</td>
+</tr>
+<tr class="odd">
+<td><strong>9. Compare models</strong></td>
+<td>Rank the models saved in tabs 5 to 8 by AICc, AIC or BIC</td>
+<td>The same response and observations</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -5695,6 +5804,15 @@ before a t test or ANOVA, and shows whether a transformation helps. For
 ANOVA and regression, the assumptions apply to the residuals, not to the
 raw values. <strong>3. ANOVA</strong> and <strong>5. Regression</strong>
 check their own residuals, so use those checks for the final model.</p>
+<div class="float">
+<img loading="lazy" src="images/cs-concept-as.png" width="820"
+alt="Fig. S7.11.1 - What the assumption checks look for. Normality: in the normal Q-Q plot the points of a normal variable follow the line, and those of a skewed one curve away from it (Shapiro-Wilk). Equality of variances: similar spread in every group, or a spread that grows with the mean (Fligner-Killeen)." />
+<div class="figcaption">Fig. S7.11.1 - What the assumption checks look
+for. Normality: in the normal Q-Q plot the points of a normal variable
+follow the line, and those of a skewed one curve away from it
+(Shapiro-Wilk). Equality of variances: similar spread in every group, or
+a spread that grows with the mean (Fligner-Killeen).</div>
+</div>
 <table>
 <colgroup>
 <col width="50%" />
@@ -5708,11 +5826,11 @@ check their own residuals, so use those checks for the final model.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Variables</strong></td>
+<td><strong>Variables</strong> (Y)</td>
 <td>Numeric-Attribute variables to check.</td>
 </tr>
 <tr class="even">
-<td><strong>Groups</strong></td>
+<td><strong>Groups</strong> (X)</td>
 <td>Optional factor: normality is tested within each level, and the
 homogeneity of variances among the levels.</td>
 </tr>
@@ -5741,6 +5859,13 @@ observations they rarely detect real departures, and with many
 observations they flag departures too small to matter. Judge mainly from
 the Q-Q plot: points close to the line are consistent with normality,
 and curved ends indicate skewness or heavy tails.</p>
+<p><strong>Next step</strong> points to the test that suits the result:
+a t test or ANOVA when the assumptions hold; Welch’s versions when the
+variances differ; a transformation (<strong>Try log(x+1)</strong>) or a
+rank test (Mann-Whitney, Kruskal-Wallis, Spearman) when normality fails.
+The t tests, ANOVA, Correlation, Regression and the models also check
+their own assumptions and warn in the <strong>Next step</strong> box
+when they fail.</p>
 </div>
 <div id="parametric-2.-t-tests" class="section level3" number="7.11.4">
 <h3><span class="header-section-number">7.11.4</span> Parametric: 2. t
@@ -5751,7 +5876,18 @@ remains valid when the variances differ and loses little power when they
 are equal. Use the <strong>Paired t test</strong> when the same units
 are measured in both groups, e.g. the same stations in two seasons.
 Pairing removes the variation among units, and analysing paired data as
-independent groups violates the independence assumption.</p>
+independent groups violates the independence assumption. The
+<strong>One-sample t test</strong> compares the mean of each variable
+with a <strong>Reference value</strong>, e.g. a guideline or legal limit
+(such as a CONAMA limit) or a value from the literature.</p>
+<div class="float">
+<img loading="lazy" src="images/cs-concept-tg.png" width="820"
+alt="Fig. S7.11.2 - Two independent groups: t is the difference of the means divided by its standard error (Welch). Paired units, e.g. the same stations sampled twice: the paired t tests the mean of the differences within the units." />
+<div class="figcaption">Fig. S7.11.2 - Two independent groups: t is the
+difference of the means divided by its standard error (Welch). Paired
+units, e.g. the same stations sampled twice: the paired t tests the mean
+of the differences within the units.</div>
+</div>
 <table>
 <colgroup>
 <col width="50%" />
@@ -5765,46 +5901,68 @@ independent groups violates the independence assumption.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Variables</strong></td>
+<td><strong>Variables</strong> (Y)</td>
 <td>One test per variable.</td>
 </tr>
 <tr class="even">
 <td><strong>Groups</strong>, <strong>Group 1</strong>, <strong>Group
-2</strong></td>
-<td>Factor and the two levels compared.</td>
+2</strong> (X)</td>
+<td>Factor and the two levels compared (hidden in the one-sample
+test).</td>
 </tr>
 <tr class="odd">
-<td><strong>Test</strong></td>
-<td><strong>Welch’s t test</strong> (default, unequal variances
-allowed), <strong>Student’s t test</strong> (equal variances),
-<strong>Paired t test</strong> (the same units in both groups).</td>
-</tr>
-<tr class="even">
 <td><strong>Pairs</strong></td>
 <td>Paired test: factor identifying the pairs (e.g. station); each pair
 needs one observation in each group.</td>
 </tr>
+<tr class="even">
+<td><strong>Test</strong></td>
+<td><strong>Welch’s t test</strong> (default, unequal variances
+allowed), <strong>Student’s t test</strong> (equal variances),
+<strong>Paired t test</strong> (the same units in both groups),
+<strong>One-sample t test (vs a reference value)</strong>.</td>
+</tr>
 <tr class="odd">
-<td><strong>Alternative</strong></td>
-<td><strong>Two-sided</strong>, <strong>Group 1 greater</strong>,
-<strong>Group 1 less</strong>.</td>
+<td><strong>Reference value</strong></td>
+<td>One-sample test: the value the means are compared with.</td>
 </tr>
 <tr class="even">
+<td><strong>Alternative</strong></td>
+<td><strong>Two-sided</strong>, <strong>Group 1 greater</strong>,
+<strong>Group 1 less</strong> (one sample: the mean greater or less than
+the reference).</td>
+</tr>
+<tr class="odd">
 <td><strong>Confidence level</strong></td>
 <td>Of the interval of the difference (0.95).</td>
 </tr>
+<tr class="even">
+<td><strong>Correction across variables</strong></td>
+<td>Adjustment of the p-values for the number of variables (see
+above).</td>
+</tr>
 </tbody>
 </table>
-<p>Tables: <strong>Test results</strong> and
-<strong>Descriptives</strong>. <strong>Test results</strong> gives the
-means, the difference with its confidence interval, the statistic, df, p
-and an effect size. For independent groups, the effect size is Cohen’s
-d: the difference between the means in units of the pooled SD. For
-paired data, it is Cohen’s <span class="math inline">\(d_z\)</span>: the
-mean difference divided by the SD of the differences. By convention,
-values of about 0.2, 0.5 and 0.8 are small, medium and large. Plots:
-<strong>Boxplot</strong>, <strong>Mean and CI</strong>, <strong>Paired
-lines</strong> (paired test).</p>
+<p>Tables: <strong>Test results</strong>, <strong>Assumption
+checks</strong> and <strong>Descriptives</strong>. <strong>Test
+results</strong> gives the means, the difference with its confidence
+interval, the statistic, df, p (and <strong>p adj (variables)</strong>
+with several variables) and an effect size. For independent groups, the
+effect size is Cohen’s d: the difference between the means in units of
+the pooled SD. For paired data, it is Cohen’s <span
+class="math inline">\(d_z\)</span>: the mean difference divided by the
+SD of the differences; for one sample, the difference from the reference
+divided by the SD. By convention, values of about 0.2, 0.5 and 0.8 are
+small, medium and large. <strong>Assumption checks</strong> tests the
+normality of each group (Shapiro-Wilk; of the differences in the paired
+test) and, for Student’s t, the equality of variances (Levene). When
+they fail, <strong>Next step</strong> suggests Welch’s t test or the
+Mann-Whitney / Wilcoxon test, taking the number of observations into
+account (with 30 or more per group the t test is robust to moderate
+departures). Plots: <strong>Boxplot</strong>, <strong>Mean and
+CI</strong>, <strong>Paired lines</strong> (paired test),
+<strong>Boxplot and reference</strong> (one sample, with the reference
+as a dashed line), <strong>Normal Q-Q</strong>.</p>
 </div>
 <div id="parametric-3.-anova" class="section level3" number="7.11.5">
 <h3><span class="header-section-number">7.11.5</span> Parametric: 3.
@@ -5818,6 +5976,14 @@ The fixed/random and crossed/nested structure determines the denominator
 of each F. If a random or nested factor is left out, or entered as
 fixed, the terms above it are tested against the residual and look more
 significant than they are (pseudoreplication).</p>
+<div class="float">
+<img loading="lazy" src="images/cs-concept-an.png" width="820"
+alt="Fig. S7.11.3 - F = variation between the groups / variation within them. Left: the group means differ much more than the spread inside the groups (large F). Right: the groups overlap (small F)." />
+<div class="figcaption">Fig. S7.11.3 - F = variation between the groups
+/ variation within them. Left: the group means differ much more than the
+spread inside the groups (large F). Right: the groups overlap (small
+F).</div>
+</div>
 <table>
 <colgroup>
 <col width="50%" />
@@ -5831,16 +5997,21 @@ significant than they are (pseudoreplication).</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Variables</strong></td>
+<td><strong>Variables</strong> (Y)</td>
 <td>Response variables (one analysis per variable).</td>
 </tr>
 <tr class="even">
+<td><strong>Correction across variables</strong></td>
+<td>Adjustment of the p-values of each term for the number of variables
+(see above).</td>
+</tr>
+<tr class="odd">
 <td><strong>Method</strong></td>
 <td><strong>ANOVA</strong> or <strong>Welch’s ANOVA</strong> (one
 factor, the first of the design; unequal variances).</td>
 </tr>
-<tr class="odd">
-<td><strong>Design</strong></td>
+<tr class="even">
+<td><strong>Design</strong> (X)</td>
 <td>Up to 4 factors, each <strong>Fixed</strong> (levels chosen on
 purpose: treatments, zones, seasons) or <strong>Random</strong> (levels
 representing a population: sites, blocks), and <strong>Not
@@ -5848,25 +6019,25 @@ nested</strong> or nested <strong>in</strong> another factor (e.g. Site
 nested in Zone; a nested factor is treated as random). Crossed factors
 generate interactions.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Exclude terms</strong></td>
 <td>Interaction or nested terms removed from the model; their variation
 is pooled with the residual (Underwood, 1997, usually for p &gt; 0.25).
 Needed when the design has no replication.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Sums of squares</strong></td>
 <td><strong>Type I (sequential)</strong> (default), <strong>Type
 II</strong>, <strong>Type III (partial)</strong>; equal in balanced
 designs.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Fixed effects sum to zero</strong></td>
 <td>Rules of Cornfield &amp; Tukey (1956) for the expected mean squares
 of mixed models, as Underwood (1997) and the GAD R package (checked).
 Uncheck for the expected mean squares of SPSS and SAS proc GLM.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Post-hoc test</strong>, <strong>Post-hoc for</strong>,
 <strong>Within levels of</strong></td>
 <td><strong>Tukey HSD</strong> (Tukey-Kramer for unequal n),
@@ -5877,7 +6048,7 @@ square of the denominator of the term. Tukey HSD keeps the chance of any
 false positive among all the comparisons at alpha. SNK is more powerful
 but does not fully control that chance.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Post-hoc correction</strong></td>
 <td>Welch’s ANOVA: correction of the pairwise Welch t tests
 (<strong>Holm</strong>, <strong>Benjamini-Hochberg (FDR)</strong>,
@@ -5913,17 +6084,22 @@ interaction plot with two or more factors), <strong>Residuals vs
 fitted</strong>, <strong>Residual Q-Q</strong>.</p>
 <div class="float">
 <img loading="lazy" src="images/classic-anova.png" width="820"
-alt="Fig. S7.11.1 - 3. ANOVA of MUD (envi_araca) in a crossed design of season and depth.area (both fixed): the interpretation box, with a warning about the residual checks, and the ANOVA table, with the effect size of each term in the Partial eta2 column." />
-<div class="figcaption">Fig. S7.11.1 - 3. ANOVA of MUD (envi_araca) in a
-crossed design of season and depth.area (both fixed): the interpretation
-box, with a warning about the residual checks, and the ANOVA table, with
-the effect size of each term in the Partial eta2 column.</div>
+alt="Fig. S7.11.4 - 3. ANOVA of MUD (envi_araca) in a crossed design of season and depth.area (both fixed). The Setup shows the Y row (Datalist and variable), the design (X) and the model; the Results show the interpretation, the Next step box (post-hoc buttons for the significant interaction and a warning about the residual checks) and the ANOVA table, with the effect size of each term in the Partial eta2 column." />
+<div class="figcaption">Fig. S7.11.4 - 3. ANOVA of MUD (envi_araca) in a
+crossed design of season and depth.area (both fixed). The Setup shows
+the Y row (Datalist and variable), the design (X) and the model; the
+Results show the interpretation, the Next step box (post-hoc buttons for
+the significant interaction and a warning about the residual checks) and
+the ANOVA table, with the effect size of each term in the Partial eta2
+column.</div>
 </div>
 <p>Read the table from the interactions down. A significant interaction
 means that the effect of one factor depends on the level of the other,
 so the main effects cannot be interpreted alone. In that case, compare
 the levels of one factor within each level of the other (<strong>Within
-levels of</strong>).</p>
+levels of</strong>); the buttons of <strong>Next step</strong>
+(e.g. <strong>Post-hoc: season within depth.area</strong>) set these
+options and run the analysis again.</p>
 </div>
 <div id="parametric-4.-correlation" class="section level3"
 number="7.11.6">
@@ -5940,11 +6116,23 @@ r near 0. For monotonic but non-linear relationships, or data with
 outliers, use <strong>3. Rank correlation</strong> (Non-parametric). A
 correlation does not imply cause: both variables may depend on a third
 one (e.g. depth).</p>
+<div class="float">
+<img loading="lazy" src="images/cs-concept-pc.png" width="820"
+alt="Fig. S7.11.5 - Pearson’s r for positive, absent and negative linear relations. The last panel has a strong but curved relation with r near 0: r measures only linear relations, so look at the scatter plot." />
+<div class="figcaption">Fig. S7.11.5 - Pearson’s r for positive, absent
+and negative linear relations. The last panel has a strong but curved
+relation with r near 0: r measures only linear relations, so look at the
+scatter plot.</div>
+</div>
 <p>Tables: <strong>Correlation tests</strong> (N, r, confidence
 interval, statistic, p, adjusted p; pairs with fewer than 4 complete
-observations are not tested) and <strong>Correlation matrix</strong>.
-Plots: <strong>Heatmap</strong> (* adjusted p &lt; alpha) and
-<strong>Scatter plot</strong> with the least-squares line.</p>
+observations are not tested), <strong>Correlation matrix</strong> and
+<strong>Normality (Shapiro-Wilk)</strong> of each variable. Plots:
+<strong>Heatmap</strong> (* adjusted p &lt; alpha), <strong>Scatter
+plot</strong> with the least-squares line and <strong>Normal
+Q-Q</strong>. When a variable departs from normality, <strong>Next
+step</strong> suggests Spearman’s rank correlation, depending on the
+number of observations.</p>
 </div>
 <div id="parametric-5.-regression" class="section level3"
 number="7.11.7">
@@ -5958,6 +6146,14 @@ measures the fit to the same data. It is not an estimate of the error on
 new observations; for prediction, use the <a
 href="#supervised-algorithms">Supervised Algorithms</a>, which estimate
 that error by resampling.</p>
+<div class="float">
+<img loading="lazy" src="images/cs-concept-rg.png" width="820"
+alt="Fig. S7.11.6 - Simple regression (Y ~ X): the fitted line, with the residuals as vertical distances. Adding a factor (Y ~ X + Season): same slope, different intercepts. Interaction (Y ~ X * Season): the slope of X depends on the season." />
+<div class="figcaption">Fig. S7.11.6 - Simple regression (Y ~ X): the
+fitted line, with the residuals as vertical distances. Adding a factor
+(Y ~ X + Season): same slope, different intercepts. Interaction (Y ~ X *
+Season): the slope of X depends on the season.</div>
+</div>
 <table>
 <colgroup>
 <col width="50%" />
@@ -5971,14 +6167,30 @@ that error by resampling.</p>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Response</strong></td>
-<td>Numeric-Attribute variable.</td>
+<td><strong>Datalist</strong>, <strong>Response</strong> (Y)</td>
+<td>Datalist and Numeric-Attribute variable explained by the model.</td>
 </tr>
 <tr class="even">
+<td><strong>~ Datalist</strong> (X)</td>
+<td>Datalist of the predictors: the Y Datalist itself (default) or
+another Datalist, e.g. Y = a species of nema_araca and X = the
+environmental variables of envi_araca. With two Datalists, the
+observations are matched by their IDs, and those without a match are
+left out.</td>
+</tr>
+<tr class="odd">
 <td><strong>Numeric predictors</strong>, <strong>Factor
-predictors</strong></td>
+predictors</strong> (X)</td>
 <td>At least one predictor; factors are coded as contrasts with the
 first level.</td>
+</tr>
+<tr class="even">
+<td><strong>Interactions</strong> (X)</td>
+<td>Pairs of the chosen predictors. Without interactions the effect of
+each predictor is the same whatever the values of the others; an
+interaction a × b lets the effect of a change with b (e.g. a different
+slope of temperature in each season). It is written a * b, the same as a
++ b + a:b.</td>
 </tr>
 <tr class="odd">
 <td><strong>Standardize numeric predictors</strong></td>
@@ -5987,16 +6199,24 @@ the response per SD of each predictor).</td>
 </tr>
 </tbody>
 </table>
-<p>Tables: <strong>Coefficients</strong> (estimate, SE, t, p, confidence
-interval), <strong>Model fit</strong> (N, observations excluded, R²,
-adjusted R², residual SE, F test, AIC), <strong>ANOVA
-(sequential)</strong>, <strong>Residual checks</strong> (Shapiro-Wilk;
-Breusch-Pagan for constant variance) and <strong>Collinearity
-(VIF)</strong> with 2 or more numeric predictors (&gt; 5 moderate, &gt;
-10 high). Plots: <strong>Fitted line</strong> (one numeric predictor),
-<strong>Observed vs fitted</strong>, <strong>Residuals vs
-fitted</strong>, <strong>Residual Q-Q</strong>, <strong>Cook’s
-distance</strong> (reference line at 4/n).</p>
+<p>The <strong>Model formula</strong> box below the Setup shows the
+model in R notation before the run. Tables:
+<strong>Coefficients</strong> (estimate, SE, t, p, confidence interval),
+<strong>Model fit</strong> (N, observations excluded, R², adjusted R²,
+residual SE, F test, AIC), <strong>ANOVA (sequential)</strong>,
+<strong>Residual checks</strong> (Shapiro-Wilk; Breusch-Pagan for
+constant variance) and <strong>Collinearity (VIF)</strong> with 2 or
+more numeric predictors (&gt; 5 moderate, &gt; 10 high). Plots:
+<strong>Fitted line</strong> (one numeric predictor), <strong>Fitted
+lines by group</strong> (one numeric and one factor predictor; parallel
+lines, or one slope per group with their interaction), <strong>Observed
+vs fitted</strong>, <strong>Residuals vs fitted</strong>,
+<strong>Residual Q-Q</strong>, <strong>Cook’s distance</strong>
+(reference line at 4/n). When the variance of the residuals is not
+constant, <strong>Next step</strong> suggests a GLM with a family chosen
+from the values of the response (e.g. Gamma for positive skewed values),
+or a log transformation. <strong>Save model</strong> keeps the model for
+<a href="#parametric-9.-compare-models">9. Compare models</a>.</p>
 <p>Common problems:</p>
 <ul>
 <li>Correlated predictors (high VIF) make the coefficients unstable and
@@ -6022,6 +6242,15 @@ presence/absence, proportions and positive skewed values. The
 the response to the linear combination of predictors; for example, a log
 link keeps predicted counts positive. Coefficients are on the scale of
 the link.</p>
+<div class="float">
+<img loading="lazy" src="images/cs-concept-gl.png" width="820"
+alt="Fig. S7.11.7 - Counts with a Poisson GLM (log link): the curve never goes below zero, while a straight Gaussian line (dashed) predicts negative counts. Presence/absence with a binomial GLM (logit link): the probability of presence stays between 0 and 1, and the coefficients are log odds ratios." />
+<div class="figcaption">Fig. S7.11.7 - Counts with a Poisson GLM (log
+link): the curve never goes below zero, while a straight Gaussian line
+(dashed) predicts negative counts. Presence/absence with a binomial GLM
+(logit link): the probability of presence stays between 0 and 1, and the
+coefficients are log odds ratios.</div>
+</div>
 <table>
 <colgroup>
 <col width="33%" />
@@ -6078,12 +6307,27 @@ the link.</p>
 </tr>
 </tbody>
 </table>
-<p>The other options are <strong>Response</strong>, <strong>Numeric
-predictors</strong>, <strong>Factor predictors</strong>,
-<strong>Offset</strong> (a sampling effort such as area, volume or time,
-entered as log(offset), to model densities from counts) and
-<strong>Standardize numeric predictors</strong>. The response is checked
-against the family (e.g. non-negative integers for counts).</p>
+<p>The other options are as in <strong>5. Regression</strong>
+(<strong>Datalist</strong>, <strong>Response</strong>, <strong>~
+Datalist</strong>, <strong>Numeric predictors</strong>, <strong>Factor
+predictors</strong>, <strong>Interactions</strong>, <strong>Standardize
+numeric predictors</strong>), plus <strong>Offset</strong> (a sampling
+effort such as area, volume or time, entered as log(offset), to model
+densities from counts). The response is checked against the family
+(e.g. non-negative integers for counts).</p>
+<p>Below <strong>Family</strong>, a note suggests a family from the
+values of the response, applied only when you click
+<strong>Use</strong>: <strong>Gaussian</strong> when there are negative
+values, <strong>Binomial</strong> for only 0 and 1 (presence/absence),
+<strong>Quasi-binomial</strong> for proportions between 0 and 1,
+<strong>Negative binomial</strong> for counts whose variance is more
+than 1.5 times the mean (otherwise <strong>Poisson</strong>),
+<strong>Gamma</strong> for positive continuous values and
+<strong>Quasi-Poisson</strong> for non-negative continuous values with
+zeros (e.g. densities). When the chosen family is the suggested one, the
+note turns green. The suggestion is only a starting point: the Pearson
+dispersion of the fitted model says whether counts are overdispersed
+given the predictors.</p>
 <p>Tables:</p>
 <ul>
 <li><strong>Coefficients</strong>: z or t tests and Wald confidence
@@ -6097,16 +6341,22 @@ likelihood-ratio tests, or F tests for the families with an estimated
 dispersion.</li>
 </ul>
 <p>Plots: <strong>Fitted curve</strong> (one numeric predictor),
-<strong>Observed vs fitted</strong>, <strong>Residuals vs
+<strong>Fitted lines by group</strong> (one numeric predictor and a
+factor), <strong>Observed vs fitted</strong>, <strong>Residuals vs
 fitted</strong>, <strong>Residual Q-Q</strong>, <strong>Cook’s
-distance</strong>.</p>
+distance</strong>. <strong>Save model</strong> keeps the model for <a
+href="#parametric-9.-compare-models">9. Compare models</a>; models of
+the quasi families cannot be compared, because they have no
+likelihood.</p>
 <p>Common problems:</p>
 <ul>
 <li><strong>Overdispersion.</strong> Abundance counts usually vary more
 than a Poisson distribution allows. The p-values are then too small. A
 Pearson dispersion above 1.5 in a Poisson or binomial model is reported
 as overdispersion; switch to quasi-Poisson or negative binomial for
-counts, or quasi-binomial for proportions.</li>
+counts, or quasi-binomial for proportions (<strong>Next step</strong>
+offers <strong>Refit as negative binomial</strong> or <strong>Refit as
+quasi-binomial</strong>).</li>
 <li><strong>Proportions.</strong> Proportions are fitted without the
 number of trials, so each observation counts as one trial and the
 binomial standard errors are not reliable. Prefer quasi-binomial, which
@@ -6116,8 +6366,348 @@ observations, use <strong>Offset</strong> instead of dividing the counts
 by the effort.</li>
 </ul>
 </div>
-<div id="non-parametric-tests" class="section level3" number="7.11.9">
-<h3><span class="header-section-number">7.11.9</span> Non-parametric
+<div id="parametric-7.-mixed-models" class="section level3"
+number="7.11.9">
+<h3><span class="header-section-number">7.11.9</span> Parametric: 7.
+Mixed models</h3>
+<p>A mixed model is a regression (or GLM) for observations grouped in
+units sampled repeatedly, such as stations, transects or campaigns. The
+observations of a unit are more alike than those of different units, so
+they are not independent; a regression that ignores this treats them as
+independent replicates (pseudoreplication) and gives p-values that are
+too small. A <strong>random intercept</strong> for each unit takes this
+into account: each unit gets its own level, a random deviation from the
+overall intercept, while the effects of the predictors (the
+<strong>fixed effects</strong>) are shared. Only random intercepts are
+fitted (no random slopes).</p>
+<div class="float">
+<img loading="lazy" src="images/cs-concept-mm.png" width="820"
+alt="Fig. S7.11.8 - Each station has its own level (random intercept) around the overall line; the slope of the predictor is shared. Ignoring the stations mixes the variation among them with the effect of the predictor." />
+<div class="figcaption">Fig. S7.11.8 - Each station has its own level
+(random intercept) around the overall line; the slope of the predictor
+is shared. Ignoring the stations mixes the variation among them with the
+effect of the predictor.</div>
+</div>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Datalist</strong>, <strong>Response</strong>,
+<strong>Family</strong> (Y)</td>
+<td><strong>Gaussian (linear mixed model)</strong>, fitted with
+<code>nlme::lme</code>, for continuous values; <strong>Poisson
+(counts)</strong>, <strong>Binomial (presence/absence,
+proportions)</strong> and <strong>Gamma (positive continuous)</strong>,
+log link, for a generalized linear mixed model (GLMM), fitted by
+penalized quasi-likelihood (PQL, <code>MASS::glmmPQL</code>; Breslow
+&amp; Clayton, 1993).</td>
+</tr>
+<tr class="even">
+<td><strong>~ Datalist</strong>, <strong>Numeric predictors</strong>,
+<strong>Factor predictors</strong>, <strong>Interactions</strong>
+(X)</td>
+<td>The fixed effects, as in <strong>5. Regression</strong>. A factor
+chosen as random is not also used as fixed.</td>
+</tr>
+<tr class="odd">
+<td><strong>Random factors</strong> (Z)</td>
+<td>Factor-Attribute columns that group the observations (e.g. station,
+transect, campaign), with 3 or more levels, whose levels are a sample of
+many possible ones (with 2 levels, use the factor as fixed). With two or
+more, each one is nested in the previous one (e.g. area, then station:
+stations within areas).</td>
+</tr>
+<tr class="even">
+<td><strong>Estimation</strong></td>
+<td>Gaussian only: <strong>REML</strong> (default; better estimates of
+the variance components) or <strong>Maximum likelihood (ML)</strong>,
+needed to compare by AIC models with different fixed effects.</td>
+</tr>
+<tr class="odd">
+<td><strong>Standardize numeric predictors</strong></td>
+<td>Mean 0 and SD 1.</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>Model formula</strong> box shows the model as
+<code>y ~ x + f + (1 | station)</code>. The family suggestion works as
+in the GLM, among the families of this tab: overdispersed counts get
+Poisson, and proportions Binomial, because the PQL fit estimates the
+dispersion. When no family suits the response, e.g. non-negative
+continuous values with zeros such as densities, the note becomes an
+amber warning that suggests log(x+1) of the response with the Gaussian
+family.</p>
+<p>Tables:</p>
+<ul>
+<li><strong>Fixed effects</strong>: estimate, SE, df, t, p and
+confidence interval of each coefficient, read as in the Regression; with
+log and logit links, exp(Estimate) gives rate ratios or odds
+ratios.</li>
+<li><strong>Tests of the fixed terms (sequential)</strong>: F test of
+each term.</li>
+<li><strong>Variance components</strong>: the variance and SD of the
+random intercepts of each random factor and of the residual (within the
+groups), and their percentage of the total.</li>
+<li><strong>Model fit</strong>: N, observations excluded, number of
+groups, family and method; for the Gaussian model, marginal R² (fixed
+effects only) and conditional R² (fixed and random effects; Nakagawa
+&amp; Schielzeth, 2013), the intraclass correlation
+(<strong>ICC</strong>, the share of the variance not explained by the
+fixed effects that lies among the groups), logLik, AIC and BIC.</li>
+<li><strong>Residual checks</strong>: Shapiro-Wilk on the Pearson
+residuals.</li>
+</ul>
+<p>Plots: <strong>Random effects</strong> (the deviation of each group
+from the overall intercept), <strong>Observed vs fitted</strong>,
+<strong>Residuals vs fitted</strong>, <strong>Residual Q-Q</strong>.</p>
+<div class="float">
+<img loading="lazy" src="images/classic-mixed.png" width="820"
+alt="Fig. S7.11.9 - 7. Mixed models of MUD (envi_araca) with Bat (depth) and season as fixed effects and site as random factor (REML). The amber note below Family warns that no family of the tab suits these non-negative values with zeros; the Results show that about 40% of the variance not explained by the fixed effects is among the sites (ICC = 0.41), the Next step box and the Variance components table." />
+<div class="figcaption">Fig. S7.11.9 - 7. Mixed models of MUD
+(envi_araca) with Bat (depth) and season as fixed effects and site as
+random factor (REML). The amber note below Family warns that no family
+of the tab suits these non-negative values with zeros; the Results show
+that about 40% of the variance not explained by the fixed effects is
+among the sites (ICC = 0.41), the Next step box and the Variance
+components table.</div>
+</div>
+<p>A large ICC means that the observations of a group are strongly
+related and that the random factor is needed; <strong>Next step</strong>
+then points to the <strong>Random effects</strong> plot. When the ICC is
+below 0.05, the observations of a group are nearly independent and a
+regression without the random factor gives nearly the same results
+(<strong>Open Regression</strong>). The GLMM fitted by PQL has no
+likelihood, so it has no AIC and cannot be compared in <strong>9.
+Compare models</strong>; with few observations per group, binary data or
+small counts, its estimates are approximate.</p>
+</div>
+<div id="parametric-8.-gam" class="section level3" number="7.11.10">
+<h3><span class="header-section-number">7.11.10</span> Parametric: 8.
+GAM</h3>
+<p>A generalized additive model (GAM) is a GLM in which the effect of
+each numeric predictor is a smooth curve, s(x), estimated from the data,
+instead of a straight line (Wood, 2017). It suits responses along
+environmental gradients (depth, salinity, temperature), which often rise
+and fall or level off. The model is fitted with <code>mgcv::gam</code>,
+and the smoothness of each curve is chosen by REML.</p>
+<div class="float">
+<img loading="lazy" src="images/cs-concept-gm.png" width="820"
+alt="Fig. S7.11.10 - A straight line misses a response that peaks at intermediate values of the gradient; the smooth term follows it. The edf measures how curved it is (1 = straight)." />
+<div class="figcaption">Fig. S7.11.10 - A straight line misses a
+response that peaks at intermediate values of the gradient; the smooth
+term follows it. The edf measures how curved it is (1 = straight).</div>
+</div>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Datalist</strong>, <strong>Response</strong>,
+<strong>Family</strong> (Y)</td>
+<td>Families as in the GLM, with their usual links:
+<strong>Gaussian</strong>, <strong>Poisson</strong>, <strong>Negative
+binomial</strong>, <strong>Quasi-Poisson</strong>,
+<strong>Binomial</strong>, <strong>Quasi-binomial</strong>,
+<strong>Gamma</strong> (log link), and <strong>Tweedie</strong>, for
+non-negative values with many zeros, such as densities and biomass. The
+family suggestion works as in the GLM, but suggests Tweedie for
+non-negative continuous values with zeros.</td>
+</tr>
+<tr class="even">
+<td><strong>~ Datalist</strong>, <strong>Numeric predictors</strong>
+(X)</td>
+<td>At least one numeric predictor, with 4 or more different values;
+each one gets a smooth term s().</td>
+</tr>
+<tr class="odd">
+<td><strong>Factor predictors</strong> (X)</td>
+<td>Parametric terms, as in the GLM.</td>
+</tr>
+<tr class="even">
+<td><strong>Interactions</strong> (X)</td>
+<td>Numeric × factor: one smooth per level of the factor, s(x, by = f);
+numeric × numeric: a tensor interaction ti(x1, x2); factor × factor:
+f1:f2.</td>
+</tr>
+<tr class="odd">
+<td><strong>Basis dimension (k)</strong></td>
+<td>Maximum flexibility of each smooth (k − 1 degrees of freedom;
+default 10, reduced for predictors with few distinct values). The
+smoothness is chosen below this maximum; increase k when the basis
+dimension check says it may be too small.</td>
+</tr>
+</tbody>
+</table>
+<p>Tables:</p>
+<ul>
+<li><strong>Smooth terms</strong>: the effective degrees of freedom
+(<strong>edf</strong>: 1 = a straight line, larger = more curved), the
+test of each smooth and its <strong>Shape</strong> (about linear, edf
+&lt; 1.5; slightly curved, edf &lt; 3; curved).</li>
+<li><strong>Parametric terms</strong>: the intercept and the factor
+predictors.</li>
+<li><strong>Model fit</strong>: N, observations excluded, family and
+link, adjusted R², deviance explained, scale and AIC.</li>
+<li><strong>Basis dimension check (k)</strong>: k’, edf, k-index and p
+of each smooth (<code>mgcv::k.check</code>); <strong>k may be too
+small</strong> when the k-index is below 1 with a small p and the edf is
+close to k’.</li>
+</ul>
+<p>Plots: <strong>Partial effects</strong> (the shape of each smooth on
+the scale of the link, with its 95% confidence band and a rug of the
+observations; the other predictors are held at their median or first
+level), <strong>Observed vs fitted</strong>, <strong>Residuals vs
+fitted</strong>, <strong>Residual Q-Q</strong>.</p>
+<div class="float">
+<img loading="lazy" src="images/classic-gam.png" width="820"
+alt="Fig. S7.11.11 - 8. GAM of MUD (envi_araca) with a smooth of Bat (depth) and season, Tweedie family (suggested from the values of MUD and applied with Use). The Plot options box is shown with the plots; the Partial effects plot shows the non-linear effect of depth on the log scale, and Next step points to it because the smooth is significant and curved." />
+<div class="figcaption">Fig. S7.11.11 - 8. GAM of MUD (envi_araca) with
+a smooth of Bat (depth) and season, Tweedie family (suggested from the
+values of MUD and applied with Use). The Plot options box is shown with
+the plots; the Partial effects plot shows the non-linear effect of depth
+on the log scale, and Next step points to it because the smooth is
+significant and curved.</div>
+</div>
+<p><strong>Next step</strong> offers <strong>Run with k = …</strong>
+(twice the current k) when the basis dimension may be too small. When
+all the smooth terms are about linear, it opens <strong>5.
+Regression</strong> (Gaussian family) or <strong>6. GLM</strong> with
+the same response and predictors, because straight lines describe the
+data as well and are simpler to report. The p-values of the smooth terms
+are approximate; interpret the shape of the curves only within the range
+of the observations.</p>
+</div>
+<div id="parametric-9.-compare-models" class="section level3"
+number="7.11.11">
+<h3><span class="header-section-number">7.11.11</span> Parametric: 9.
+Compare models</h3>
+<p>Information criteria rank models fitted to the same data by balancing
+the fit (the log-likelihood) and the number of parameters (k): AIC = −2
+logLik + 2k, the lower the better (Burnham &amp; Anderson, 2002). Unlike
+the p-values of the terms, they compare models that are not nested, such
+as different sets of predictors, a regression and a GAM, or models with
+and without a random factor.</p>
+<div class="float">
+<img loading="lazy" src="images/cs-concept-cm.png" width="820"
+alt="Fig. S7.11.12 - Four candidate models of the same response: the quadratic one (M3) gets most of the weight; the cubic one (M4) fits no better and is penalized for its extra parameter." />
+<div class="figcaption">Fig. S7.11.12 - Four candidate models of the
+same response: the quadratic one (M3) gets most of the weight; the cubic
+one (M4) fits no better and is penalized for its extra parameter.</div>
+</div>
+<p>To compare models, fit them in <strong>5. Regression</strong>,
+<strong>6. GLM</strong>, <strong>7. Mixed models</strong> and <strong>8.
+GAM</strong>, and click <strong>Save model</strong> in their Results
+after each run. Each saved model gets a name (M1, M2, …) and is kept
+during the session (it is not saved in the Datalist or in a Savepoint);
+saving the same model twice is refused.</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Saved models</strong></td>
+<td>The models to compare, listed with their type, family, formula and
+N; newly saved models are added to the selection. <strong>Remove the
+chosen models</strong> deletes them from the list.</td>
+</tr>
+<tr class="even">
+<td><strong>Criterion</strong></td>
+<td><strong>AICc</strong> (default): AIC corrected for small samples
+(Hurvich &amp; Tsai, 1989), recommended when n/k &lt; 40 and fine
+otherwise; <strong>AIC</strong>; <strong>BIC</strong>, which penalizes
+the parameters more and favours simpler models.</td>
+</tr>
+</tbody>
+</table>
+<p>Models are compared only when they have a likelihood and were fitted
+to the same response, of the same Datalist, and to the same
+observations. The largest set of chosen models that meets these
+conditions is compared, and the others are listed in <strong>Not
+compared</strong>, with the reason:</p>
+<ul>
+<li>quasi families (quasi-Poisson, quasi-binomial) and GLMM fitted by
+PQL have no likelihood, so no AIC;</li>
+<li>another response, or other observations: missing values in a
+predictor leave observations out, so a model with that predictor uses
+fewer observations; another X Datalist can also change the
+observations;</li>
+<li>mixed models fitted by REML are compared only with other REML models
+with the same fixed effects. To compare fixed effects, or a mixed model
+with a regression, GLM or GAM, fit it by ML (<strong>Estimation</strong>
+in Mixed models).</li>
+</ul>
+<p>Tables:</p>
+<ul>
+<li><strong>Model comparison</strong>: model, type, family, formula, N,
+k, logLik, AIC, AICc, BIC and, for the chosen criterion, the difference
+to the best model (<strong>Δ</strong>), the <strong>weight</strong> of
+each model and the <strong>Evidence ratio</strong>, sorted from the best
+model. The k of a GAM uses its effective degrees of freedom, so it is
+not an integer.</li>
+<li><strong>Not compared</strong>: the chosen models left out, and
+why.</li>
+<li><strong>Saved models</strong>: all the chosen models, with their
+criteria.</li>
+</ul>
+<p>Plots: <strong>Weights</strong> and <strong>Differences</strong> (Δ
+of each model, with dashed lines at 2 and 7).</p>
+<div class="float">
+<img loading="lazy" src="images/classic-compare-models.png" width="820"
+alt="Fig. S7.11.13 - 9. Compare models with six models of MUD (envi_araca) saved from 5. Regression (M1, M2), 8. GAM (Gaussian; M3, M6) and 7. Mixed models (M4 by ML, M5 by REML). The two GAMs have ΔAICc &lt; 2 and share the weight, so the interpretation suggests the simpler one or reporting both; M5, fitted by REML, is in the Not compared table. The Parameters box is hidden in this figure so that the whole table is visible." />
+<div class="figcaption">Fig. S7.11.13 - 9. Compare models with six
+models of MUD (envi_araca) saved from 5. Regression (M1, M2), 8. GAM
+(Gaussian; M3, M6) and 7. Mixed models (M4 by ML, M5 by REML). The two
+GAMs have ΔAICc &lt; 2 and share the weight, so the interpretation
+suggests the simpler one or reporting both; M5, fitted by REML, is in
+the Not compared table. The Parameters box is hidden in this figure so
+that the whole table is visible.</div>
+</div>
+<div class="float">
+<img loading="lazy" src="images/classic-compare-weights.png" width="820"
+alt="Fig. S7.11.14 - Weights plot of the same comparison, with the Plot options box." />
+<div class="figcaption">Fig. S7.11.14 - Weights plot of the same
+comparison, with the Plot options box.</div>
+</div>
+<p>How to read the comparison:</p>
+<ul>
+<li><strong>Δ</strong>: below 2, similar support; 4 to 7, considerably
+less; above 10, essentially none.</li>
+<li><strong>Weight</strong> (Akaike weight): the probability that each
+model is the best one of the set; the weights sum to 1.</li>
+<li><strong>Evidence ratio</strong>: how many times the best model is
+more likely than each other model.</li>
+</ul>
+<p>A criterion only ranks the models of the set: the best one may still
+fit poorly, so check its residuals. When the differences are small,
+prefer the simplest model or report the models together.</p>
+</div>
+<div id="non-parametric-tests" class="section level3" number="7.11.12">
+<h3><span class="header-section-number">7.11.12</span> Non-parametric
 tests</h3>
 <p>Rank-based tests replace the values by their ranks. They do not
 assume normality, are robust to outliers, and also work for ordinal
@@ -6143,10 +6733,15 @@ with very small samples they have little power.</p>
 <td><strong>1. Two groups</strong></td>
 <td><strong>Mann-Whitney U (Wilcoxon rank-sum)</strong> for independent
 groups; <strong>Wilcoxon signed-rank (paired)</strong> with a
-<strong>Pairs</strong> factor. Options as in t tests.</td>
+<strong>Pairs</strong> factor; <strong>Wilcoxon signed-rank (one sample,
+vs a reference value)</strong>, which compares the values of one
+variable with the <strong>Reference value</strong>. Other options
+(<strong>Alternative</strong>, <strong>Correction across
+variables</strong>) as in t tests.</td>
 <td>Medians, location difference and confidence interval, statistic, p,
 effect size <span class="math inline">\(r = \lvert
-Z\rvert/\sqrt{N}\)</span>; Boxplot, Mean and CI, Paired lines.</td>
+Z\rvert/\sqrt{N}\)</span>; Boxplot, Mean and CI, Paired lines,
+<strong>Boxplot and reference</strong> (one sample).</td>
 </tr>
 <tr class="even">
 <td><strong>2. Several groups</strong></td>
@@ -6154,12 +6749,16 @@ Z\rvert/\sqrt{N}\)</span>; Boxplot, Mean and CI, Paired lines.</td>
 <strong>Friedman (blocks)</strong> (groups within
 <strong>Blocks</strong>, e.g. the same stations in each season;
 replicates in a block are averaged and blocks without every group are
-left out); <strong>Post-hoc correction</strong>.</td>
+left out); <strong>Post-hoc test</strong> after Kruskal-Wallis:
+<strong>Dunn</strong> (default; Dunn, 1964), which compares the mean
+ranks of the groups using the ranks of the Kruskal-Wallis test, or
+<strong>Pairwise Wilcoxon rank-sum</strong>; <strong>Post-hoc
+correction</strong>; <strong>Correction across variables</strong>.</td>
 <td>Kruskal-Wallis: H, df, p, epsilon squared (<span
-class="math inline">\(H/(n-1)\)</span>), pairwise Wilcoxon rank-sum
-tests. Friedman: chi-squared, p, Kendall’s W, pairwise Wilcoxon
-signed-rank tests paired by block. Boxplot, Mean and CI / Block
-lines.</td>
+class="math inline">\(H/(n-1)\)</span>), post-hoc tests (Dunn: mean rank
+difference, z, p and corrected p). Friedman: chi-squared, p, Kendall’s
+W, pairwise Wilcoxon signed-rank tests paired by block. Boxplot, Mean
+and CI / Block lines.</td>
 </tr>
 <tr class="odd">
 <td><strong>3. Rank correlation</strong></td>
@@ -6183,9 +6782,42 @@ fewer observations than expected).</td>
 </tr>
 </tbody>
 </table>
+<div class="float">
+<img loading="lazy" src="images/cs-concept-nt.png" width="820"
+alt="Fig. S7.11.15 - Two groups (Mann-Whitney): one extreme value pulls the mean of Group 2 (bars = means); after ranking all values, it is just the largest rank, so the test is robust to it." />
+<div class="figcaption">Fig. S7.11.15 - Two groups (Mann-Whitney): one
+extreme value pulls the mean of Group 2 (bars = means); after ranking
+all values, it is just the largest rank, so the test is robust to
+it.</div>
 </div>
-<div id="multivariate-tests" class="section level3" number="7.11.10">
-<h3><span class="header-section-number">7.11.10</span> Multivariate
+<div class="float">
+<img loading="lazy" src="images/cs-concept-nk.png" width="820"
+alt="Fig. S7.11.16 - Several groups: Kruskal-Wallis ranks all values together and compares the mean ranks of independent groups; Friedman ranks the values within each block (e.g. site), which removes the block effect." />
+<div class="figcaption">Fig. S7.11.16 - Several groups: Kruskal-Wallis
+ranks all values together and compares the mean ranks of independent
+groups; Friedman ranks the values within each block (e.g. site), which
+removes the block effect.</div>
+</div>
+<div class="float">
+<img loading="lazy" src="images/cs-concept-nc.png" width="820"
+alt="Fig. S7.11.17 - Rank correlation: Y always increases with X, but not along a line. Spearman’s rho is the Pearson correlation of the ranks, where a monotonic relation becomes a straight line." />
+<div class="figcaption">Fig. S7.11.17 - Rank correlation: Y always
+increases with X, but not along a line. Spearman’s rho is the Pearson
+correlation of the ranks, where a monotonic relation becomes a straight
+line.</div>
+</div>
+<div class="float">
+<img loading="lazy" src="images/cs-concept-ct.png" width="820"
+alt="Fig. S7.11.18 - Contingency table, e.g. a taxon found by season and zone: observed and expected counts (expected = no association), and standardized residuals showing the cells with more (blue) or fewer (orange) observations than expected, with chi-square and Cramér’s V." />
+<div class="figcaption">Fig. S7.11.18 - Contingency table, e.g. a taxon
+found by season and zone: observed and expected counts (expected = no
+association), and standardized residuals showing the cells with more
+(blue) or fewer (orange) observations than expected, with chi-square and
+Cramér’s V.</div>
+</div>
+</div>
+<div id="multivariate-tests" class="section level3" number="7.11.13">
+<h3><span class="header-section-number">7.11.13</span> Multivariate
 tests</h3>
 <p>These tests analyse many response variables at once, e.g. the
 abundances of all species, by comparing the distances between
@@ -6217,8 +6849,8 @@ assume that observations are exchangeable under the null hypothesis, not
 that they are normal.</p>
 </div>
 <div id="multivariate-1.-permanova" class="section level3"
-number="7.11.11">
-<h3><span class="header-section-number">7.11.11</span> Multivariate: 1.
+number="7.11.14">
+<h3><span class="header-section-number">7.11.14</span> Multivariate: 1.
 PERMANOVA</h3>
 <p>Permutational multivariate analysis of variance (Anderson, 2001), as
 implemented in PERMANOVA+ (Anderson et al., 2008), is the multivariate
@@ -6227,6 +6859,15 @@ samples, measured in the chosen distance, among the terms of the design,
 and tests whether the group centroids differ. It accepts the same kinds
 of designs as ANOVA, and the same advice applies: enter the design as it
 was sampled.</p>
+<div class="float">
+<img loading="lazy" src="images/cs-concept-pm.png" width="820"
+alt="Fig. S7.11.19 - PERMANOVA compares the centroids of the groups in the space of the chosen distance (pseudo-F = among-centroid / within-group variation). Groups with the same centroid but different spread can also give a significant result: check the dispersions with PERMDISP." />
+<div class="figcaption">Fig. S7.11.19 - PERMANOVA compares the centroids
+of the groups in the space of the chosen distance (pseudo-F =
+among-centroid / within-group variation). Groups with the same centroid
+but different spread can also give a significant result: check the
+dispersions with PERMDISP.</div>
+</div>
 <table>
 <colgroup>
 <col width="50%" />
@@ -6299,13 +6940,23 @@ group means and pair-wise tests) and <strong>Pseudo-F2</strong>. Plots:
 centroids</strong>, <strong>Residual PCO (effects removed)</strong>
 (after removing the selected <strong>Terms</strong>), <strong>Components
 of variation</strong>, <strong>PERMDISP distances</strong>.</p>
+<p><strong>Next step</strong> offers the pair-wise tests of the
+significant terms (within the levels of the other factor when the
+interaction is significant), PERMDISP for the first significant fixed
+factor, to tell differences in location from differences in dispersion,
+and <strong>Open SIMPER</strong> and <strong>Open Indicator
+species</strong>, which open these <a
+href="#bio-simper-analysis">Biodiversity tools</a> with the same
+Datalist and the factor, to find the species that make the groups
+differ.</p>
 <div class="float">
 <img loading="lazy" src="images/classic-permanova.png" width="740"
-alt="Fig. S7.11.2 - PERMANOVA of nema_araca (Square root, Bray-Curtis, season × depth.area, 999 permutations) with PERMDISP for depth.area: all terms are significant, and the interpretation warns that the dispersions also differ." />
-<div class="figcaption">Fig. S7.11.2 - PERMANOVA of nema_araca (Square
-root, Bray-Curtis, season × depth.area, 999 permutations) with PERMDISP
-for depth.area: all terms are significant, and the interpretation warns
-that the dispersions also differ.</div>
+alt="Fig. S7.11.20 - Results of a PERMANOVA of nema_araca (Square root, Bray-Curtis, season × depth.area, 999 permutations) with PERMDISP for depth.area: the interpretation, the Next step box (pair-wise tests, PERMDISP for season, Open SIMPER and Open Indicator species) and the PERMANOVA table." />
+<div class="figcaption">Fig. S7.11.20 - Results of a PERMANOVA of
+nema_araca (Square root, Bray-Curtis, season × depth.area, 999
+permutations) with PERMDISP for depth.area: the interpretation, the Next
+step box (pair-wise tests, PERMDISP for season, Open SIMPER and Open
+Indicator species) and the PERMANOVA table.</div>
 </div>
 <div class="callout-note">
 <p>PERMANOVA is sensitive to differences in dispersion, especially in
@@ -6315,8 +6966,8 @@ location.</p>
 </div>
 </div>
 <div id="multivariate-2.-anosim" class="section level3"
-number="7.11.12">
-<h3><span class="header-section-number">7.11.12</span> Multivariate: 2.
+number="7.11.15">
+<h3><span class="header-section-number">7.11.15</span> Multivariate: 2.
 ANOSIM</h3>
 <p>Analysis of similarities (Clarke, 1993) tests whether observations
 are more similar within the levels of a <strong>Groups</strong> factor
@@ -6325,6 +6976,14 @@ groups with the ranks within groups. It handles one factor only; use
 PERMANOVA for designs with several factors. Pairwise ANOSIM tests
 compare every pair of groups, with a <strong>Pairwise
 correction</strong>.</p>
+<div class="float">
+<img loading="lazy" src="images/cs-concept-ao.png" width="820"
+alt="Fig. S7.11.21 - ANOSIM ranks all distances between samples; when the groups are separated, the ranks within groups (outlined blocks) are small. R = (mean rank between − mean rank within) / (M/2)." />
+<div class="figcaption">Fig. S7.11.21 - ANOSIM ranks all distances
+between samples; when the groups are separated, the ranks within groups
+(outlined blocks) are small. R = (mean rank between − mean rank within)
+/ (M/2).</div>
+</div>
 <p>R ranges from −1 to 1. Near 1, the groups are well separated; near 0,
 there is no separation. Following Clarke &amp; Gorley (2001), the
 interpretation describes R &gt; 0.75 as well separated, R &gt; 0.5 as
@@ -6335,11 +6994,14 @@ p. Like PERMANOVA, ANOSIM also responds to differences in dispersion
 among groups.</p>
 <p>Tables: <strong>Global test</strong> and <strong>Pairwise
 tests</strong>. Plot: <strong>Ranked dissimilarities</strong> within and
-between groups.</p>
+between groups. When the global test is significant, <strong>Next
+step</strong> points to the pairwise tests and offers <strong>Open
+SIMPER</strong> and <strong>Open Indicator species</strong> for the
+<strong>Groups</strong> factor, as in PERMANOVA.</p>
 </div>
 <div id="multivariate-3.-mantel" class="section level3"
-number="7.11.13">
-<h3><span class="header-section-number">7.11.13</span> Multivariate: 3.
+number="7.11.16">
+<h3><span class="header-section-number">7.11.16</span> Multivariate: 3.
 Mantel</h3>
 <p>The Mantel test (Mantel, 1967) asks whether two distance matrices are
 correlated: are observations that are far apart in one matrix (e.g. in
@@ -6349,6 +7011,15 @@ as whether community dissimilarity increases with geographic distance.
 The Mantel r is a correlation between distances, not between the
 original variables, and it is usually small even for clear
 relationships.</p>
+<div class="float">
+<img loading="lazy" src="images/cs-concept-mt.png" width="820"
+alt="Fig. S7.11.22 - Mantel test: two distance matrices of the same samples (e.g. composition and environment, or geographic distance). Mantel r is the correlation between the two sets of pairwise distances; the p-value comes from permuting the samples." />
+<div class="figcaption">Fig. S7.11.22 - Mantel test: two distance
+matrices of the same samples (e.g. composition and environment, or
+geographic distance). Mantel r is the correlation between the two sets
+of pairwise distances; the p-value comes from permuting the
+samples.</div>
+</div>
 <p>Matrix X comes from the selected variables of the Datalist.
 <strong>Matrix Y</strong> comes from the <strong>Geographic
 distance</strong> between the observations (Coords-Attribute) or from
@@ -6480,6 +7151,16 @@ alt="Fig. S8.1.1 - Data Bank with drivers_fza selected: attribute buttons (Numer
 selected: attribute buttons (Numeric, Factor, Coords, Temporal,
 Base-shape/Layer-shape, Extra-shape) and the Numeric-Attribute table
 with 2400 rows, 16 columns and 0 NAs.</div>
+</div>
+<div class="float" id="fig_databank_help">
+<img loading="lazy" src="images/databank-help.png" width="820"
+alt="Fig. S8.1.2 - How to read the Data Bank: (1) choose the Datalist in the picker, (2) go through the attribute buttons, (3) download the view. Each card shows what a button opens; Temporal, SOM and Supervised Models appear only when the Datalist has them. All attributes share the same observations (S2 is the same row everywhere). The same figure opens from the ? next to the Data Bank title." />
+<div class="figcaption">Fig. S8.1.2 - How to read the Data Bank: (1)
+choose the Datalist in the picker, (2) go through the attribute buttons,
+(3) download the view. Each card shows what a button opens; Temporal,
+SOM and Supervised Models appear only when the Datalist has them. All
+attributes share the same observations (S2 is the same row everywhere).
+The same figure opens from the ? next to the Data Bank title.</div>
 </div>
 </div>
 </div>
@@ -9732,7 +10413,7 @@ Formula
 </summary>
 <p><span class="math display">\[I_i=\frac{z_i}{m_2}\sum_j w_{ij}\,z_j,
 \qquad m_2=\frac{1}{n}\sum_i z_i^2\]</span> (with <span
-class="math inline">\(z_i = x_i - ar{x}\)</span> and <span
+class="math inline">\(z_i = x_i - \bar{x}\)</span> and <span
 class="math inline">\(w_{ij}\)</span> the spatial weights)</p>
 </details>
 <p>The p-values use the normal approximation under conditional
@@ -9803,20 +10484,24 @@ chosen level.</td>
 I</strong>.</td>
 </tr>
 <tr class="odd">
-<td><strong>Point size</strong>, <strong>Base size</strong></td>
-<td>Size of the points and base font size.</td>
-</tr>
-<tr class="even">
-<td><strong>Show base and layer shapes</strong></td>
-<td>Draws the Base-Shape and Layer-Shape of the Datalist under the
-points.</td>
+<td><strong>Point size</strong></td>
+<td>Size of the points.</td>
 </tr>
 </tbody>
 </table>
-<p>The <strong>LISA map</strong> shows the clusters, with the number of
-observations per cluster below it, and <strong>Local statistics</strong>
-lists, for each observation, the value, local I, expected value, z, p
-and adjusted p, and the cluster. In <strong>Save clusters</strong>,
+<p>The map is drawn in the <strong>Plot Engine</strong> box, which has
+three tabs. <strong>Leaflet</strong> shows the clusters over a tile map
+chosen in <strong>Map Style</strong>; it needs no shapes.
+<strong>GGplot</strong> draws a static map with the same options as the
+other Spatial Tools maps: Base and Layer Shape, titles, axes in the
+<strong>B&amp;W Blocks</strong> (default) or <strong>Classic</strong>
+style, scale bar, north arrow and legend. These boxes appear only on
+this tab. <strong>Local statistics</strong> lists, for each observation,
+the value, local I, expected value, z, p, adjusted p and the cluster.
+GGplot opens by default when the Datalist has shapes, and Leaflet when
+it has none. The number of observations per cluster is shown below the
+map, and <strong>Download</strong> saves the Leaflet map as an image,
+the GGplot figure or the table. In <strong>Save clusters</strong>,
 <strong>Save</strong> adds the clusters to the Factor-Attribute of the
 Datalist as a new column (by default
 <code>LISA_&lt;variable&gt;</code>); observations outside the Data setup
@@ -9831,10 +10516,12 @@ alone. Use an adjustment such as <strong>FDR
 <div style="text-align: center">
 <div class="float">
 <img loading="lazy" src="images/autocorrelation-lisa.png"
-alt="Fig. S8.4.4 - Local Moran (LISA) of MUD with k = 4 nearest-neighbour weights: cluster map (9 High-High, 1 Low-High, 27 not significant among 37 locations) and the Spatial weights box." />
-<div class="figcaption">Fig. S8.4.4 - Local Moran (LISA) of MUD with k =
-4 nearest-neighbour weights: cluster map (9 High-High, 1 Low-High, 27
-not significant among 37 locations) and the Spatial weights box.</div>
+alt="Fig. S8.4.4 - Local Moran (LISA) of the sea surface temperature (analysed_sst, drivers_fza, Same point = mean) with k = 4 nearest-neighbour weights: GGplot cluster map with B&amp;W axes, north arrow and scale bar (5 High-High, 7 Low-Low and 28 not significant among 40 locations)." />
+<div class="figcaption">Fig. S8.4.4 - Local Moran (LISA) of the sea
+surface temperature (analysed_sst, drivers_fza, Same point = mean) with
+k = 4 nearest-neighbour weights: GGplot cluster map with B&amp;W axes,
+north arrow and scale bar (5 High-High, 7 Low-Low and 28 not significant
+among 40 locations).</div>
 </div>
 </div>
 </div>
@@ -10705,6 +11392,20 @@ and its <strong>Distances</strong> (default <code>euclidean</code>). Use
 the second and later layers must contain the same observations (row
 names) as the first one. The model is saved in the Datalist of the first
 layer.</p>
+<div class="float" id="fig_supersom_concept">
+<img loading="lazy" src="images/supersom-concept.png" width="820"
+alt="Fig. S8.5.1.2 - SuperSOM. (1) Two layers measured on the same sites (fauna and environment), each with its own weight. (2) One grid, one plane of codebook vectors per layer: the BMU of an observation is the neuron (column) with the smallest weighted sum of the layer distances. (3) The neurons group sites with similar fauna and similar environment, and a new site with only the environment layer gets the fauna part of its BMU codebook as the prediction. The same figure, with examples of when to use a SuperSOM (including a light spatial layer of coordinates and depth), opens from the ? next to the supersom switch." />
+<div class="figcaption">Fig. S8.5.1.2 - SuperSOM. (1) Two layers
+measured on the same sites (fauna and environment), each with its own
+weight. (2) One grid, one plane of codebook vectors per layer: the BMU
+of an observation is the neuron (column) with the smallest weighted sum
+of the layer distances. (3) The neurons group sites with similar fauna
+and similar environment, and a new site with only the environment layer
+gets the fauna part of its BMU codebook as the prediction. The same
+figure, with examples of when to use a SuperSOM (including a light
+spatial layer of coordinates and depth), opens from the ? next to the
+supersom switch.</div>
+</div>
 </div>
 <div id="som-training" class="section level4 unnumbered">
 <h4 class="unnumbered">1. Training</h4>
@@ -14970,21 +15671,46 @@ Borderline-SMOTE)</td>
 <tr class="even">
 <td>Options &gt; Classic Statistics</td>
 <td>Assumption tests (Shapiro-Wilk, Levene, Bartlett, Fligner-Killeen),
-t tests, ANOVA with fixed and random factors, correlation, linear
-regression, GLM</td>
+t tests (independent, paired, one-sample), ANOVA with fixed and random
+factors, correlation, linear regression, GLM</td>
 <td>ANOVA, GLM</td>
 <td>stats, MASS, iMESc</td>
-<td>Underwood (1997)</td>
+<td>Underwood (1997); Nelder &amp; Wedderburn (1972)</td>
 </tr>
 <tr class="odd">
 <td></td>
-<td>Mann-Whitney, Wilcoxon, Kruskal-Wallis, Friedman, rank correlations,
-chi-square and Fisher tests</td>
-<td>-</td>
-<td>stats</td>
-<td>-</td>
+<td>Linear and generalized linear mixed models with random intercepts
+(GLMM by penalized quasi-likelihood)</td>
+<td>LMM, GLMM</td>
+<td>nlme, MASS</td>
+<td>Pinheiro &amp; Bates (2000); Breslow &amp; Clayton (1993); Nakagawa
+&amp; Schielzeth (2013)</td>
 </tr>
 <tr class="even">
+<td></td>
+<td>Generalized additive models</td>
+<td>GAM</td>
+<td>mgcv</td>
+<td>Wood (2017)</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Model comparison by information criteria (AICc, AIC, BIC) and Akaike
+weights</td>
+<td>-</td>
+<td>iMESc</td>
+<td>Burnham &amp; Anderson (2002); Hurvich &amp; Tsai (1989)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Mann-Whitney, Wilcoxon (paired and one-sample), Kruskal-Wallis with
+Dunn’s post-hoc test, Friedman, rank correlations, chi-square and Fisher
+tests</td>
+<td>-</td>
+<td>stats, iMESc</td>
+<td>Dunn (1964)</td>
+</tr>
+<tr class="odd">
 <td></td>
 <td>Permutational multivariate analysis of variance and test of
 multivariate dispersions</td>
@@ -14992,14 +15718,14 @@ multivariate dispersions</td>
 <td>iMESc, vegan</td>
 <td>Anderson (2001, 2006)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td>Analysis of similarities</td>
 <td>ANOSIM</td>
 <td>vegan</td>
 <td>Clarke (1993)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td></td>
 <td>Mantel and partial Mantel tests</td>
 <td>-</td>
@@ -15015,8 +15741,9 @@ functions</h1>
 <p>This section lists the main R packages used by iMESc and the
 functions taken from them. The lists are not exhaustive. The version is
 the minimum version installed by the iMESc installer
-(<code>install_imesc</code>); <code>MASS</code>, <code>cluster</code>
-and <code>stats</code> are distributed with R.</p>
+(<code>install_imesc</code>); <code>MASS</code>, <code>cluster</code>,
+<code>mgcv</code>, <code>nlme</code> and <code>stats</code> are
+distributed with R.</p>
 <div id="table-1-packages-and-functions-for-analytical-tasks"
 class="section level2" number="10.1">
 <h2><span class="header-section-number">10.1</span> Table 1: Packages
@@ -15227,7 +15954,7 @@ and Functions for Analytical Tasks</h2>
 <tr class="even">
 <td><code>MASS</code></td>
 <td>(R)</td>
-<td><code>glm.nb</code></td>
+<td><code>glm.nb</code>, <code>glmmPQL</code></td>
 <td>Classic Statistics, Pre-processing tools</td>
 </tr>
 <tr class="odd">
@@ -15238,22 +15965,36 @@ and Functions for Analytical Tasks</h2>
 <td>Supervised Algorithms</td>
 </tr>
 <tr class="even">
+<td><code>mgcv</code></td>
+<td>(R)</td>
+<td><code>gam</code>, <code>k.check</code>, <code>nb</code>,
+<code>tw</code></td>
+<td>Classic Statistics</td>
+</tr>
+<tr class="odd">
 <td><code>mice</code></td>
 <td>3.16.0</td>
 <td><code>mice</code>, <code>complete</code></td>
 <td>Pre-processing tools</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>monmlp</code></td>
 <td>1.1.5</td>
 <td><code>monmlp.fit</code> (through caret)</td>
 <td>Supervised Algorithms</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>NeuralNetTools</code></td>
 <td>1.5.3</td>
 <td><code>neuralweights</code></td>
 <td>Supervised Algorithms</td>
+</tr>
+<tr class="even">
+<td><code>nlme</code></td>
+<td>(R)</td>
+<td><code>lme</code>, <code>lmeControl</code>, <code>VarCorr</code>,
+<code>fixef</code>, <code>ranef</code></td>
+<td>Classic Statistics</td>
 </tr>
 <tr class="odd">
 <td><code>nnet</code></td>
@@ -16600,9 +17341,18 @@ class="uri">https://doi.org/10.1111/j.2517-6161.1964.tb00553.x</a></p>
 class="uri">https://doi.org/10.1023/A:1010933404324</a></p>
 <p>Breiman, L., Friedman, J. H., Olshen, R. A., &amp; Stone, C. J.
 (1984). <em>Classification and regression trees</em>. Wadsworth.</p>
+<p>Breslow, N. E., &amp; Clayton, D. G. (1993). Approximate inference in
+generalized linear mixed models. <em>Journal of the American Statistical
+Association</em>, <em>88</em>(421), 9–25. <a
+href="https://doi.org/10.1080/01621459.1993.10594284"
+class="uri">https://doi.org/10.1080/01621459.1993.10594284</a></p>
 <p>Brown, M. B., &amp; Forsythe, A. B. (1974). Robust tests for the
 equality of variances. <em>Journal of the American Statistical
 Association, 69</em>(346), 364–367.</p>
+<p>Burnham, K. P., &amp; Anderson, D. R. (2002). <em>Model selection and
+multimodel inference: A practical information-theoretic approach</em>
+(2nd ed.). Springer. <a href="https://doi.org/10.1007/b97636"
+class="uri">https://doi.org/10.1007/b97636</a></p>
 <p>Campello, R. J. G. B., Moulavi, D., &amp; Sander, J. (2013).
 Density-based clustering based on hierarchical density estimates. In
 <em>Advances in Knowledge Discovery and Data Mining (PAKDD 2013)</em>,
@@ -16679,6 +17429,10 @@ indicator species: The need for a flexible asymmetrical approach.
 <em>Ecological Monographs</em>, <em>67</em>(3), 345–366. <a
 href="https://doi.org/10.1890/0012-9615(1997)067%5B0345:SAAIST%5D2.0.CO;2"
 class="uri">https://doi.org/10.1890/0012-9615(1997)067[0345:SAAIST]2.0.CO;2</a></p>
+<p>Dunn, O. J. (1964). Multiple comparisons using rank sums.
+<em>Technometrics</em>, <em>6</em>(3), 241–252. <a
+href="https://doi.org/10.1080/00401706.1964.10490181"
+class="uri">https://doi.org/10.1080/00401706.1964.10490181</a></p>
 <p>Ester, M., Kriegel, H.-P., Sander, J., &amp; Xu, X. (1996). A
 density-based algorithm for discovering clusters in large spatial
 databases with noise. In <em>Proceedings of the Second International
@@ -16743,6 +17497,10 @@ class="uri">https://doi.org/10.1198/106186006X133933</a></p>
 <em>Journal of Classification</em>, <em>2</em>(1), 193–218. <a
 href="https://doi.org/10.1007/BF01908075"
 class="uri">https://doi.org/10.1007/BF01908075</a></p>
+<p>Hurvich, C. M., &amp; Tsai, C.-L. (1989). Regression and time series
+model selection in small samples. <em>Biometrika</em>, <em>76</em>(2),
+297–307. <a href="https://doi.org/10.1093/biomet/76.2.297"
+class="uri">https://doi.org/10.1093/biomet/76.2.297</a></p>
 <p>Iglewicz, B., &amp; Hoaglin, D. C. (1993). <em>How to detect and
 handle outliers</em>. ASQC Quality Press.</p>
 <p>Jackson, D. A. (1993). Stopping rules in principal components
@@ -16834,6 +17592,11 @@ agglomerative clustering method: Which algorithms implement Ward’s
 criterion? <em>Journal of Classification</em>, <em>31</em>(3), 274–295.
 <a href="https://doi.org/10.1007/s00357-014-9161-z"
 class="uri">https://doi.org/10.1007/s00357-014-9161-z</a></p>
+<p>Nakagawa, S., &amp; Schielzeth, H. (2013). A general and simple
+method for obtaining R² from generalized linear mixed-effects models.
+<em>Methods in Ecology and Evolution</em>, <em>4</em>(2), 133–142. <a
+href="https://doi.org/10.1111/j.2041-210x.2012.00261.x"
+class="uri">https://doi.org/10.1111/j.2041-210x.2012.00261.x</a></p>
 <p>Nelder, J. A., &amp; Wedderburn, R. W. M. (1972). Generalized linear
 models. <em>Journal of the Royal Statistical Society: Series A</em>,
 <em>135</em>(3), 370–384. <a href="https://doi.org/10.2307/2344614"
@@ -16850,6 +17613,9 @@ class="uri">https://api.semanticscholar.org/CorpusID:125037489</a></p>
 package. <em>Computers &amp; Geosciences</em>, <em>30</em>(7), 683–691.
 <a href="https://doi.org/10.1016/j.cageo.2004.03.012"
 class="uri">https://doi.org/10.1016/j.cageo.2004.03.012</a></p>
+<p>Pinheiro, J. C., &amp; Bates, D. M. (2000). <em>Mixed-effects models
+in S and S-PLUS</em>. Springer. <a href="https://doi.org/10.1007/b98882"
+class="uri">https://doi.org/10.1007/b98882</a></p>
 <p>Ripley, B. D. (1996). <em>Pattern recognition and neural
 networks</em>. Cambridge University Press.</p>
 <p>Roberts, D. R., Bahn, V., Ciuti, S., Boyce, M. S., Elith, J.,
@@ -16977,6 +17743,10 @@ representations in a deep network with a local denoising criterion.
 maps in kohonen 3.0. <em>Journal of Statistical Software</em>,
 <em>87</em>(7), 1–18. <a href="https://doi.org/10.18637/jss.v087.i07"
 class="uri">https://doi.org/10.18637/jss.v087.i07</a></p>
+<p>Wood, S. N. (2017). <em>Generalized additive models: An introduction
+with R</em> (2nd ed.). Chapman and Hall/CRC. <a
+href="https://doi.org/10.1201/9781315370279"
+class="uri">https://doi.org/10.1201/9781315370279</a></p>
 <p>Yeo, I.-K., &amp; Johnson, R. A. (2000). A new family of power
 transformations to improve normality or symmetry. <em>Biometrika,
 87</em>(4), 954–959. <a href="https://doi.org/10.1093/biomet/87.4.954"

@@ -1259,7 +1259,7 @@ Removes variables (columns) of the Numeric-Attribute of the selected Datalist. A
 | **Correlation based** | Removes variables with high pair-wise correlations (below). |
 | **Remove Zero Variance** | **Remove Zero Var** removes the variables with zero variance (a single value). Shown only when such variables exist. |
 | **Near zero variance** | Removes variables with near-zero variance (below). |
-| **Match Columns with Datalist** | Keeps only the variables whose names exist in another Datalist, chosen among the Datalists that share at least one column name. **Display Unmatched Columns** lists the removed ones. |
+| **Match Columns with Datalist** | Keeps only the variables whose names exist in another Datalist, chosen among the Datalists that share at least one column name. The default, **None (keep all columns)**, removes nothing. **Display Unmatched Columns** lists the removed ones. |
 
 #### Value-based removal {.unnumbered}
 
@@ -1279,7 +1279,7 @@ Uses the function `findCorrelation` of the `caret` package (Kuhn, 2008) on the c
 
 Click **RUN >>** to list the variables to remove. The correlations themselves can be explored in the correlation plot of the [Descriptive tools](#descriptive-tools).
 
-![Fig. S7.4.1 - Correlation based tab of Filter variables for drivers_fza (Pearson, cutoff 0.8): the six variables under Removed cols are removed.](images/filter-variables-correlation.png){width="550"}
+![Fig. S7.4.1 - Correlation based tab of Filter variables for drivers_fza (Pearson, cutoff 0.8): the six variables with Removed = TRUE are removed.](images/filter-variables-correlation.png){width="550"}
 
 #### Near zero variance {.unnumbered}
 
@@ -2023,8 +2023,8 @@ Ridge plots: for each numeric variable, the density curves of the values in each
 | Control | Description |
 |----|----|
 | **Datalist** | Datalist with the factor and the numeric variables. |
-| **X (factor)** | Factor whose levels form the ridges. |
-| **Y (numeric)** | One or more numeric variables (the first three are selected by default). |
+| **Factor (y axis)** | Factor whose levels form the ridges. |
+| **Variables (x axis)** | One or more numeric variables (the first three are selected by default). Each variable has its own panel and its own x scale. |
 | **Transf Y** | Transformation applied to the values before plotting (same methods as in [Transformations](#transformations)). |
 | **Plot Options** | **Palette**, **Title**, **Base size**, **N columns** (panels per row), and the plot width and height in pixels. |
 
@@ -2111,7 +2111,7 @@ Switch between **Plot** and **Summary** in the header of the **Results** box.
 Principal component analysis of the Numeric-Attribute with `prcomp` (R `stats`). Click **RUN** to compute it; the plot is drawn only after **RUN** and must be recomputed when another Datalist is selected. The data cannot contain missing values: with NAs, **RUN** is refused and a message suggests imputing or removing them first ([Data imputation](#data-imputation)).
 
 ::: callout-important
-The PCA uses the data exactly as they are: `prcomp` runs with `center = FALSE` and `scale. = FALSE`. When the column means are not zero, a warning appears under **RUN**: without centering, the first component mostly reflects the variable means rather than the variation among observations. Center the data (and, for variables in different units, also scale them) in Pre-processing > [Transformations](#transformations) > **Scale** (with **Center** checked), then select the resulting Datalist.
+**Center** and **Scale** (in the Setup box, both checked by default) are the `center` and `scale.` arguments of `prcomp`. **Center** subtracts the mean of each variable; without it, the first component mostly reflects the variable means rather than the variation among observations, and a warning appears under **RUN** when the column means are not zero. **Scale** divides each variable by its standard deviation, so that all variables count equally (PCA on the correlation matrix); uncheck it only when all variables share the same unit and their variances should count (PCA on the covariance matrix).
 :::
 
 Switch between **Plot** and **Summary** in the header of the **Results** box.
@@ -2661,10 +2661,10 @@ Draws pie charts that summarise the variable by the levels of a factor. Click th
 |----|----|
 | **buffer (km)** | Radius of the circular buffer around each observation, using geodesic distances (`geodist`). Must be greater than 0. |
 | **factor** | Factor-Attribute column that defines the slices. |
-| **Min**, **Max** | Smallest and largest pie size (Leaflet only). |
+| **Min**, **Max** | Smallest and largest pie size. In GGplot, the radius is given in hundredths of the map width. |
 | **Size Range** | As in Circles (Leaflet only). |
 
-Observations within the buffer of a location are pooled, and the pie is placed at their mean position; locations with the same neighbours share one pie. For a numeric variable, each slice is a level of **factor** and its size is the sum of the variable over the pooled observations. For a factor variable, slices count the pooled observations of each combination of **factor** level and class. On Leaflet maps, the pie size of a numeric variable follows the total (between **Min** and **Max**); on GGplot maps all pies have the same size. The small default buffer (0.001 km) pools only observations at the same coordinates.
+Observations within the buffer of a location are pooled, and the pie is placed at their mean position; locations with the same neighbours share one pie. For a numeric variable, each slice is a level of **factor** and its size is the sum of the variable over the pooled observations. For a factor variable, slices count the pooled observations of each combination of **factor** level and class. For a numeric variable, the pie size follows the total (between **Min** and **Max**); for a factor variable, all pies have the **Max** size. The small default buffer (0.001 km) pools only observations at the same coordinates.
 
 #### Scatter3D
 
@@ -3200,7 +3200,7 @@ If the data have problems such as constant columns, the suggestion is disabled a
 
 ##### Quality measures\* {#som-quality-measures .unnumbered}
 
-Computed with the `aweSOM` package (Boelaert et al., 2022). With several layers, the measures are given for each layer, except neuron utilization.
+Computed by iMESc with the definitions of the `aweSOM` package (Boelaert et al., 2022). With several layers, the measures are given for each layer, except neuron utilization.
 
 | Measure | Description |
 |----|----|
@@ -3290,10 +3290,10 @@ For **Partition** and **Training**, choose the layers used. Click **RUN >>**.
 
 Agglomerative hierarchical clustering (HC) starts with each object in its own cluster and repeatedly merges the two closest clusters until one cluster remains. After each merge the distances between clusters are updated according to the linkage method (Lance-Williams formula). The result is a tree (dendrogram) that is cut at a chosen number of clusters. HC can be applied to the Numeric-Attribute of a Datalist or to the codebook of a saved SOM model; in the second case each observation receives the cluster of its BMU.
 
-iMESc uses the `hcut` function of the `factoextra` package, which calls `hclust` (`stats`), or `agnes` or `diana` (`cluster`; Kaufman & Rousseeuw, 1990).
+iMESc builds the tree with `hclust` (`stats`), or `agnes` or `diana` (`cluster`; Kaufman & Rousseeuw, 1990), and cuts it into k groups with `cutree`, as the `hcut` function of the `factoextra` package does.
 
 ::: {style="text-align: center"}
-![Fig. S8.5.2.1 - (a) Hierarchical clustering merges the closest groups step by step; the height of each merge is the distance between the groups joined, and cutting the dendrogram gives k groups. (b) The **Method** (linkage) defines the distance between two groups. Computed with `factoextra::hcut`, as in the app.](images/hc-dendrogram-linkage.png){#fig_hc width="820"}
+![Fig. S8.5.2.1 - (a) Hierarchical clustering merges the closest groups step by step; the height of each merge is the distance between the groups joined, and cutting the dendrogram gives k groups. (b) The **Method** (linkage) defines the distance between two groups. Computed with `hclust` and `cutree`, as in the app.](images/hc-dendrogram-linkage.png){#fig_hc width="820"}
 :::
 
 #### Model setup {#hc-model-setup .unnumbered}
@@ -3320,7 +3320,7 @@ iMESc uses the `hcut` function of the `factoextra` package, which calls `hclust`
 | `centroid` | Distance between the centroids of the clusters (UPGMC). |
 
 ::: callout-note
-`diana` is divisive and does not use a linkage method: **Method** is hidden. With `agnes`, **Method** offers only `ward.D2` and `ward.D` (both run as `agnes` "ward"), `single`, `complete` and `average`.
+`diana` is divisive and does not use a linkage method: **Method** is hidden. With `agnes`, **Method** offers only `ward.D2` (its single Ward method, `agnes` "ward"), `single`, `complete` and `average`.
 :::
 
 #### 1. Dendrogram {#hc-dendrogram .unnumbered}
@@ -3474,7 +3474,7 @@ Choose the **Method**, set **K.max** (default 24) and click **RUN >>**. The clus
 |----|----|
 | **Elbow** | Total within-cluster sum of squares for each k ([how to read](#hc-elbow-smw)). |
 | **Silhouette** | Average silhouette width for each k, highest value marked ([how to read](#hc-silhouette)). |
-| **Gap Statistic** | Gap statistic with **oc_boot** reference data sets, default 50 ([how to read](#hc-gap-statistic)). |
+| **Gap Statistic** | Gap statistic with **N bootstraps** reference data sets, default 50 ([how to read](#hc-gap-statistic)). |
 
 See [Choosing the number of clusters](#choosing-number-of-clusters).
 
@@ -3988,7 +3988,7 @@ A large gap between training and resampling means overfitting: choose a less fle
 -   **Kappa** corrects the accuracy for the agreement expected by chance: 0 is no better than chance and 1 is perfect. As a rough guide, values below 0.4 are weak and values above 0.6 are good.
 -   **Balanced accuracy** (in **By Fold** and in the confusion matrix statistics) is the mean of the sensitivity and specificity, and is preferable with unbalanced classes.
 -   **Sensitivity** (recall) of a class is the proportion of its observations that were predicted correctly; **specificity** is the proportion of the other observations that were not predicted as that class.
--   **Confusion matrix**: the diagonal holds the correct predictions; each off-diagonal cell shows which class was predicted for observations of another class. Confusions between neighbouring classes (e.g. adjacent depth zones) are less serious than confusions between distant ones.
+-   **Confusion matrix**: rows are the observed classes and columns the predicted classes, everywhere in iMESc (as in `randomForest` and scikit-learn; `caret` prints the transpose). The diagonal holds the correct predictions; the class error of a row is 1 - recall (sensitivity) of that class; each off-diagonal cell shows which class was predicted for observations of another class. Confusions between neighbouring classes (e.g. adjacent depth zones) are less serious than confusions between distant ones.
 
 ::: callout-tip
 **Checklist for a trained model:** (1) the resampling performance is clearly better than the baseline (mean of Y, or the No Information Rate); (2) training and resampling performances are not far apart; (3) the performance is similar among folds (**By Fold**); (4) the errors have no spatial or temporal pattern (**2.2.8 Spatial**, [Predict](#predict)); (5) the important variables make ecological sense ([Importance](#results)).
@@ -4012,7 +4012,7 @@ The **2. Results** tab shows the model selected in **Custom Name** (the newly tr
 A side menu gives four views:
 
 -   **Metrics**: the tuning parameters of the final model, the resampling performance (mean over the validation folds) and the performance of the final model on the training data. For random forests, the training performance uses the out-of-bag predictions.
--   **By Observation**: performance for each training observation, computed from its held-out predictions (classification: the metric and the error; regression: MAPE, MSE, MAE, RMSE), with the number of times it was tested. **+ Create Datalist** saves the table as a new Datalist and **+ Download** saves it as a file.
+-   **By Observation**: performance for each training observation, computed from its held-out predictions (classification: the metric and the error; regression: MAPE, MSE, MAE, RMSE; MAPE is NA for observations with an observed value of 0, where it is not defined), with the number of times it was tested. **+ Create Datalist** saves the table as a new Datalist and **+ Download** saves it as a file.
 -   **By Fold**: how the performance varies among validation folds, in the sub-tabs **2.2.1 Summary** (metrics per fold, e.g. RMSE, R², MAE, bias and the 90th percentile of the absolute error for regression; accuracy, kappa, error rate and balanced accuracy for classification), **2.2.2 Fold predictions**, **2.2.3 Performance**, **2.2.4 Prediction** (observed against predicted by fold), **2.2.5 Error** (absolute error and bias) or **2.2.5 Classes** (confusion matrix and class error by fold), **2.2.6 Response** (distribution of the observed response in each fold), **2.2.7 Stability** (metric by fold and repetition) and, when the Training Datalist has coordinates, **2.2.8 Spatial** (map of the errors, or of correct and incorrect predictions, by fold). Large differences between folds indicate that the performance depends on which part of the data is tested.
 -   [**By Horizon**]{#performance-by-horizon}: models trained with prequential temporal or spatiotemporal CV and **Horizon blocks** set. Plots a chosen **Metric:** against the forecast horizon. **Window:** **Exact (t+h)** uses only the test block $t+h$ (how the error grows with the horizon); **Cumulative (t+1...t+h)** uses all test blocks up to $t+h$. **Show +/- SD across folds** adds the variation among folds, and **Show pooled** adds the metric computed with all predictions together. Horizons beyond the leakage-free horizon are drawn in red and marked in the table. Recursive models show the exact window by default.
 
@@ -4116,7 +4116,7 @@ The **3. Predict** tab applies the selected model to new data. Choose the data t
 
 The numbers of training and predicted observations are shown. Click **RUN >>**; the Datalist to predict must not have missing values. To compute the performance on new data, choose the Datalist with the observed response (a Factor-Attribute column for classification). The results are shown in the tabs:
 
--   **3.1. Metrics**: RMSE, R², MAE and MAPE for regression, plus `RMSESD`, `RsquaredSD` and `MAESD`, the standard deviations of the residuals, of the squared residuals and of the absolute residuals (the spread of the errors among observations, not the uncertainty of the metrics); the `caret::multiClassSummary` metrics and the multiclass AUC (`pROC::multiclass.roc`) for classification.
+-   **3.1. Metrics**: RMSE, R², MAE and MAPE for regression (MAPE over the observations with a non-zero observed value; a note gives how many were excluded), plus `ErrorSD`, `SqErrorSD` and `AbsErrorSD`, the standard deviations of the residuals, of the squared residuals and of the absolute residuals (the spread of the errors among observations, not the uncertainty of the metrics); the `caret::multiClassSummary` metrics and the multiclass AUC (`pROC::multiclass.roc`) for classification.
 -   **3.2. Predictions**: the prediction for each observation; download it or click **Create Datalist** to save it as a new Datalist. **Predict all ... models** combines the predictions of several saved models of the same algorithm in one Datalist.
 -   **3.3. Confusion Matrix** (classification).
 -   **Temporal** (last tab; only when the Training Datalist has a Temporal-Attribute): see below.
@@ -4206,7 +4206,7 @@ The tables below list the main analyses available in iMESc by sidebar menu (and 
 
 | Tab | Analysis | Abbreviation | Package | Reference |
 |-----|----------|--------------|---------|-----------|
-| Circles, Pies, Scatter3D, Raster | Maps of point values, factor proportions, 3D scatter and raster grids | \- | ggplot2, leaflet, plotly, sf, scatterpie, leaflet.minicharts, raster | \- |
+| Circles, Pies, Scatter3D, Raster | Maps of point values, factor proportions, 3D scatter and raster grids | \- | ggplot2, ggforce, leaflet, plotly, sf, leaflet.minicharts, raster | \- |
 | Interpolation | Ordinary kriging | \- | gstat, automap | \- |
 | | Inverse Distance Weighting | IDW | gstat | Shepard (1968) |
 | | k-Nearest Neighbors | knn | caret | Fix & Hodges (1951) |
@@ -4224,7 +4224,7 @@ The tables below list the main analyses available in iMESc by sidebar menu (and 
 | Menu | Analysis | Abbreviation | Package | Reference |
 |------|----------|--------------|---------|-----------|
 | Self-Organizing Maps | Self-Organizing Maps (one or several layers) | SOM | kohonen | Kohonen (1982) |
-| Hierarchical Clustering | Hierarchical clustering (`hclust`, `agnes`, `diana`) | HC | factoextra, stats, cluster | Sneath (1957) |
+| Hierarchical Clustering | Hierarchical clustering (`hclust`, `agnes`, `diana`) | HC | stats, cluster | Sneath (1957) |
 | K-means | k-means clustering (Hartigan-Wong, Forgy/Lloyd, MacQueen) | \- | stats | MacQueen (1967) |
 | Density-based (DBSCAN) | Density-Based Spatial Clustering of Applications with Noise | DBSCAN | iMESc, RANN | Ester et al. (1996) |
 | | Hierarchical DBSCAN | HDBSCAN | iMESc, RANN | Campello et al. (2013) |
@@ -4304,7 +4304,6 @@ This section lists the main R packages used by iMESc and the functions taken fro
 |---|---|---|---|
 | `ade4` | 1.7.22 | `dudi.pca`, `niche`, `niche.param` | Biodiversity Tools, Pre-processing tools |
 | `automap` | 1.1.12 | `autofitVariogram` | Spatial Tools |
-| `aweSOM` | 1.3 | `somQuality` | Self-Organizing Maps |
 | `caret` | 6.0.94 | `train`, `trainControl`, `getModelInfo`, `varImp`, `postResample`, `confusionMatrix`, `multiClassSummary`, `resamples`, `gafs`, `gafsControl`, `rfGA`, `createDataPartition`, `findCorrelation`, `nearZeroVar`, `preProcess` | Supervised Algorithms, Compare Models, Pre-processing tools |
 | `cluster` | (R) | `clusGap`, `silhouette` | Hierarchical Clustering, DBSCAN |
 | `corrplot` | 0.95 | `corrplot`, `corrplot.mixed` | Descriptive Tools |
@@ -4312,11 +4311,10 @@ This section lists the main R packages used by iMESc and the functions taken fro
 | `dendextend` | 1.19.0 | `cutree` | Hierarchical Clustering |
 | `e1071` | 1.7.16 | `skewness` | Biodiversity Tools |
 | `evtree` | 1.0.8 | `evtree` (through caret) | Supervised Algorithms |
-| `factoextra` | 1.0.7 | `fviz_nbclust`, `fviz_gap_stat`, `hcut` | Hierarchical Clustering, K-means |
 | `gbm` | 2.2.2 | `gbm.fit` (through caret) | Supervised Algorithms |
 | `geodist` | 0.1.0 | `geodist` | Spatial Tools |
 | `GGally` | 2.2.1 | `ggpairs`, `ggally_cor`, `ggally_densityDiag`, `ggally_points`, `ggally_barDiag`, `wrap` | Descriptive Tools, Supervised Algorithms, Compare Models |
-| `ggforce` | 0.4.2 | `geom_arc_bar` | Self-Organizing Maps |
+| `ggforce` | 0.4.2 | `geom_arc_bar` | Self-Organizing Maps, Spatial Tools |
 | `ggparty` | 1.0.0 | `ggparty`, `geom_edge`, `geom_edge_label`, `geom_node_info`, `geom_node_plot`, `geom_node_splitvar` | Supervised Algorithms |
 | `ggpubr` | 0.6.0 | `ggline`, `ggscatter`, `ggtexttable` | Hierarchical Clustering, K-means, Supervised Algorithms |
 | `ggraph` | 2.2.1 | `ggraph`, `geom_edge_diagonal`, `geom_edge_link`, `geom_node_label`, `geom_node_point`, `geom_node_text`, `theme_graph` | Supervised Algorithms |
@@ -4330,7 +4328,6 @@ This section lists the main R packages used by iMESc and the functions taken fro
 | `leaflet` | 2.2.2 | `leaflet`, `leafletOutput`, `renderLeaflet`, `addCircleMarkers`, `addPolygons`, `addRasterImage`, `addLegend` | Spatial Tools |
 | `leaflet.minicharts` | 0.6.2 | `addMinicharts` | Spatial Tools |
 | `MASS` | (R) | `glm.nb`, `glmmPQL` | Classic Statistics, Pre-processing tools |
-| `Metrics` | 0.1.4 | `mae`, `mape`, `mse`, `rmse` | Supervised Algorithms |
 | `mgcv` | (R) | `gam`, `k.check`, `nb`, `tw` | Classic Statistics |
 | `mice` | 3.16.0 | `mice`, `complete` | Pre-processing tools |
 | `monmlp` | 1.1.5 | `monmlp.fit` (through caret) | Supervised Algorithms |
@@ -4350,7 +4347,6 @@ This section lists the main R packages used by iMESc and the functions taken fro
 | `raster` | 3.6.30 | `raster`, `rasterize`, `rasterFromXYZ`, `rasterToPoints`, `crop`, `aggregate`, `ratify`, `writeRaster` | Spatial Tools |
 | `rpart` | 4.1.23 | `rpart`, `rpart.control` (through caret) | Supervised Algorithms |
 | `RSNNS` | 0.4.17 | `mlp` (through caret) | Supervised Algorithms |
-| `scatterpie` | 0.2.4 | `geom_scatterpie` | Spatial Tools |
 | `segRDA` | 1.0.2 | `OrdData`, `bp`, `extract` | Descriptive Tools |
 | `sf` | 1.0.19 | `st_as_sf`, `st_transform`, `st_crs`, `st_bbox`, `st_make_grid`, `st_intersects`, `st_touches`, `st_coordinates`, `st_crop` | Spatial Tools, Supervised Algorithms (spatial CV) |
 | `sp` | 2.1.4 | `coordinates`, `CRS`, `spsample`, `gridded`, `zerodist` | Spatial Tools |
@@ -4361,7 +4357,7 @@ This section lists the main R packages used by iMESc and the functions taken fro
 
 ## Table 2: Packages Used Throughout the App
 
-The interface, data input and output, and graphics also rely on the following packages (their minimum versions are checked when iMESc starts): `base64enc`, `beepr`, `colorRamps`, `colorspace`, `colourpicker`, `data.table`, `dplyr`, `DT`, `gbRd`, `ggnewscale`, `ggplot2`, `ggrepel`, `gridExtra`, `htmlwidgets`, `httr`, `igraph`, `jsonlite`, `plyr`, `RColorBrewer`, `readr`, `readxl`, `reshape`, `reshape2`, `scales`, `shiny`, `shinyBS`, `shinybusy`, `shinycssloaders`, `shinydashboard`, `shinydashboardPlus`, `shinyjs`, `shinyTree`, `shinyWidgets`, `sortable`, `tibble`, `viridis`, `wesanderson`, `writexl`.
+The interface, data input and output, and graphics also rely on the following packages (their minimum versions are checked when iMESc starts): `base64enc`, `beepr`, `colorspace`, `colourpicker`, `data.table`, `dplyr`, `DT`, `gbRd`, `ggnewscale`, `ggplot2`, `ggrepel`, `gridExtra`, `htmlwidgets`, `httr`, `igraph`, `jsonlite`, `plyr`, `RColorBrewer`, `readr`, `readxl`, `reshape`, `reshape2`, `scales`, `shiny`, `shinyBS`, `shinybusy`, `shinycssloaders`, `shinydashboard`, `shinydashboardPlus`, `shinyjs`, `shinyTree`, `shinyWidgets`, `sortable`, `tibble`, `viridis`, `writexl`.
 
 # Model-specific tuning (Supervised algorithms) {#model-specific-tuning}
 
@@ -4543,7 +4539,7 @@ No model parameters are shown.
 
 | Model parameter | Default | Description |
 |---|---|---|
-| `linout` | FALSE | Linear output units (default: logistic output units). Ticking it unticks `entropy` and `censored`. |
+| `linout` | TRUE for regression, FALSE for classification | Linear output units (otherwise logistic output units). Ticking it unticks `entropy` and `censored`. |
 | `entropy` | FALSE | Entropy (maximum conditional likelihood) fitting instead of least squares. |
 | `censored` | FALSE | Variant of softmax in which non-zero targets mean possible classes. |
 | `skip` | FALSE | Add skip-layer connections from input to output. |
@@ -4555,7 +4551,7 @@ No model parameters are shown.
 | `reltol` | 1e-08 | Stop if the fit criterion cannot be reduced by a factor of at least 1 − `reltol`. |
 
 ::: callout-tip
-For regression, tick `linout`: with logistic output units the predictions are limited to the range 0 to 1.
+For regression, `linout` is ticked by default (and `pcaNNet` and `avNNet`, which do not show it, are trained with `linout = TRUE`): with logistic output units the predictions are limited to the range 0 to 1.
 :::
 
 ## pcaNNet - Neural Networks with Feature Extraction

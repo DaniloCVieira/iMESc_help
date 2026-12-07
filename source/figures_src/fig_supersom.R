@@ -51,20 +51,20 @@ A<-paste0(
 
 # ---- card B: one map, stacked layers (one plane of codebooks per layer, same grid)
 ramp<-function(col) grDevices::colorRampPalette(c("#f2f5f7",col))(100)
-NR<-5; NC<-7; RH<-9.5
+NR<-5; NC<-7; RH<-7.6
 field1<-function(i,j) (j/(NC-1))*0.75+(1-i/(NR-1))*0.25          # fauna: sp2 increases to the right
 field2<-function(i,j) (j/(NC-1))*0.6+(i/(NR-1))*0.25+0.1         # environment: mud increases to the right (similar, not identical)
 plane<-function(tx_,ty_,fieldf,col,lab,sub){
   pal<-ramp(col); g<-hexgrid(0,0,NR,NC,RH,function(i,j) pal[max(1,min(100,round(fieldf(i,j)*99)+1))])
-  M<-c(1,0,0.85,0.42)   # skew: x' = x + 0.85 y ; y' = 0.42 y
+  M<-c(1,0,0.7,0.42)   # skew: x' = x + 0.7 y ; y' = 0.42 y
   w<-max(g$cen[,3])+RH*1.2; h<-max(g$cen[,4])+RH*1.2
   s<-paste0(sprintf('<g transform="matrix(%s,%s,%s,%s,%.1f,%.1f)">',M[1],M[2],M[3],M[4],tx_,ty_),
             rc(-RH*1.3,-RH*1.3,w+RH*1.3,h+RH*1.3,"white",col,3,1.2),g$svg,'</g>')
   P<-function(x,y) c(tx_+M[1]*x+M[3]*y,ty_+M[2]*x+M[4]*y)
   list(svg=paste0(s,tx(tx_-RH*1.3-6,ty_+4,lab,8.5,col,"end",700),tx(tx_-RH*1.3-6,ty_+15,sub,7.5,MUTED,"end")),cen=g$cen,P=P)
 }
-p1<-plane(96,26,field1,L1,"Layer 1","fauna")
-p2<-plane(96,92,field2,L2,"Layer 2","environment")
+p1<-plane(90,30,field1,L1,"Layer 1","fauna")
+p2<-plane(90,94,field2,L2,"Layer 2","environment")
 k<-which(p1$cen[,1]==1&p1$cen[,2]==5)
 a1<-p1$P(p1$cen[k,3],p1$cen[k,4]); a2<-p2$P(p2$cen[k,3],p2$cen[k,4])
 mark<-function(a) sprintf('<ellipse cx="%.1f" cy="%.1f" rx="9" ry="4.6" fill="%s" stroke="white" stroke-width="1.4"/>',a[1],a[2],HL)
@@ -95,7 +95,7 @@ card<-function(n,title,body) paste0('<div class="card"><div class="ct"><span cla
 css<-paste0("
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 body{margin:0;background:white;font-family:'IBM Plex Sans',Arial,sans-serif;color:",INK,";}
-.row{display:flex;gap:17px;width:",W,"px;}
+.row{display:flex;gap:17px;width:",W,"px;padding:4px;}
 .card{background:#f6f8f9;border:1px solid #d5dde3;border-radius:8px;width:",CW,"px;}
 .ct{font-size:12.5px;font-weight:700;padding:9px 10px 0 10px;display:flex;gap:7px;align-items:center;}
 .n{width:18px;height:18px;border-radius:50%;background:",INK,";color:white;font-size:11px;display:flex;align-items:center;justify-content:center;}
@@ -109,9 +109,9 @@ H<-330
 tmp<-tempfile(fileext=".html"); writeLines(html,tmp,useBytes=TRUE)
 png<-tempfile(fileext=".png")
 system2(CHROME,c("--headless=new","--disable-gpu","--hide-scrollbars","--force-device-scale-factor=2",
-                 sprintf("--window-size=%d,%d",W,H),"--virtual-time-budget=6000",
+                 sprintf("--window-size=%d,%d",W+16,H),"--virtual-time-budget=6000",
                  paste0('--screenshot="',png,'"'),paste0("file:///",normalizePath(tmp,winslash="/"))),stdout=FALSE,stderr=FALSE)
 im<-png::readPNG(png); rows<-which(apply(im[,,1:3],1,function(r) any(r<0.98)))
-im<-im[1:min(dim(im)[1],max(rows)+6),,,drop=FALSE]
+cols<-which(apply(im[,,1:3],2,function(r) any(r<0.98))); im<-im[max(1,min(rows)-6):min(dim(im)[1],max(rows)+6),max(1,min(cols)-6):min(dim(im)[2],max(cols)+6),,drop=FALSE]
 for(d in out_dirs) png::writePNG(im,file.path(d,"supersom-concept.png"))
 cat("supersom-concept.png",dim(im)[2],"x",dim(im)[1],"\n")

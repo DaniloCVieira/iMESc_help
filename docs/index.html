@@ -4825,7 +4825,8 @@ variance (a single value). Shown only when such variables exist.</td>
 <tr class="even">
 <td><strong>Match Columns with Datalist</strong></td>
 <td>Keeps only the variables whose names exist in another Datalist,
-chosen among the Datalists that share at least one column name.
+chosen among the Datalists that share at least one column name. The
+default, <strong>None (keep all columns)</strong>, removes nothing.
 <strong>Display Unmatched Columns</strong> lists the removed ones.</td>
 </tr>
 </tbody>
@@ -4895,10 +4896,10 @@ The correlations themselves can be explored in the correlation plot of
 the <a href="#descriptive-tools">Descriptive tools</a>.</p>
 <div class="float">
 <img loading="lazy" src="images/filter-variables-correlation.png" width="550"
-alt="Fig. S7.4.1 - Correlation based tab of Filter variables for drivers_fza (Pearson, cutoff 0.8): the six variables under Removed cols are removed." />
+alt="Fig. S7.4.1 - Correlation based tab of Filter variables for drivers_fza (Pearson, cutoff 0.8): the six variables with Removed = TRUE are removed." />
 <div class="figcaption">Fig. S7.4.1 - Correlation based tab of Filter
-variables for drivers_fza (Pearson, cutoff 0.8): the six variables under
-Removed cols are removed.</div>
+variables for drivers_fza (Pearson, cutoff 0.8): the six variables with
+Removed = TRUE are removed.</div>
 </div>
 </div>
 <div id="near-zero-variance" class="section level4 unnumbered">
@@ -7494,13 +7495,13 @@ drawn with <code>geom_density_ridges</code> from the
 <td>Datalist with the factor and the numeric variables.</td>
 </tr>
 <tr class="even">
-<td><strong>X (factor)</strong></td>
+<td><strong>Factor (y axis)</strong></td>
 <td>Factor whose levels form the ridges.</td>
 </tr>
 <tr class="odd">
-<td><strong>Y (numeric)</strong></td>
+<td><strong>Variables (x axis)</strong></td>
 <td>One or more numeric variables (the first three are selected by
-default).</td>
+default). Each variable has its own panel and its own x scale.</td>
 </tr>
 <tr class="even">
 <td><strong>Transf Y</strong></td>
@@ -7820,16 +7821,17 @@ contain missing values: with NAs, <strong>RUN</strong> is refused and a
 message suggests imputing or removing them first (<a
 href="#data-imputation">Data imputation</a>).</p>
 <div class="callout-important">
-<p>The PCA uses the data exactly as they are: <code>prcomp</code> runs
-with <code>center = FALSE</code> and <code>scale. = FALSE</code>. When
-the column means are not zero, a warning appears under
-<strong>RUN</strong>: without centering, the first component mostly
-reflects the variable means rather than the variation among
-observations. Center the data (and, for variables in different units,
-also scale them) in Pre-processing &gt; <a
-href="#transformations">Transformations</a> &gt; <strong>Scale</strong>
-(with <strong>Center</strong> checked), then select the resulting
-Datalist.</p>
+<p><strong>Center</strong> and <strong>Scale</strong> (in the Setup box,
+both checked by default) are the <code>center</code> and
+<code>scale.</code> arguments of <code>prcomp</code>.
+<strong>Center</strong> subtracts the mean of each variable; without it,
+the first component mostly reflects the variable means rather than the
+variation among observations, and a warning appears under
+<strong>RUN</strong> when the column means are not zero.
+<strong>Scale</strong> divides each variable by its standard deviation,
+so that all variables count equally (PCA on the correlation matrix);
+uncheck it only when all variables share the same unit and their
+variances should count (PCA on the covariance matrix).</p>
 </div>
 <p>Switch between <strong>Plot</strong> and <strong>Summary</strong> in
 the header of the <strong>Results</strong> box.</p>
@@ -9768,7 +9770,8 @@ geodesic distances (<code>geodist</code>). Must be greater than 0.</td>
 </tr>
 <tr class="odd">
 <td><strong>Min</strong>, <strong>Max</strong></td>
-<td>Smallest and largest pie size (Leaflet only).</td>
+<td>Smallest and largest pie size. In GGplot, the radius is given in
+hundredths of the map width.</td>
 </tr>
 <tr class="even">
 <td><strong>Size Range</strong></td>
@@ -9782,10 +9785,10 @@ share one pie. For a numeric variable, each slice is a level of
 <strong>factor</strong> and its size is the sum of the variable over the
 pooled observations. For a factor variable, slices count the pooled
 observations of each combination of <strong>factor</strong> level and
-class. On Leaflet maps, the pie size of a numeric variable follows the
-total (between <strong>Min</strong> and <strong>Max</strong>); on GGplot
-maps all pies have the same size. The small default buffer (0.001 km)
-pools only observations at the same coordinates.</p>
+class. For a numeric variable, the pie size follows the total (between
+<strong>Min</strong> and <strong>Max</strong>); for a factor variable,
+all pies have the <strong>Max</strong> size. The small default buffer
+(0.001 km) pools only observations at the same coordinates.</p>
 </div>
 <div id="scatter3d" class="section level4" number="8.4.3.3">
 <h4><span class="header-section-number">8.4.3.3</span> Scatter3D</h4>
@@ -11628,9 +11631,9 @@ href="#som-network-plot">below</a>).</td>
 </table>
 <div id="som-quality-measures" class="section level5 unnumbered">
 <h5 class="unnumbered">Quality measures*</h5>
-<p>Computed with the <code>aweSOM</code> package (Boelaert et al.,
-2022). With several layers, the measures are given for each layer,
-except neuron utilization.</p>
+<p>Computed by iMESc with the definitions of the <code>aweSOM</code>
+package (Boelaert et al., 2022). With several layers, the measures are
+given for each layer, except neuron utilization.</p>
 <table>
 <colgroup>
 <col width="50%" />
@@ -11912,20 +11915,21 @@ result is a tree (dendrogram) that is cut at a chosen number of
 clusters. HC can be applied to the Numeric-Attribute of a Datalist or to
 the codebook of a saved SOM model; in the second case each observation
 receives the cluster of its BMU.</p>
-<p>iMESc uses the <code>hcut</code> function of the
-<code>factoextra</code> package, which calls <code>hclust</code>
-(<code>stats</code>), or <code>agnes</code> or <code>diana</code>
-(<code>cluster</code>; Kaufman &amp; Rousseeuw, 1990).</p>
+<p>iMESc builds the tree with <code>hclust</code> (<code>stats</code>),
+or <code>agnes</code> or <code>diana</code> (<code>cluster</code>;
+Kaufman &amp; Rousseeuw, 1990), and cuts it into k groups with
+<code>cutree</code>, as the <code>hcut</code> function of the
+<code>factoextra</code> package does.</p>
 <div style="text-align: center">
 <div class="float" id="fig_hc">
 <img loading="lazy" src="images/hc-dendrogram-linkage.png" width="820"
-alt="Fig. S8.5.2.1 - (a) Hierarchical clustering merges the closest groups step by step; the height of each merge is the distance between the groups joined, and cutting the dendrogram gives k groups. (b) The Method (linkage) defines the distance between two groups. Computed with factoextra::hcut, as in the app." />
+alt="Fig. S8.5.2.1 - (a) Hierarchical clustering merges the closest groups step by step; the height of each merge is the distance between the groups joined, and cutting the dendrogram gives k groups. (b) The Method (linkage) defines the distance between two groups. Computed with hclust and cutree, as in the app." />
 <div class="figcaption">Fig. S8.5.2.1 - (a) Hierarchical clustering
 merges the closest groups step by step; the height of each merge is the
 distance between the groups joined, and cutting the dendrogram gives k
 groups. (b) The <strong>Method</strong> (linkage) defines the distance
-between two groups. Computed with <code>factoextra::hcut</code>, as in
-the app.</div>
+between two groups. Computed with <code>hclust</code> and
+<code>cutree</code>, as in the app.</div>
 </div>
 </div>
 <div id="hc-model-setup" class="section level4 unnumbered">
@@ -12040,9 +12044,9 @@ weighting by size (WPGMA).</td>
 <div class="callout-note">
 <p><code>diana</code> is divisive and does not use a linkage method:
 <strong>Method</strong> is hidden. With <code>agnes</code>,
-<strong>Method</strong> offers only <code>ward.D2</code> and
-<code>ward.D</code> (both run as <code>agnes</code> “ward”),
-<code>single</code>, <code>complete</code> and <code>average</code>.</p>
+<strong>Method</strong> offers only <code>ward.D2</code> (its single
+Ward method, <code>agnes</code> “ward”), <code>single</code>,
+<code>complete</code> and <code>average</code>.</p>
 </div>
 </div>
 <div id="hc-dendrogram" class="section level4 unnumbered">
@@ -12529,8 +12533,8 @@ href="#hc-silhouette">how to read</a>).</td>
 </tr>
 <tr class="odd">
 <td><strong>Gap Statistic</strong></td>
-<td>Gap statistic with <strong>oc_boot</strong> reference data sets,
-default 50 (<a href="#hc-gap-statistic">how to read</a>).</td>
+<td>Gap statistic with <strong>N bootstraps</strong> reference data
+sets, default 50 (<a href="#hc-gap-statistic">how to read</a>).</td>
 </tr>
 </tbody>
 </table>
@@ -14367,11 +14371,14 @@ specificity, and is preferable with unbalanced classes.</li>
 of its observations that were predicted correctly;
 <strong>specificity</strong> is the proportion of the other observations
 that were not predicted as that class.</li>
-<li><strong>Confusion matrix</strong>: the diagonal holds the correct
-predictions; each off-diagonal cell shows which class was predicted for
-observations of another class. Confusions between neighbouring classes
-(e.g. adjacent depth zones) are less serious than confusions between
-distant ones.</li>
+<li><strong>Confusion matrix</strong>: rows are the observed classes and
+columns the predicted classes, everywhere in iMESc (as in
+<code>randomForest</code> and scikit-learn; <code>caret</code> prints
+the transpose). The diagonal holds the correct predictions; the class
+error of a row is 1 - recall (sensitivity) of that class; each
+off-diagonal cell shows which class was predicted for observations of
+another class. Confusions between neighbouring classes (e.g. adjacent
+depth zones) are less serious than confusions between distant ones.</li>
 </ul>
 <div class="callout-tip">
 <p><strong>Checklist for a trained model:</strong> (1) the resampling
@@ -14425,10 +14432,11 @@ forests, the training performance uses the out-of-bag
 predictions.</p></li>
 <li><p><strong>By Observation</strong>: performance for each training
 observation, computed from its held-out predictions (classification: the
-metric and the error; regression: MAPE, MSE, MAE, RMSE), with the number
-of times it was tested. <strong>+ Create Datalist</strong> saves the
-table as a new Datalist and <strong>+ Download</strong> saves it as a
-file.</p></li>
+metric and the error; regression: MAPE, MSE, MAE, RMSE; MAPE is NA for
+observations with an observed value of 0, where it is not defined), with
+the number of times it was tested. <strong>+ Create Datalist</strong>
+saves the table as a new Datalist and <strong>+ Download</strong> saves
+it as a file.</p></li>
 <li><p><strong>By Fold</strong>: how the performance varies among
 validation folds, in the sub-tabs <strong>2.2.1 Summary</strong>
 (metrics per fold, e.g. RMSE, R², MAE, bias and the 90th percentile of
@@ -14767,13 +14775,15 @@ missing values. To compute the performance on new data, choose the
 Datalist with the observed response (a Factor-Attribute column for
 classification). The results are shown in the tabs:</p>
 <ul>
-<li><strong>3.1. Metrics</strong>: RMSE, R², MAE and MAPE for
-regression, plus <code>RMSESD</code>, <code>RsquaredSD</code> and
-<code>MAESD</code>, the standard deviations of the residuals, of the
-squared residuals and of the absolute residuals (the spread of the
-errors among observations, not the uncertainty of the metrics); the
-<code>caret::multiClassSummary</code> metrics and the multiclass AUC
-(<code>pROC::multiclass.roc</code>) for classification.</li>
+<li><strong>3.1. Metrics</strong>: RMSE, R², MAE and MAPE for regression
+(MAPE over the observations with a non-zero observed value; a note gives
+how many were excluded), plus <code>ErrorSD</code>,
+<code>SqErrorSD</code> and <code>AbsErrorSD</code>, the standard
+deviations of the residuals, of the squared residuals and of the
+absolute residuals (the spread of the errors among observations, not the
+uncertainty of the metrics); the <code>caret::multiClassSummary</code>
+metrics and the multiclass AUC (<code>pROC::multiclass.roc</code>) for
+classification.</li>
 <li><strong>3.2. Predictions</strong>: the prediction for each
 observation; download it or click <strong>Create Datalist</strong> to
 save it as a new Datalist. <strong>Predict all … models</strong>
@@ -15184,7 +15194,7 @@ Dom_rel, Skewness, Chao1, Fisher, BP</td>
 <td>Maps of point values, factor proportions, 3D scatter and raster
 grids</td>
 <td>-</td>
-<td>ggplot2, leaflet, plotly, sf, scatterpie, leaflet.minicharts,
+<td>ggplot2, ggforce, leaflet, plotly, sf, leaflet.minicharts,
 raster</td>
 <td>-</td>
 </tr>
@@ -15299,7 +15309,7 @@ Parameter Optimization</td>
 <td>Hierarchical clustering (<code>hclust</code>, <code>agnes</code>,
 <code>diana</code>)</td>
 <td>HC</td>
-<td>factoextra, stats, cluster</td>
+<td>stats, cluster</td>
 <td>Sneath (1957)</td>
 </tr>
 <tr class="odd">
@@ -15779,12 +15789,6 @@ and Functions for Analytical Tasks</h2>
 <td>Spatial Tools</td>
 </tr>
 <tr class="odd">
-<td><code>aweSOM</code></td>
-<td>1.3</td>
-<td><code>somQuality</code></td>
-<td>Self-Organizing Maps</td>
-</tr>
-<tr class="even">
 <td><code>caret</code></td>
 <td>6.0.94</td>
 <td><code>train</code>, <code>trainControl</code>,
@@ -15796,48 +15800,41 @@ and Functions for Analytical Tasks</h2>
 <code>nearZeroVar</code>, <code>preProcess</code></td>
 <td>Supervised Algorithms, Compare Models, Pre-processing tools</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>cluster</code></td>
 <td>(R)</td>
 <td><code>clusGap</code>, <code>silhouette</code></td>
 <td>Hierarchical Clustering, DBSCAN</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>corrplot</code></td>
 <td>0.95</td>
 <td><code>corrplot</code>, <code>corrplot.mixed</code></td>
 <td>Descriptive Tools</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>deepnet</code></td>
 <td>0.2.1</td>
 <td><code>sae.dnn.train</code> (through caret)</td>
 <td>Supervised Algorithms</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>dendextend</code></td>
 <td>1.19.0</td>
 <td><code>cutree</code></td>
 <td>Hierarchical Clustering</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>e1071</code></td>
 <td>1.7.16</td>
 <td><code>skewness</code></td>
 <td>Biodiversity Tools</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>evtree</code></td>
 <td>1.0.8</td>
 <td><code>evtree</code> (through caret)</td>
 <td>Supervised Algorithms</td>
-</tr>
-<tr class="odd">
-<td><code>factoextra</code></td>
-<td>1.0.7</td>
-<td><code>fviz_nbclust</code>, <code>fviz_gap_stat</code>,
-<code>hcut</code></td>
-<td>Hierarchical Clustering, K-means</td>
 </tr>
 <tr class="even">
 <td><code>gbm</code></td>
@@ -15863,7 +15860,7 @@ and Functions for Analytical Tasks</h2>
 <td><code>ggforce</code></td>
 <td>0.4.2</td>
 <td><code>geom_arc_bar</code></td>
-<td>Self-Organizing Maps</td>
+<td>Self-Organizing Maps, Spatial Tools</td>
 </tr>
 <tr class="even">
 <td><code>ggparty</code></td>
@@ -15958,83 +15955,76 @@ and Functions for Analytical Tasks</h2>
 <td>Classic Statistics, Pre-processing tools</td>
 </tr>
 <tr class="odd">
-<td><code>Metrics</code></td>
-<td>0.1.4</td>
-<td><code>mae</code>, <code>mape</code>, <code>mse</code>,
-<code>rmse</code></td>
-<td>Supervised Algorithms</td>
-</tr>
-<tr class="even">
 <td><code>mgcv</code></td>
 <td>(R)</td>
 <td><code>gam</code>, <code>k.check</code>, <code>nb</code>,
 <code>tw</code></td>
 <td>Classic Statistics</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>mice</code></td>
 <td>3.16.0</td>
 <td><code>mice</code>, <code>complete</code></td>
 <td>Pre-processing tools</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>monmlp</code></td>
 <td>1.1.5</td>
 <td><code>monmlp.fit</code> (through caret)</td>
 <td>Supervised Algorithms</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>NeuralNetTools</code></td>
 <td>1.5.3</td>
 <td><code>neuralweights</code></td>
 <td>Supervised Algorithms</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>nlme</code></td>
 <td>(R)</td>
 <td><code>lme</code>, <code>lmeControl</code>, <code>VarCorr</code>,
 <code>fixef</code>, <code>ranef</code></td>
 <td>Classic Statistics</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>nnet</code></td>
 <td>7.3.19</td>
 <td><code>nnet</code> (through caret)</td>
 <td>Supervised Algorithms</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>party</code></td>
 <td>1.3.17</td>
 <td><code>cforest</code> (through caret), <code>prettytree</code>,
 <code>plot.BinaryTree</code></td>
 <td>Supervised Algorithms</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>partykit</code></td>
 <td>1.2.22</td>
 <td><code>as.party</code>, <code>as.partynode</code></td>
 <td>Supervised Algorithms</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pdp</code></td>
 <td>0.8.2</td>
 <td><code>partial</code></td>
 <td>Supervised Algorithms</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>permute</code></td>
 <td>0.9.7</td>
 <td><code>how</code></td>
 <td>Biodiversity Tools</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>plot3D</code></td>
 <td>1.4.1</td>
 <td><code>persp3D</code>, <code>perspbox</code>,
 <code>polygon3D</code></td>
 <td>Spatial Tools, Self-Organizing Maps</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>plotly</code></td>
 <td>4.10.4</td>
 <td><code>plot_ly</code>, <code>add_trace</code>,
@@ -16042,20 +16032,20 @@ and Functions for Analytical Tasks</h2>
 <code>plotlyOutput</code>, <code>renderPlotly</code></td>
 <td>Spatial Tools, Supervised Algorithms, Pre-processing tools</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pROC</code></td>
 <td>1.18.5</td>
 <td><code>multiclass.roc</code></td>
 <td>Supervised Algorithms</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>randomForest</code></td>
 <td>4.7.1.2</td>
 <td><code>randomForest</code> (through caret), <code>importance</code>,
 <code>getTree</code></td>
 <td>Supervised Algorithms</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>randomForestExplainer</code></td>
 <td>0.10.1</td>
 <td><code>measure_importance</code>,
@@ -16066,13 +16056,13 @@ and Functions for Analytical Tasks</h2>
 <code>plot_min_depth_interactions</code></td>
 <td>Supervised Algorithms</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>RANN</code></td>
 <td>2.6.2</td>
 <td><code>nn2</code></td>
 <td>DBSCAN</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>raster</code></td>
 <td>3.6.30</td>
 <td><code>raster</code>, <code>rasterize</code>,
@@ -16081,23 +16071,17 @@ and Functions for Analytical Tasks</h2>
 <code>writeRaster</code></td>
 <td>Spatial Tools</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>rpart</code></td>
 <td>4.1.23</td>
 <td><code>rpart</code>, <code>rpart.control</code> (through caret)</td>
 <td>Supervised Algorithms</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>RSNNS</code></td>
 <td>0.4.17</td>
 <td><code>mlp</code> (through caret)</td>
 <td>Supervised Algorithms</td>
-</tr>
-<tr class="odd">
-<td><code>scatterpie</code></td>
-<td>0.2.4</td>
-<td><code>geom_scatterpie</code></td>
-<td>Spatial Tools</td>
 </tr>
 <tr class="even">
 <td><code>segRDA</code></td>
@@ -16149,20 +16133,19 @@ Used Throughout the App</h2>
 <p>The interface, data input and output, and graphics also rely on the
 following packages (their minimum versions are checked when iMESc
 starts): <code>base64enc</code>, <code>beepr</code>,
-<code>colorRamps</code>, <code>colorspace</code>,
-<code>colourpicker</code>, <code>data.table</code>, <code>dplyr</code>,
-<code>DT</code>, <code>gbRd</code>, <code>ggnewscale</code>,
-<code>ggplot2</code>, <code>ggrepel</code>, <code>gridExtra</code>,
-<code>htmlwidgets</code>, <code>httr</code>, <code>igraph</code>,
-<code>jsonlite</code>, <code>plyr</code>, <code>RColorBrewer</code>,
-<code>readr</code>, <code>readxl</code>, <code>reshape</code>,
-<code>reshape2</code>, <code>scales</code>, <code>shiny</code>,
-<code>shinyBS</code>, <code>shinybusy</code>,
-<code>shinycssloaders</code>, <code>shinydashboard</code>,
-<code>shinydashboardPlus</code>, <code>shinyjs</code>,
-<code>shinyTree</code>, <code>shinyWidgets</code>,
+<code>colorspace</code>, <code>colourpicker</code>,
+<code>data.table</code>, <code>dplyr</code>, <code>DT</code>,
+<code>gbRd</code>, <code>ggnewscale</code>, <code>ggplot2</code>,
+<code>ggrepel</code>, <code>gridExtra</code>, <code>htmlwidgets</code>,
+<code>httr</code>, <code>igraph</code>, <code>jsonlite</code>,
+<code>plyr</code>, <code>RColorBrewer</code>, <code>readr</code>,
+<code>readxl</code>, <code>reshape</code>, <code>reshape2</code>,
+<code>scales</code>, <code>shiny</code>, <code>shinyBS</code>,
+<code>shinybusy</code>, <code>shinycssloaders</code>,
+<code>shinydashboard</code>, <code>shinydashboardPlus</code>,
+<code>shinyjs</code>, <code>shinyTree</code>, <code>shinyWidgets</code>,
 <code>sortable</code>, <code>tibble</code>, <code>viridis</code>,
-<code>wesanderson</code>, <code>writexl</code>.</p>
+<code>writexl</code>.</p>
 </div>
 </div>
 <div id="model-specific-tuning" class="section level1" number="11">
@@ -16913,8 +16896,8 @@ Network</h2>
 <tbody>
 <tr class="odd">
 <td><code>linout</code></td>
-<td>FALSE</td>
-<td>Linear output units (default: logistic output units). Ticking it
+<td>TRUE for regression, FALSE for classification</td>
+<td>Linear output units (otherwise logistic output units). Ticking it
 unticks <code>entropy</code> and <code>censored</code>.</td>
 </tr>
 <tr class="even">
@@ -16970,8 +16953,10 @@ or units.</td>
 </tbody>
 </table>
 <div class="callout-tip">
-<p>For regression, tick <code>linout</code>: with logistic output units
-the predictions are limited to the range 0 to 1.</p>
+<p>For regression, <code>linout</code> is ticked by default (and
+<code>pcaNNet</code> and <code>avNNet</code>, which do not show it, are
+trained with <code>linout = TRUE</code>): with logistic output units the
+predictions are limited to the range 0 to 1.</p>
 </div>
 </div>
 <div id="pcannet---neural-networks-with-feature-extraction"
